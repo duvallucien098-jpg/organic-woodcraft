@@ -32,6 +32,7 @@ const email = "organic.woodcraft@gmail.com";
     <main>
       <section class="frame wrap" aria-labelledby="titre">
         <h1 id="titre">De la forêt au meuble</h1>
+        <p class="services"><strong>Sciage à façon pour les particuliers</strong><br />Vente de plateaux bruts et rabotés</p>
         <div class="origin">
           {origin.map((id) => (
             <figure class={id}>
@@ -45,7 +46,7 @@ const email = "organic.woodcraft@gmail.com";
       <section id="atelier" class="dark" aria-labelledby="titre-atelier">
         <div class="wrap">
           <h2 id="titre-atelier">À l’atelier</h2>
-          <p>Débiter, préparer et assembler le bois.</p>
+          <p>Fabrication de créations originales et de mobilier sur mesure.</p>
           <div class="workshop">
             {atelier.map((id) => (
               <figure class={id}>
@@ -69,6 +70,7 @@ const email = "organic.woodcraft@gmail.com";
           ))}
         </div>
         <a class="button" href="/showroom">Découvrir le showroom</a>
+        <a class="next" href="#contact">Parlons de votre projet</a>
       </section>
     </main>
     <footer id="contact">

@@ -1,66 +1,124 @@
 ---
 import "../styles/global.css";
+import photos from "../data/accueil.json";
 
-import BaseLayout from "../layouts/BaseLayout.astro";
-import { Image } from "astro:assets";
-import background from "../components/background.png";
-import photo1 from "../components/photo1.png";
-import photo2 from "../components/photo2.png";
-import photo3 from "../components/photo3.png";
-
-import Separator from "../components/Separator.astro";
+const origin = ["grume", "sciage", "bouleau", "chene", "merisier"] as const;
+const atelier = ["degauchissage", "combine", "collage"] as const;
+const creations = ["acajou", "lit", "chene-amerique", "grand-plateau", "hetre", "billot", "meuble-tv", "planche-merisier"] as const;
+const email = "organic.woodcraft@gmail.com";
 ---
-
-<BaseLayout>
-  <Image
-    src={background}
-    alt="Planche de bois en gros plan"
-    class="w-full h-96 object-cover rounded-lg shadow-lg mb-4"
-    loading="eager"
-  />
-  <h1 class="text-center text-2xl text-yellow-500">
-    ORGANIC WOODCRAFT, c'est quoi?
-  </h1>
-  <p class="px-4 text-xl pt-2 text-white">
-    Organic Woodcraft, c'est l'accomplissement d'un projet-passion en relation
-    avec le bois: un matériau noble et élégant qui fascine par sa polyvalence
-    sans commune mesure. De tous les domaines où il est la pièce maîtresse, la
-    création est ce que j'affectionne le plus, d'ailleurs les ouvrages que je
-    réalise seront régulièrement ajoutés au <a
-      href="/showroom"
-      class="text-yellow-500 font-bold">Showroom</a
-    >. Le bois est issu d'un circuit court et séché par les années qui
-    s'écoulent entre l'instant où il est prélevé et celui de la réalisation.
-    Organic Woodcraft, c'est un artisan fabricant qui vend en ligne ses
-    créations afin de faire connaître son univers et de partager son amour du
-    bois avec le plus grand nombre.
-  </p>
-  <Separator
-    class="h-8 my-2 transition-transform duration-300 ease-in-out hover:scale-75"
-  />
-  <div
-    class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 place-items-center gap-2 w-fit mx-auto">
-    <Image
-      src={photo1}
-      alt="table en bois"
-      width={200}
-      height={200}
-      loading="eager"
-    />
-    <Image
-      src={photo2}
-      alt="planches de bois"
-      width={200}
-      height={200}
-      loading="eager"
-    />
-    <Image
-      src={photo3}
-      alt="planches de bois"
-      width={200}
-      height={200}
-      class="md:col-span-2 lg:col-span-1"
-      loading="eager"
-    />
-  </div>
-</BaseLayout>
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Organic Woodcraft — De la forêt au meuble</title>
+    <meta name="description" content="Créations en bois massif et mobilier sur mesure à Saint-Jacut-les-Pins, Morbihan. Découvrez la forêt, l’atelier et les pièces de Lucien Duval." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="/">Organic Woodcraft<small>Créations &amp; sur-mesure</small></a>
+      <nav aria-label="Navigation principale">
+        <a href="/furnitures">Mobilier sur mesure</a>
+        <a href="/gifts">Idées cadeau</a>
+        <a href="/woods">Essences de bois</a>
+        <a href="/showroom">Showroom</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+    <main>
+      <section class="frame wrap" aria-labelledby="titre">
+        <h1 id="titre">De la forêt au meuble</h1>
+        <div class="origin">
+          {origin.map((id) => (
+            <figure class={id}>
+              <img src={photos[id].src} alt={photos[id].title} width={photos[id].width} height={photos[id].height} loading={id === "bouleau" ? "eager" : "lazy"} fetchpriority={id === "bouleau" ? "high" : "auto"} decoding="async" />
+              <figcaption>{photos[id].title}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <a class="next" href="#atelier">À l’atelier ↓</a>
+      </section>
+      <section id="atelier" class="dark" aria-labelledby="titre-atelier">
+        <div class="wrap">
+          <h2 id="titre-atelier">À l’atelier</h2>
+          <p>Débiter, préparer et assembler le bois.</p>
+          <div class="workshop">
+            {atelier.map((id) => (
+              <figure class={id}>
+                <img src={photos[id].src} alt={photos[id].title} width={photos[id].width} height={photos[id].height} loading="lazy" decoding="async" />
+                <figcaption>{photos[id].title}</figcaption>
+              </figure>
+            ))}
+          </div>
+          <a class="next" href="#creations">Les pièces finies ↓</a>
+        </div>
+      </section>
+      <section id="creations" class="wrap" aria-labelledby="titre-creations">
+        <h2 id="titre-creations">Les pièces finies</h2>
+        <p>Mobilier et créations en bois massif</p>
+        <div class="collection">
+          {creations.map((id) => (
+            <figure class={id}>
+              <img src={photos[id].src} alt={photos[id].title} width={photos[id].width} height={photos[id].height} loading="lazy" decoding="async" />
+              <figcaption>{photos[id].title}</figcaption>
+            </figure>
+          ))}
+        </div>
+        <a class="button" href="/showroom">Découvrir le showroom</a>
+      </section>
+    </main>
+    <footer id="contact">
+      <h2>Parlons de votre projet</h2>
+      <p>Organic Woodcraft · 56220 Saint-Jacut-les-Pins</p>
+      <a href={`mailto:${email}`}>{email}</a>
+      <a href="tel:+33637228179">06 37 22 81 79</a>
+    </footer>
+  </body>
+</html>
+<style>
+  :global(html){scroll-behavior:smooth}
+  body{margin:0;background:#fcfaf4;color:#29241d;font:16px/1.5 system-ui,sans-serif}
+  header{max-width:1220px;margin:auto;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid #b99b63}
+  a{color:inherit;text-underline-offset:.2em}
+  nav{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.88rem}
+  nav a,.brand{text-decoration:none}
+  .brand{font:1.55rem Georgia,serif}
+  .brand small{display:block;color:#785524;font:600 .64rem system-ui;letter-spacing:.13em;text-transform:uppercase;margin-top:6px}
+  .wrap{width:min(1120px,calc(100% - 36px));margin:auto;padding:clamp(24px,5vw,62px) 0}
+  .frame{border:1px solid #b99b63;margin:26px auto 44px;padding:clamp(14px,3vw,32px)}
+  h1,h2{font-family:Georgia,serif;text-align:center;line-height:1.1;margin:0 0 16px;font-weight:400}
+  h1{font-size:clamp(2.2rem,6vw,4.7rem)}h2{font-size:clamp(2rem,5vw,3.8rem)}
+  p{text-align:center;color:#785524;margin:0 0 26px}
+  figure{margin:0;min-width:0}
+  img{display:block;width:100%;height:auto;object-fit:cover}
+  figcaption{font-size:.87rem;padding-top:7px}
+  .origin,.workshop,.collection{display:grid;gap:12px 18px}
+  .origin{grid-template-columns:1fr 1.24fr 1fr;grid-template-areas:"grume bouleau chene" "sciage bouleau merisier"}
+  .grume{grid-area:grume}.sciage{grid-area:sciage}.bouleau{grid-area:bouleau}.chene{grid-area:chene}.merisier{grid-area:merisier}
+  .origin img{aspect-ratio:1.45}.origin .bouleau img{aspect-ratio:.86}
+  .dark{background:#201c17;color:#faf0de}.dark p,.dark .next{color:#e3c18a}
+  .workshop{grid-template-columns:1fr 1.12fr}.degauchissage{grid-row:span 2}
+  .workshop img{aspect-ratio:2.3}.workshop .degauchissage img{aspect-ratio:.95}
+  .collection{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:24px}
+  .collection .acajou{grid-column:1/-1}
+  .collection img{aspect-ratio:1.75;object-fit:contain;background:#f3eee4}
+  .collection .acajou img{aspect-ratio:2}
+  .next,.button{display:table;margin:25px auto 0;color:#785524;text-align:center}
+  .button{border:1px solid #b99b63;padding:10px 16px}
+  footer{padding:42px 18px;text-align:center;border-top:1px solid #b99b63}
+  footer p{margin-bottom:12px}footer a{display:inline-block;margin:4px 10px}
+  a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+  @media(max-width:650px){
+    header{display:grid;gap:12px;padding:16px 18px}nav{gap:6px 14px}
+    .origin{grid-template-columns:1fr 1fr;grid-template-areas:"bouleau bouleau" "grume sciage" "chene merisier"}
+    .origin .bouleau img{aspect-ratio:1.15;object-fit:contain;background:#f3eee4}
+    .workshop{grid-template-columns:1fr 1fr}.degauchissage{grid-column:1/-1;grid-row:auto}
+    .workshop .degauchissage img{aspect-ratio:1.2;object-fit:contain}
+    .origin,.workshop,.collection{gap:14px 10px}figcaption{font-size:.78rem}
+  }
+  @media(prefers-reduced-motion:reduce){:global(html){scroll-behavior:auto}}
+</style>

@@ -1,7 +1,25 @@
 ---
 import '../styles/global.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import photos from '../data/showroom.json';
+import originalPhotos from '../data/showroom.json';
+import accueil from '../data/accueil.json';
+
+const selected = Object.values(accueil);
+const replacements = new Map(selected.filter(photo => photo.key).map(photo => [`bois-${photo.key}.webp`, photo]));
+const additions = selected.filter(photo => !photo.key).map(photo => ({
+  src: photo.src,
+  thumb: photo.src,
+  title: photo.title,
+  width: photo.width,
+  height: photo.height,
+  categories: [photo.category === 'en-cours' ? 'atelier' : 'terminees']
+}));
+const photos = [...additions, ...originalPhotos.map(photo => {
+  const replacement = replacements.get(photo.src.split('/').at(-1) ?? '');
+  if (!replacement) return photo;
+  return { ...photo, src: replacement.src, thumb: replacement.src,
+    title: replacement.title, width: replacement.width, height: replacement.height };
+})];
 const gallery = photos.map((photo,index) => ({
   title:photo.title,
   indices:[index],

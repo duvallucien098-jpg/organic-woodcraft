@@ -1,0 +1,130 @@
+{
+  "grume": {
+    "src": "/accueil/grume.webp",
+    "title": "Avant sciage · La grume",
+    "width": 360,
+    "height": 480,
+    "key": "1cc13ca10e90",
+    "category": "en-cours"
+  },
+  "sciage": {
+    "src": "/accueil/sciage.webp",
+    "title": "Après sciage · Bois brut",
+    "width": 360,
+    "height": 480,
+    "key": "78f4efec3f4e",
+    "category": "en-cours"
+  },
+  "bouleau": {
+    "src": "/accueil/bouleau.webp",
+    "title": "Bouleau à la fourche",
+    "width": 787,
+    "height": 1050,
+    "key": "92fa18342d5c",
+    "category": "bois"
+  },
+  "chene": {
+    "src": "/accueil/chene.webp",
+    "title": "Plateaux de chêne brut",
+    "width": 787,
+    "height": 1050,
+    "key": "abc7a3175ec4",
+    "category": "bois"
+  },
+  "merisier": {
+    "src": "/accueil/merisier.webp",
+    "title": "Plateau de merisier brut",
+    "width": 787,
+    "height": 1050,
+    "key": "fd5332a9f5d5",
+    "category": "bois"
+  },
+  "degauchissage": {
+    "src": "/accueil/degauchissage.webp",
+    "title": "Bois après dégauchissage — chêne et châtaignier",
+    "width": 787,
+    "height": 1050,
+    "key": "",
+    "category": "en-cours"
+  },
+  "combine": {
+    "src": "/accueil/combine.webp",
+    "title": "Combiné SCM",
+    "width": 1400,
+    "height": 1050,
+    "key": "96f01f123f58",
+    "category": "en-cours"
+  },
+  "collage": {
+    "src": "/accueil/collage.webp",
+    "title": "Collage sous serre-joints",
+    "width": 1400,
+    "height": 694,
+    "key": "8b11b14611d6-sans-poids",
+    "category": "en-cours"
+  },
+  "acajou": {
+    "src": "/accueil/acajou.webp",
+    "title": "Plateau de table basse en acajou africain",
+    "width": 1400,
+    "height": 697,
+    "key": "62975e84855a",
+    "category": "terminees"
+  },
+  "lit": {
+    "src": "/accueil/lit.webp",
+    "title": "Plateau de lit en châtaignier huilé",
+    "width": 1400,
+    "height": 1050,
+    "key": "9eabf902aa40",
+    "category": "terminees"
+  },
+  "chene-amerique": {
+    "src": "/accueil/chene-amerique.webp",
+    "title": "Table basse en chêne d’Amérique",
+    "width": 1400,
+    "height": 697,
+    "key": "2df661c706fe",
+    "category": "terminees"
+  },
+  "grand-plateau": {
+    "src": "/accueil/grand-plateau.webp",
+    "title": "Grand plateau de service",
+    "width": 1400,
+    "height": 1050,
+    "key": "",
+    "category": "terminees"
+  },
+  "hetre": {
+    "src": "/accueil/hetre.webp",
+    "title": "Plateau de service en hêtre échauffé brut",
+    "width": 1400,
+    "height": 622,
+    "key": "357c9de1f996-retouche",
+    "category": "terminees"
+  },
+  "billot": {
+    "src": "/accueil/billot.webp",
+    "title": "Billot en merisier — aperçu de finition vernie",
+    "width": 1400,
+    "height": 1050,
+    "key": "f6c928043fea",
+    "category": "terminees"
+  },
+  "meuble-tv": {
+    "src": "/accueil/meuble-tv.webp",
+    "title": "Meuble TV en chêne et châtaignier",
+    "width": 1400,
+    "height": 697,
+    "key": "04a6b720a0d4",
+    "category": "terminees"
+  },
+  "planche-merisier": {
+    "src": "/accueil/planche-merisier.webp",
+    "title": "Planche à découper en merisier huilé",
+    "width": 1400,
+    "height": 788,
+    "key": "",
+    "category": "terminees"
+  }
+}

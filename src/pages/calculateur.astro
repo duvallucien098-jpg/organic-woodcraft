@@ -2,21 +2,21 @@
 import '../styles/global.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
 
-const stages = ['Frais scié', 'Brut sec', 'Raboté', 'Poncé', 'Verni', 'Lamellé-collé'];
+const stages = ['Frais scié', 'Brut sec', 'Raboté', 'Poncé', 'Verni'];
 // Fourchettes de vente €/m³, section « Vente de mes bois » du référentiel.
 const woods = [
-  ['Bouleau', [[600,675],[950,1050],[1900,2800],[8000,11300],[9100,13100],[2800,4800]]],
-  ['Cèdre', [[600,1200],[950,1900],[1900,2600],[8600,13600],[9900,16600],[3000,5200]]],
-  ['Châtaignier', [[775,1150],[1200,1800],[1900,2300],[8700,12500],[10100,14900],[3000,5000]]],
-  ['Chêne d’Amérique (type à confirmer)', [[1075,1600],[1700,2500],[2500,3600],[7000,8600],[7350,9500],[4200,7200]]],
-  ['Chêne de pays', [[1150,1900],[1800,3000],[2200,3200],[9700,15600],[11600,19100],[3600,6600]]],
-  ['Frêne', [[600,1200],[950,1900],[1900,3100],[8900,14600],[10500,17600],[3400,5600]]],
-  ['Hêtre', [[600,800],[950,1250],[1900,2200],[8000,11900],[9100,14100],[1900,3300]]],
-  ['If', [[1075,2925],[1700,4600],[2800,5200],[12100,23600],[14600,28600],[4800,8500]]],
-  ['Merisier', [[600,1475],[950,2300],[1900,3100],[9800,16100],[11600,19600],[3400,5600]]],
-  ['Noyer', [[1150,3050],[1800,4800],[2700,4800],[12600,22600],[15100,27100],[4500,8000]]],
-  ['Peuplier', [[600,600],[950,950],[1900,1900],[7000,9500],[7900,11000],[2000,3400]]],
-  ['Douglas', [[600,675],[950,1050],[1900,1900],[7100,10000],[8100,11700],[2000,3600]]],
+  ['Bouleau', [[600,675],[950,1050],[1900,2800],[8000,11300],[9100,13100]]],
+  ['Cèdre', [[600,1200],[950,1900],[1900,2600],[8600,13600],[9900,16600]]],
+  ['Châtaignier', [[775,1150],[1200,1800],[1900,2300],[8700,12500],[10100,14900]]],
+  ['Chêne d’Amérique (type à confirmer)', [[1075,1600],[1700,2500],[2500,3600],[7000,8600],[7350,9500]]],
+  ['Chêne de pays', [[1150,1900],[1800,3000],[2200,3200],[9700,15600],[11600,19100]]],
+  ['Frêne', [[600,1200],[950,1900],[1900,3100],[8900,14600],[10500,17600]]],
+  ['Hêtre', [[600,800],[950,1250],[1900,2200],[8000,11900],[9100,14100]]],
+  ['If', [[1075,2925],[1700,4600],[2800,5200],[12100,23600],[14600,28600]]],
+  ['Merisier', [[600,1475],[950,2300],[1900,3100],[9800,16100],[11600,19600]]],
+  ['Noyer', [[1150,3050],[1800,4800],[2700,4800],[12600,22600],[15100,27100]]],
+  ['Peuplier', [[600,600],[950,950],[1900,1900],[7000,9500],[7900,11000]]],
+  ['Douglas', [[600,675],[950,1050],[1900,1900],[7100,10000],[8100,11700]]],
 ] as const;
 ---
 <BaseLayout title="Calculateur de prix de plateau — Organic Woodcraft">
@@ -33,7 +33,7 @@ const woods = [
       <label>Préparation ou finition<select name="stade">{stages.map((stage, index) => <option value={index} selected={index === 2}>{stage}</option>)}</select></label>
       <label class="check"><input name="traitement" type="checkbox" checked /> Ajouter le traitement à 50 €/m²</label>
       <p class="note">Le traitement est calculé une seule fois sur la surface longueur × largeur. Le stade « Verni » comprend déjà le vernis. Décochez le traitement si vous ne souhaitez aucune opération supplémentaire.</p>
-      <p class="note">Le raboté est estimé à partir du brut sec, majoré de 15 %. Le lamellé-collé est calculé à partir du prix poncé, moins 25 €/m² de ponçage.</p>
+      <p class="note">Le raboté est estimé à partir du brut sec, majoré de 15 %.</p>
       <button>Calculer mon estimation</button>
       <output hidden></output>
       <a id="demander-ce-plateau" href="/furnitures#demande-de-devis" hidden>Demander un devis pour ce plateau</a>
@@ -71,10 +71,8 @@ const woods = [
       ? 12000
       : rates[3][1] * 0.85;
     const sandedPrice = volume * sandedRate;
-    const gluedPrice = Math.max(0, sandedPrice - area * 25);
     const prices = stageIndex === 2 ? dryRates
       : stageIndex === 3 ? [sandedPrice, sandedPrice]
-      : stageIndex === 5 ? [gluedPrice, gluedPrice]
       : [volume * min, volume * max];
     const surcharge = data.has('traitement') ? area * 50 : 0;
     const [low, high] = prices.map(price => euros.format(price + surcharge));

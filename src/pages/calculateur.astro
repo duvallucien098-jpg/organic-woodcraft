@@ -35,7 +35,7 @@ const woods = [
       <p class="note">Le traitement est calculé une seule fois sur la surface longueur × largeur. Le stade « Verni » comprend déjà le vernis. Décochez le traitement si vous ne souhaitez aucune opération supplémentaire.</p>
       <button>Calculer mon estimation</button>
       <output hidden></output>
-      <a id="demander-ce-plateau" href="/furnitures#demande-de-devis" hidden>Reprendre cette estimation dans une demande de devis</a>
+      <a id="demander-ce-plateau" href="/furnitures#demande-de-devis" hidden>Demander un devis pour ce plateau</a>
     </form>
     <noscript><p>Activez JavaScript pour calculer en ligne, ou demandez un devis.</p></noscript>
     <p class="note">Estimation indicative sous réserve de disponibilité et de validation du devis. Livraison, pose et formes spéciales, notamment en L, sont chiffrées sur devis.</p>
@@ -70,8 +70,6 @@ const woods = [
     const detail = `Surface : ${number.format(area)} m² · Volume : ${number.format(volume)} m³ · Supplément traitement : ${euros.format(surcharge)}`;
     output.textContent = `${range}\n${detail}`;
     output.hidden = false;
-    const project = `Plateau ${wood.value}, ${stage.selectedOptions[0].text}. Dimensions : ${length} × ${width} cm, épaisseur ${thickness} mm. Estimation : ${range}. ${detail}.`;
-    quote.href = `/furnitures?projet=${encodeURIComponent(project)}#demande-de-devis`;
     quote.hidden = false;
   });
 </script>

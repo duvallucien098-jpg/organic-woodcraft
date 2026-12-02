@@ -1,0 +1,92 @@
+---
+import '../styles/global.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const stages = ['Frais scié', 'Brut sec', 'Raboté', 'Poncé', 'Verni', 'Lamellé-collé'];
+// Fourchettes de vente €/m³, section « Vente de mes bois » du référentiel.
+const woods = [
+  ['Bouleau', [[600,675],[950,1050],[1900,2800],[8000,11300],[9100,13100],[2800,4800]]],
+  ['Cèdre', [[600,1200],[950,1900],[1900,2600],[8600,13600],[9900,16600],[3000,5200]]],
+  ['Châtaignier', [[775,1150],[1200,1800],[1900,2300],[8700,12500],[10100,14900],[3000,5000]]],
+  ['Chêne d’Amérique (type à confirmer)', [[1075,1600],[1700,2500],[2500,3600],[7000,8600],[7350,9500],[4200,7200]]],
+  ['Chêne de pays', [[1150,1900],[1800,3000],[2200,3200],[9700,15600],[11600,19100],[3600,6600]]],
+  ['Frêne', [[600,1200],[950,1900],[1900,3100],[8900,14600],[10500,17600],[3400,5600]]],
+  ['Hêtre', [[600,800],[950,1250],[1900,2200],[8000,11900],[9100,14100],[1900,3300]]],
+  ['If', [[1075,2925],[1700,4600],[2800,5200],[12100,23600],[14600,28600],[4800,8500]]],
+  ['Merisier', [[600,1475],[950,2300],[1900,3100],[9800,16100],[11600,19600],[3400,5600]]],
+  ['Noyer', [[1150,3050],[1800,4800],[2700,4800],[12600,22600],[15100,27100],[4500,8000]]],
+  ['Peuplier', [[600,600],[950,950],[1900,1900],[7000,9500],[7900,11000],[2000,3400]]],
+  ['Douglas', [[600,675],[950,1050],[1900,1900],[7100,10000],[8100,11700],[2000,3600]]],
+] as const;
+---
+<BaseLayout title="Calculateur de prix de plateau — Organic Woodcraft">
+  <section class="calculator">
+    <h1>Estimer le prix d’un plateau</h1>
+    <p>Indiquez les dimensions de votre plateau rectangulaire, l’essence et l’état de préparation souhaité.</p>
+    <form id="plateau-calculator">
+      <div class="dimensions">
+        <label>Longueur (cm)<input name="longueur" type="number" min="0.1" max="2000" step="any" required /></label>
+        <label>Largeur (cm)<input name="largeur" type="number" min="0.1" max="500" step="any" required /></label>
+        <label>Épaisseur (mm)<input name="epaisseur" type="number" min="0.1" max="500" step="any" required /></label>
+      </div>
+      <label>Essence de bois<select name="essence">{woods.map(([name, rates]) => <option data-rates={JSON.stringify(rates)} selected={name === 'Chêne de pays'}>{name}</option>)}</select></label>
+      <label>Préparation ou finition<select name="stade">{stages.map((stage, index) => <option value={index} selected={index === 2}>{stage}</option>)}</select></label>
+      <label class="check"><input name="traitement" type="checkbox" checked /> Ajouter le traitement à 50 €/m²</label>
+      <p class="note">Le traitement est calculé une seule fois sur la surface longueur × largeur. Le stade « Verni » comprend déjà le vernis. Décochez le traitement si vous ne souhaitez aucune opération supplémentaire.</p>
+      <button>Calculer mon estimation</button>
+      <output hidden></output>
+      <a id="demander-ce-plateau" href="/furnitures#demande-de-devis" hidden>Reprendre cette estimation dans une demande de devis</a>
+    </form>
+    <noscript><p>Activez JavaScript pour calculer en ligne, ou demandez un devis.</p></noscript>
+    <p class="note">Estimation indicative sous réserve de disponibilité et de validation du devis. Livraison, pose et formes spéciales, notamment en L, sont chiffrées sur devis.</p>
+    <a href="/furnitures#demande-de-devis">Demander un devis</a>
+  </section>
+</BaseLayout>
+<script>
+  const form = document.querySelector<HTMLFormElement>('#plateau-calculator')!;
+  const wood = form.elements.namedItem('essence') as HTMLSelectElement;
+  const stage = form.elements.namedItem('stade') as HTMLSelectElement;
+  const output = form.querySelector('output')!;
+  const quote = form.querySelector<HTMLAnchorElement>('#demander-ce-plateau')!;
+  const euros = new Intl.NumberFormat('fr-FR', {style:'currency',currency:'EUR'});
+  const number = new Intl.NumberFormat('fr-FR', {maximumFractionDigits:6});
+  form.addEventListener('input', () => {
+    output.hidden = true;
+    quote.hidden = true;
+  });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const length = Number(data.get('longueur'));
+    const width = Number(data.get('largeur'));
+    const thickness = Number(data.get('epaisseur'));
+    const area = (length / 100) * (width / 100);
+    const volume = area * (thickness / 1000);
+    const [min, max] = JSON.parse(wood.selectedOptions[0].dataset.rates!)[Number(stage.value)] as [number, number];
+    const surcharge = data.has('traitement') ? area * 50 : 0;
+    const low = euros.format(volume * min + surcharge);
+    const high = euros.format(volume * max + surcharge);
+    const range = low === high ? low : `${low} à ${high}`;
+    const detail = `Surface : ${number.format(area)} m² · Volume : ${number.format(volume)} m³ · Supplément traitement : ${euros.format(surcharge)}`;
+    output.textContent = `${range}\n${detail}`;
+    output.hidden = false;
+    const project = `Plateau ${wood.value}, ${stage.selectedOptions[0].text}. Dimensions : ${length} × ${width} cm, épaisseur ${thickness} mm. Estimation : ${range}. ${detail}.`;
+    quote.href = `/furnitures?projet=${encodeURIComponent(project)}#demande-de-devis`;
+    quote.hidden = false;
+  });
+</script>
+<style>
+  .calculator{max-width:780px;margin:auto;padding:36px 20px 60px}
+  h1{font:clamp(2rem,6vw,4rem)/1.1 Georgia,serif;margin:0 0 16px}
+  p{margin:0 0 16px}
+  form{display:grid;gap:14px;background:#f3eee4;border:1px solid #b99b63;padding:clamp(16px,4vw,28px);margin-bottom:20px}
+  .dimensions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  label{display:grid;gap:5px;font-weight:600}
+  input:not([type=checkbox]),select{width:100%;padding:8px;background:#fffefa;border:1px solid #a49172}
+  .check{display:flex;align-items:center;gap:8px}
+  button{justify-self:start;background:#201c17;color:#faf0de;padding:10px 18px;cursor:pointer}
+  output{white-space:pre-line;font-weight:700;color:#65461d}
+  a{text-decoration:underline;color:#785524}
+  .note{font-size:.875rem}
+  @media(max-width:480px){.dimensions{grid-template-columns:1fr}}
+</style>

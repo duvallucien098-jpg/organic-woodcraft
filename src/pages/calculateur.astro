@@ -33,6 +33,7 @@ const woods = [
       <label>Préparation ou finition<select name="stade">{stages.map((stage, index) => <option value={index} selected={index === 2}>{stage}</option>)}</select></label>
       <label class="check"><input name="traitement" type="checkbox" checked /> Ajouter le traitement à 50 €/m²</label>
       <p class="note">Le traitement est calculé une seule fois sur la surface longueur × largeur. Le stade « Verni » comprend déjà le vernis. Décochez le traitement si vous ne souhaitez aucune opération supplémentaire.</p>
+      <p class="note">Pour le bois raboté ou poncé, l’estimation utilise un tarif unique au m³.</p>
       <button>Calculer mon estimation</button>
       <output hidden></output>
       <a id="demander-ce-plateau" href="/furnitures#demande-de-devis" hidden>Demander un devis pour ce plateau</a>
@@ -62,10 +63,12 @@ const woods = [
     const thickness = Number(data.get('epaisseur'));
     const area = (length / 100) * (width / 100);
     const volume = area * (thickness / 1000);
-    const [min, max] = JSON.parse(wood.selectedOptions[0].dataset.rates!)[Number(stage.value)] as [number, number];
+    const stageIndex = Number(stage.value);
+    const [min, max] = JSON.parse(wood.selectedOptions[0].dataset.rates!)[stageIndex] as [number, number];
+    const fixedRate = stageIndex === 2 || stageIndex === 3 ? max * 0.85 : null;
     const surcharge = data.has('traitement') ? area * 50 : 0;
-    const low = euros.format(volume * min + surcharge);
-    const high = euros.format(volume * max + surcharge);
+    const low = euros.format(volume * (fixedRate ?? min) + surcharge);
+    const high = euros.format(volume * (fixedRate ?? max) + surcharge);
     const range = low === high ? low : `${low} à ${high}`;
     const detail = `Surface : ${number.format(area)} m² · Volume : ${number.format(volume)} m³ · Supplément traitement : ${euros.format(surcharge)}`;
     output.textContent = `${range}\n${detail}`;

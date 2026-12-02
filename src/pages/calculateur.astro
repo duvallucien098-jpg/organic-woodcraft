@@ -67,7 +67,9 @@ const woods = [
     const rates = JSON.parse(wood.selectedOptions[0].dataset.rates!) as [number, number][];
     const [min, max] = rates[stageIndex];
     const dryRates = rates[1].map(rate => volume * rate * 1.15);
-    const sandedRate = wood.value === 'Chêne de pays' ? 10000 : rates[3][1] * 0.85;
+    const sandedRate = (wood.value === 'Chêne de pays' || wood.value === 'Chêne d’Amérique (type à confirmer)')
+      ? 12000
+      : rates[3][1] * 0.85;
     const sandedPrice = volume * sandedRate;
     const gluedPrice = Math.max(0, sandedPrice - area * 25);
     const prices = stageIndex === 2 ? dryRates

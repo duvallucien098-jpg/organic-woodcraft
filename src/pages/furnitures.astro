@@ -12,12 +12,21 @@ const photos=selectedPhotos.flatMap(src=>{const photo=allPhotos.find(p=>p.src===
     <h2 id="titre-demande">Parlons de votre projet</h2>
     <p>Vous avez une idée de meuble ou de plateau sur mesure ? Laissez-moi vos coordonnées et décrivez votre projet. Je vous répondrai sous 7 jours pour échanger avec vous et préparer un devis adapté.</p>
     <p>Pour les fabrications sur mesure, comptez jusqu’à 6 semaines après validation du devis. Le délai de réalisation et les modalités de remise ou de livraison seront précisés sur votre devis.</p>
+    <div class="order-terms">
+      <h3>Paiement et remise de votre commande</h3>
+      <ul>
+        <li><strong>33,4 % d’acompte</strong> à la signature du devis. La fabrication commence après réception de l’acompte.</li>
+        <li><strong>33,3 %</strong> à mi-fabrication.</li>
+        <li><strong>33,3 %</strong> à la fin de la fabrication, lorsque la pièce est prête.</li>
+      </ul>
+      <p>Vous pouvez retirer votre commande à l’atelier. Si vous souhaitez une livraison, nous convenons ensemble de ses modalités et de son prix, qui s’ajoute à celui de la fabrication.</p>
+    </div>
     <form id="projet-sur-mesure" action="mailto:organic.woodcraft@gmail.com" method="post" enctype="text/plain">
       <label>Nom et prénom<input name="nom" autocomplete="name" maxlength="100" required /></label>
       <label>Adresse e-mail<input name="email" type="email" autocomplete="email" maxlength="180" required /></label>
       <label>Téléphone <span>(facultatif)</span><input name="telephone" type="tel" autocomplete="tel" maxlength="35" /></label>
       <label>Votre projet<textarea name="projet" rows="6" maxlength="1200" required placeholder="Type de pièce, dimensions, essence de bois et finition souhaitées"></textarea></label>
-      <p class="form-info" id="infos-demande">Lucien Duval utilise les coordonnées et le message que vous lui envoyez pour répondre à votre demande et préparer votre devis. Pour exercer vos droits sur ces données, écrivez à <a href="mailto:organic.woodcraft@gmail.com">organic.woodcraft@gmail.com</a>.</p>
+      <p class="form-info" id="infos-demande">Lucien Duval utilise les coordonnées et le message que vous lui envoyez pour répondre à votre demande et préparer votre devis. Voir la <a href="/confidentialite">politique de confidentialité</a>. Pour exercer vos droits, écrivez à <a href="mailto:organic.woodcraft@gmail.com">organic.woodcraft@gmail.com</a>.</p>
       <button type="submit" aria-describedby="envoi-mail">Préparer mon e-mail</button>
       <p class="form-info" id="envoi-mail">Votre messagerie s’ouvrira avec votre demande préremplie. Vous pourrez la relire avant de l’envoyer. Vous pouvez aussi m’appeler au <a href="tel:+33637228179">06 37 22 81 79</a>.</p>
     </form>
@@ -59,5 +68,9 @@ const photos=selectedPhotos.flatMap(src=>{const photo=allPhotos.find(p=>p.src===
   :is(input,textarea,button,a):focus-visible{outline:2px solid #785524;outline-offset:3px}
   .form-info{font-size:.875rem;margin:0;overflow-wrap:anywhere}
   a{color:#785524;text-decoration:underline}
+  .order-terms{margin:24px 0;padding:20px;border:1px solid #b99b63}
+  .order-terms ul{list-style:disc;padding-left:22px;margin:12px 0}
+  .order-terms li{margin:5px 0}
+  .order-terms p{margin:0}
   aside{border-top:1px solid #b99b63;margin-top:30px;padding:22px 0 0}
 </style>

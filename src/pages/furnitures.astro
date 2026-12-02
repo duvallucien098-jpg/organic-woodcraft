@@ -8,4 +8,56 @@ const photos=selectedPhotos.flatMap(src=>{const photo=allPhotos.find(p=>p.src===
 ---
 <BaseLayout title="Mobilier sur mesure — Organic Woodcraft" description="Tables, plans de travail, panneaux et mobilier en bois massif fabriqués à Saint-Jacut-les-Pins. Découvrez les réalisations Organic Woodcraft.">
   <CreationCollection title="Mobilier sur mesure" intro="Tables, plans de travail, panneaux et mobilier en bois massif, fabriqués à l’atelier de Saint-Jacut-les-Pins. Chaque projet commence par le choix du bois, des dimensions et de son usage." photos={photos} galleryUrl="/showroom#sur-mesure" galleryLabel="Voir les réalisations sur mesure"/>
+  <section class="project" id="demande-de-devis" aria-labelledby="titre-demande">
+    <h2 id="titre-demande">Parlons de votre projet</h2>
+    <p>Vous avez une idée de meuble ou de plateau sur mesure ? Laissez-moi vos coordonnées et décrivez votre projet. Je vous répondrai sous 7 jours pour échanger avec vous et préparer un devis adapté.</p>
+    <p>Pour les fabrications sur mesure, comptez jusqu’à 6 semaines après validation du devis. Le délai de réalisation et les modalités de remise ou de livraison seront précisés sur votre devis.</p>
+    <form id="projet-sur-mesure" action="mailto:organic.woodcraft@gmail.com" method="post" enctype="text/plain">
+      <label>Nom et prénom<input name="nom" autocomplete="name" maxlength="100" required /></label>
+      <label>Adresse e-mail<input name="email" type="email" autocomplete="email" maxlength="180" required /></label>
+      <label>Téléphone <span>(facultatif)</span><input name="telephone" type="tel" autocomplete="tel" maxlength="35" /></label>
+      <label>Votre projet<textarea name="projet" rows="6" maxlength="1200" required placeholder="Type de pièce, dimensions, essence de bois et finition souhaitées"></textarea></label>
+      <p class="form-info" id="infos-demande">Lucien Duval utilise les coordonnées et le message que vous lui envoyez pour répondre à votre demande et préparer votre devis. Pour exercer vos droits sur ces données, écrivez à <a href="mailto:organic.woodcraft@gmail.com">organic.woodcraft@gmail.com</a>.</p>
+      <button type="submit" aria-describedby="envoi-mail">Préparer mon e-mail</button>
+      <p class="form-info" id="envoi-mail">Votre messagerie s’ouvrira avec votre demande préremplie. Vous pourrez la relire avant de l’envoyer. Vous pouvez aussi m’appeler au <a href="tel:+33637228179">06 37 22 81 79</a>.</p>
+    </form>
+    <aside aria-labelledby="titre-calculateur">
+      <h3 id="titre-calculateur">Bientôt, le calculateur de prix</h3>
+      <p>Vous pourrez indiquer la longueur, la largeur, l’épaisseur, l’essence de bois et la finition de votre plateau pour obtenir une estimation immédiate. Le devis confirmera le prix de votre projet.</p>
+    </aside>
+  </section>
 </BaseLayout>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('#projet-sur-mesure');
+  form?.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const phone = String(data.get('telephone') ?? '').trim();
+    const lines = [
+      `Nom : ${data.get('nom')}`,
+      `E-mail : ${data.get('email')}`,
+      ...(phone ? [`Téléphone : ${phone}`] : []),
+      '',
+      String(data.get('projet') ?? ''),
+    ];
+    window.location.href = `mailto:organic.woodcraft@gmail.com?subject=${encodeURIComponent('Demande de devis sur mesure')}&body=${encodeURIComponent(lines.join('\r\n'))}`;
+  });
+</script>
+<style>
+  .project{max-width:780px;margin:0 auto 60px;padding:24px;color:#29241d}
+  h2,h3{font-family:Georgia,serif;font-weight:400;line-height:1.15}
+  h2{font-size:clamp(2rem,6vw,3rem);margin-bottom:16px}
+  h3{font-size:1.6rem;margin-bottom:10px}
+  p{margin:0 0 16px;line-height:1.65}
+  form{display:grid;gap:14px;padding:clamp(18px,4vw,32px);border:1px solid #b99b63;background:#f3eee4}
+  label{display:grid;gap:5px;font-weight:600}
+  label span{font-weight:400}
+  input,textarea{width:100%;border:1px solid #a49172;background:#fffefa;color:#29241d;padding:10px;font:inherit}
+  textarea{resize:vertical}
+  button{justify-self:start;padding:10px 18px;background:#201c17;color:#faf0de;cursor:pointer}
+  :is(input,textarea,button,a):focus-visible{outline:2px solid #785524;outline-offset:3px}
+  .form-info{font-size:.875rem;margin:0;overflow-wrap:anywhere}
+  a{color:#785524;text-decoration:underline}
+  aside{border-top:1px solid #b99b63;margin-top:30px;padding:22px 0 0}
+</style>

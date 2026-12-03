@@ -9,7 +9,7 @@ export default async function(req){
  let d;try{d=await req.json()}catch{return json({error:'JSON invalide'},400)}
  const {title,description,imageUrl,destinations,dryRun}=d;
  if(typeof title!=='string'||!title.trim()||title.length>200||typeof description!=='string'||description.length>1800||!Array.isArray(destinations)||!destinations.length||destinations.some(x=>!['facebook','instagram'].includes(x)))return json({error:'Champs invalides'},400);
- let u;try{u=new URL(imageUrl);if(u.origin!=='https://organic-woodcraft.fr'||!/^\/(showroom|accueil)\//.test(u.pathname)||! /\.(jpg|jpeg)$/i.test(u.pathname)||u.username||u.password||u.search||u.hash)throw 0;}catch{return json({error:'Photo JPEG publique du site requise'},400)}
+ let u;try{u=new URL(imageUrl);if(u.origin!=='https://organic-woodcraft.fr'||!((/^\/(showroom|accueil)\//.test(u.pathname)&&/\.(jpg|jpeg)$/i.test(u.pathname)&&!u.search)||(u.pathname==='/.netlify/functions/creations'&&/^\?photo=[a-f0-9-]{36}-[0-4]$/.test(u.search)))||u.username||u.password||u.hash)throw 0;}catch{return json({error:'Photo JPEG publique du site requise'},400)}
  const caption=title.trim()+'\n\n'+description.trim()+'\n\nhttps://organic-woodcraft.fr/showroom';
  if(dryRun===true)return json({dryRun:true,caption,destinations:[...new Set(destinations)],imageUrl:u.href});
  const results={};

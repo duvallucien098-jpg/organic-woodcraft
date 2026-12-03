@@ -1,10 +1,21 @@
 ---
 import SocialLinks from "./SocialLinks.astro";
 ---
-<footer class="bg-[#201c17] text-[#e3c18a] text-center pt-2 pb-4">
-  <div class="border-[#b99b63] border-t"></div>
-  Organic Woodcraft — Créations &amp; sur-mesure — Saint-Jacut-les-Pins
-  <p class="mt-2"><a class="underline" href="/mentions-legales">Mentions légales</a> · <a class="underline" href="/confidentialite">Confidentialité</a></p>
-  <p><a class="underline" href="/cgv">Conditions générales de vente</a></p>
+<footer class="ow-footer" id="contact">
+  <div class="ow-brand"><h2>Organic Woodcraft</h2><p>Créations &amp; sur-mesure</p><em>De la forêt au meuble</em></div>
+  <div class="ow-columns">
+    <section><h3>Nos créations</h3><a href="/furnitures">Mobilier et créations sur mesure</a><a href="/showroom">Showroom</a><a href="/#atelier">À l’atelier — créations en cours</a><a href="/gifts">Idées cadeaux</a></section>
+    <section><h3>Nos savoir-faire</h3><a href="/#titre">Sciage à façon</a><a href="/#titre">Plateaux bruts et rabotés</a><a href="/woods">Essences de bois</a><a href="/#atelier">Menuiserie artisanale</a></section>
+    <section><h3>Parlons de votre projet</h3><p>Saint-Jacut-les-Pins · Morbihan</p><a href="tel:+33637228179">06 37 22 81 79</a><a href="mailto:organic.woodcraft@gmail.com">organic.woodcraft@gmail.com</a></section>
+  </div>
   <SocialLinks />
+  <div class="ow-legal"><a href="/mentions-legales">Mentions légales</a><a href="/confidentialite">Confidentialité</a><a href="/cgv">CGV</a><p>© Organic Woodcraft · TVA non applicable, art. 293 B du CGI</p></div>
 </footer>
+<style>
+.ow-footer{background:#153328;color:#f1ebdd;padding:48px 24px 24px;text-align:center;border-top:1px solid #b99b63;font:16px/1.6 system-ui,sans-serif}
+.ow-brand h2{font:400 clamp(1.7rem,4vw,2.7rem) Georgia,serif;text-transform:uppercase;letter-spacing:.06em;color:#d1b478;margin:0 0 8px}.ow-brand p,.ow-brand em{color:#e5d5b8;margin:0}
+.ow-columns{max-width:1100px;margin:28px auto 0;border-top:1px solid #b99b63;border-bottom:1px solid #796f4a;padding:28px 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;text-align:left}
+.ow-columns h3{color:#d1b478;text-transform:uppercase;font-size:.85rem;letter-spacing:.09em;margin:0 0 12px}.ow-columns a{display:block;color:inherit;text-decoration:none;padding:4px 0;overflow-wrap:anywhere}.ow-columns p{margin:0;color:inherit}.ow-footer a:hover{text-decoration:underline;color:#f5deb0}.ow-footer a:focus-visible{outline:2px solid #d1b478;outline-offset:3px}
+.ow-legal{border-top:1px solid #796f4a;padding-top:16px;font-size:.78rem;color:#c6bda8}.ow-legal a{color:inherit;display:inline-block;margin:4px 10px}.ow-legal p{margin:8px 0 0}
+@media(max-width:680px){.ow-columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 16px}.ow-columns section:last-child{grid-column:1/-1;text-align:center}.ow-footer{padding:36px 18px 20px}}
+</style>

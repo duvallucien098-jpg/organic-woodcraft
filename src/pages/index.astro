@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
 import photos from "../data/accueil.json";
+import SocialLinks from "../components/SocialLinks.astro";
 
 const origin = ["grume", "sciage", "bouleau", "chene", "merisier"] as const;
 const atelier = ["degauchissage", "combine", "collage"] as const;
@@ -27,6 +28,7 @@ const email = "organic.woodcraft@gmail.com";
         <a href="/woods">Essences de bois</a>
         <a href="/showroom">Showroom</a>
         <a href="#contact">Contact</a>
+        <SocialLinks compact />
       </nav>
     </header>
     <main>
@@ -78,6 +80,7 @@ const email = "organic.woodcraft@gmail.com";
       <p>Organic Woodcraft · 56220 Saint-Jacut-les-Pins</p>
       <a href={`mailto:${email}`}>{email}</a>
       <a href="tel:+33637228179">06 37 22 81 79</a>
+      <SocialLinks />
       <p class="legal">TVA non applicable, art. 293 B du CGI</p>
       <a href="/mentions-legales">Mentions légales</a>
       <a href="/confidentialite">Confidentialité</a>

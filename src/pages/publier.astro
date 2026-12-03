@@ -1,0 +1,19 @@
+---
+import photos from '../data/showroom.json';
+const jpeg = photos.filter(p => /\.jpe?g$/i.test(p.src));
+---
+<html lang="fr"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="robots" content="noindex,nofollow"/><title>Publication — Organic Woodcraft</title></head><body>
+<main><h1>Organic Woodcraft</h1><h2>Publication réseaux sociaux</h2><p>Version de préparation : photo JPEG déjà hébergée sur le site. Ne modifie pas encore le showroom.</p>
+<form id="publish"><label>Mot de passe de publication<input id="password" type="password" autocomplete="off" required minlength="24"/></label><label>Titre<input id="title" required maxlength="200"/></label><label>Description<textarea id="description" maxlength="1800" rows="6"></textarea></label><label>Adresse HTTPS de la photo JPEG<input id="image" type="url" required placeholder="https://organic-woodcraft.fr/showroom/photo.jpg" list="photos"/></label><datalist id="photos">{jpeg.map(p=><option value={'https://organic-woodcraft.fr'+p.src}>{p.title}</option>)}</datalist><fieldset><legend>Destinations</legend><label><input type="checkbox" name="destination" value="facebook" checked/> Facebook</label><label><input type="checkbox" name="destination" value="instagram" checked/> Instagram</label></fieldset><button type="submit">Simuler la publication</button><button type="button" id="send" disabled>Publier sur les réseaux</button></form><pre id="result" role="status" aria-live="polite"></pre></main>
+<script>
+const form=document.querySelector<HTMLFormElement>('#publish')!;
+const send=document.querySelector<HTMLButtonElement>('#send')!;
+const result=document.querySelector<HTMLElement>('#result')!;
+const val=(id:string)=>document.querySelector<HTMLInputElement|HTMLTextAreaElement>('#'+id)!.value;
+let preview='';
+function payload(){return {title:val('title'),description:val('description'),imageUrl:val('image'),destinations:Array.from(form.querySelectorAll<HTMLInputElement>('input[name=destination]:checked')).map(x=>x.value)}}
+form.addEventListener('input',()=>{preview='';send.disabled=true;});
+async function run(dryRun:boolean){const data=payload();const snapshot=JSON.stringify(data);if(!form.reportValidity()||!data.destinations.length)return;if(!dryRun&&(snapshot!==preview||!confirm('Publier réellement sur les réseaux sélectionnés ?')))return;send.disabled=true;const submit=form.querySelector<HTMLButtonElement>('button[type=submit]')!;submit.disabled=true;result.textContent='Traitement…';try{const r=await fetch('/.netlify/functions/publish-creation',{method:'POST',headers:{'Content-Type':'application/json','Authorization':'Bearer '+val('password')},body:JSON.stringify({...data,dryRun})});const d=await r.json();result.textContent=JSON.stringify(d,null,2);if(dryRun&&r.ok&&d.dryRun&&snapshot===JSON.stringify(payload())){preview=snapshot;send.disabled=false;}else{preview='';}}catch{result.textContent='Erreur de connexion. Vérifiez les réseaux avant de réessayer.';preview='';}finally{submit.disabled=false;}}
+form.addEventListener('submit',e=>{e.preventDefault();void run(true);});send.addEventListener('click',()=>void run(false));
+</script>
+<style>body{background:#f8f4eb;color:#29241d;font:16px system-ui;margin:0}main{max-width:640px;margin:auto;padding:24px}h1{font-family:Georgia;color:#785524}label{display:block;margin:14px 0}input:not([type=checkbox]),textarea{box-sizing:border-box;width:100%;padding:12px;border:1px solid #b99b63;border-radius:6px;font:inherit;background:white}fieldset{border:1px solid #b99b63}button{width:100%;padding:14px;margin-top:12px;background:#29241d;color:#fff4d8;border:0;border-radius:6px;font:inherit}button:disabled{opacity:.5}pre{white-space:pre-wrap;overflow-wrap:anywhere}</style></body></html>

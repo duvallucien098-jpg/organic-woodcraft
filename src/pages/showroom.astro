@@ -41,7 +41,12 @@ const categories = [ ['tout','Tout découvrir'], ['terminees','Réalisations ter
 <BaseLayout title="Le showroom — Organic Woodcraft" description="Découvrez les réalisations Organic Woodcraft : mobilier, planches, créations en cours et vie de l’atelier, de la forêt au meuble.">
 <section class="showroom">
   <div class="intro"><p class="eyebrow">DE LA FORÊT AU MEUBLE</p><h1>Le showroom</h1><p>Le bois, le geste et les créations. Entrez dans l’univers d’Organic Woodcraft, de la grume aux dernières finitions.</p></div>
-  <nav class="filters" aria-label="Rubriques du showroom">{categories.map(([id,label]) => <button type="button" data-filter={id} aria-pressed={id==='tout'}>{label}</button>)}</nav>
+  <section id="new-creations" hidden><h2>Dernières créations</h2><div id="new-creation-list" class="gallery"></div></section>
+<script>
+async function loadCreations(){try{const response=await fetch('/.netlify/functions/creations');if(!response.ok)return;const items=await response.json();if(!Array.isArray(items)||!items.length)return;const list=document.querySelector('#new-creation-list')!;for(const item of items){const article=document.createElement('article');article.className='photo-card';const h=document.createElement('h3');h.textContent=item.title;article.append(h);for(const src of item.images){const img=document.createElement('img');img.src=src;img.alt=item.title;img.loading='lazy';img.style.width='100%';article.append(img);}const p=document.createElement('p');p.textContent=[item.wood,item.dimensions,item.finish,item.price,item.description].filter(Boolean).join(' · ');article.append(p);list.append(article);}document.querySelector<HTMLElement>('#new-creations')!.hidden=false;}catch{/* existing showroom remains available */}}
+void loadCreations();
+</script>
+<nav class="filters" aria-label="Rubriques du showroom">{categories.map(([id,label]) => <button type="button" data-filter={id} aria-pressed={id==='tout'}>{label}</button>)}</nav>
   <div class="gallery-heading"><h2 id="gallery-title">Tout découvrir</h2><p id="photo-count" aria-live="polite">{photos.length} photos</p></div>
   <div id="wood-panel" hidden><h2>La singularité du bois massif</h2><p>Chêne, châtaignier, merisier… Chaque essence possède son veinage et sa personnalité. Le bois est séché naturellement avant d’être transformé à l’atelier.</p><a href="/woods">Découvrir les essences de bois →</a></div>
   <p id="empty-gallery" hidden>Les photos de cette rubrique sont en cours d’ajout. Revenez bientôt découvrir les nouvelles créations Organic Woodcraft.</p>

@@ -1,0 +1,73 @@
+---
+const tableauDeBord = "https://deploy-preview-2--organic-woodcraft-wxpf.netlify.app/gestion-privee/";
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#10291b" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/mes-outils/logo-dore-192.png" />
+    <link rel="apple-touch-icon" href="/mes-outils/logo-dore-192.png" />
+    <link rel="manifest" href="/mes-outils/manifest.webmanifest" />
+    <title>Organic Woodcraft · Mes outils</title>
+    <script is:inline define:vars={{ tableauDeBord }}>
+      const launch = new URLSearchParams(location.search).get("ouvrir") === "1"
+        || matchMedia("(display-mode: standalone)").matches;
+      if (launch && navigator.onLine) location.replace(tableauDeBord);
+    </script>
+  </head>
+  <body>
+    <main>
+      <a class="brand" href={tableauDeBord} aria-label="Ouvrir mes outils Organic Woodcraft">
+        <img src="/mes-outils/logo-dore-512.png" alt="Organic Woodcraft" width="512" height="512" />
+      </a>
+      <h1>Mes outils</h1>
+      <button id="install" type="button" hidden>Installer sur mon écran d’accueil</button>
+      <p id="aide">Dans Chrome, ouvre le menu <b>⋮</b>, puis choisis <b>Ajouter à l’écran d’accueil</b> et <b>Installer</b>.</p>
+      <a class="ouvrir" href={tableauDeBord}>Ouvrir mes outils</a>
+      <p id="etat" role="status"></p>
+    </main>
+    <script is:inline>
+      const installButton = document.getElementById("install");
+      const aide = document.getElementById("aide");
+      const etat = document.getElementById("etat");
+      let installation;
+      window.addEventListener("beforeinstallprompt", (event) => {
+        event.preventDefault();
+        installation = event;
+        installButton.hidden = false;
+        aide.hidden = true;
+      });
+      installButton.addEventListener("click", async () => {
+        if (!installation) return;
+        const prompt = installation;
+        installation = undefined;
+        installButton.hidden = true;
+        await prompt.prompt();
+        const { outcome } = await prompt.userChoice;
+        aide.hidden = outcome === "accepted";
+        if (outcome === "accepted") etat.textContent = "Ton icône est prête sur l’écran d’accueil.";
+      });
+      if ("serviceWorker" in navigator) {
+        navigator.serviceWorker.register("/mes-outils/service-worker.js").catch(() => {});
+      }
+      if (!navigator.onLine) etat.textContent = "Connecte-toi à Internet pour ouvrir tes outils.";
+    </script>
+  </body>
+</html>
+<style>
+  :global(html) { color-scheme: dark; }
+  body { margin: 0; min-height: 100dvh; display: grid; place-items: center; padding: 1.25rem; box-sizing: border-box; background: radial-gradient(ellipse at 50% 20%, #245036, #10291b 60%, #081b11); color: #fff3d4; font: 1rem/1.5 system-ui,sans-serif; }
+  main { width: min(100%, 25rem); text-align: center; }
+  .brand { display: block; width: min(72vw, 15rem); margin: auto; overflow: hidden; border-radius: 1.5rem; border: 2px solid #d5ab62; box-shadow: 0 .45rem 1.3rem #06190c88; }
+  img { display: block; width: 100%; height: auto; }
+  h1 { font: 600 clamp(2rem, 8vw, 2.45rem)/1.1 Georgia,serif; color: #f5ce86; margin: 1.2rem 0 .85rem; }
+  p { margin: .75rem auto; max-width: 22rem; }
+  button, .ouvrir { box-sizing: border-box; width: min(100%,22rem); margin: .4rem auto; min-height: 3rem; padding: .65rem .85rem; border: 1px solid #e6bf78; border-radius: .75rem; font: 650 1rem/1.4 system-ui,sans-serif; text-decoration: none; cursor: pointer; }
+  button { background: #e6bf78; color: #20180b; }
+  .ouvrir { display: block; background: #153824; color: #fff0c9; }
+  :is(a,button):focus-visible { outline: 2px solid #ffdc94; outline-offset: 4px; }
+  #etat:empty { display: none; }
+</style>

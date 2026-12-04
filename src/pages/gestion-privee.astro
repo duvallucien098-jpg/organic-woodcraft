@@ -1,25 +1,234 @@
 ---
+import { Image } from "astro:assets";
+import logo from "../components/logo.png";
+
+const atelier = "https://organic-woodcraft-atelier.faithfuljay8.chatgpt.site";
+const tarifs = "https://organic-woodcraft-tarifs-bible.faithfuljay8.chatgpt.site";
+const meta = "https://business.facebook.com";
+const tools = [
+  { label: "Site officiel", href: "https://organic-woodcraft.fr/", icon: "globe", color: "#82452e", photo: "/accueil/acajou.webp" },
+  { label: "Mes créations", href: "#creation", icon: "tools", color: "#946b43", photo: "/showroom/thumbs/bois-4cc1a6033ea7.webp" },
+  { label: "Calculateurs", href: atelier + "/calculateurs", icon: "calculator", color: "#a27342", photo: "/accueil/lit.webp" },
+  { label: "Tarifs du bois", href: tarifs + "/", icon: "list", color: "#603b29" },
+  { label: "Pilotage d’entreprise", href: atelier + "/", icon: "chart", color: "#9b5442", photo: "/accueil/planche-merisier.webp" },
+  { label: "Marché de Noël", href: "#stock", icon: "tree", color: "#9a795d", photo: "/showroom/thumbs/bois-357c9de1f996-retouche.webp" },
+  { label: "Publications & réseaux sociaux", href: "#reseaux", icon: "share", color: "#a08e68", photo: "/accueil/bouleau.webp" },
+  { label: "Messagerie", href: meta + "/latest/inbox/all", icon: "message", color: "#b29667", photo: "/showroom/thumbs/bois-fe08d9059dd9.webp" },
+  { label: "Bible des essences", href: tarifs + "/bible.html", icon: "book", color: "#83583e", photo: "/accueil/chene-amerique.webp" },
+  { label: "Paramètres", href: "#parametres", icon: "settings", color: "#a66b42", photo: "/showroom/thumbs/bois-2f0487fca099.webp" },
+];
+
+const icons: Record<string, string> = {
+  globe: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Zm0 0c2.76 0 5-4.48 5-10S14.76 2 12 2 7 6.48 7 12s2.24 10 5 10ZM2 12h20",
+  tools: "m14 6 4 4m-7-7 10 10-3 3-10-10 3-3Zm1 7-9 9 2 2 9-9M4 4l4 4m9 9 4 4",
+  calculator: "M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm2 4h8M8 11h1m6 0h1m-8 3h1m6 0h1m-8 3h1m6 0h1",
+  list: "M7 3h10v18H7zm3 5h4m-4 4h4m-4 4h4",
+  chart: "M3 3v18h18M8 16v-4m5 4V8m5 8V5",
+  tree: "m12 2 5 7h-3l5 6h-4l5 5H4l5-5H5l5-6H7l5-7Zm0 18v2",
+  share: "M8 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm14-7a3 3 0 1 1-6 0 3 3 0 0 1 6 0Zm0 14a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM8 11l8-5m-8 7 8 5",
+  message: "M21 11a8 8 0 0 1-8 8H8l-5 3V11a8 8 0 0 1 8-8h2a8 8 0 0 1 8 8Zm-13 0h8",
+  book: "M12 6C8 3 5 3 2 4v15c3-1 6-1 10 2 4-3 7-3 10-2V4c-3-1-6-1-10 2Zm0 0v15",
+  settings: "m10 3-.8 2.5L7 6.8 4.5 6l-2 3.5 1.8 1.8v1.4l-1.8 1.8L4.5 18l2.5-.8 2.2 1.3.8 2.5h4l.8-2.5 2.2-1.3 2.5.8 2-3.5-1.8-1.8v-1.4l1.8-1.8-2-3.5-2.5.8-2.2-1.3L14 3h-4Zm5 9a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z",
+};
 ---
-<!doctype html><html lang="fr"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><meta name="robots" content="noindex,nofollow"/><link rel="icon" href="/favicon.svg"/><link rel="apple-touch-icon" href="/apple-touch-icon.png"/><meta name="theme-color" content="#15372b"/><title>Organic Woodcraft — Gestion privée</title></head><body>
-<header><small>ORGANIC WOODCRAFT</small><h1>Interface de gestion privée</h1><p>De la forêt au meuble</p></header>
-<main><aside>Version de développement • Brouillons locaux uniquement. Aucune publication automatique ni connexion Meta active. Ne pas saisir de données confidentielles.</aside>
-<nav><a class="tool" href="https://organic-woodcraft.fr" target="_blank" rel="noopener">Site officiel</a><a class="tool" href="https://organic-woodcraft-tarifs-bible.faithfuljay8.chatgpt.site/outils.html" target="_blank" rel="noopener">Portail des outils existants</a><a class="tool" href="https://organic-woodcraft-tarifs-bible.faithfuljay8.chatgpt.site/bible.html" target="_blank" rel="noopener">Bible et tarifs du bois</a><button data-tab="creation" data-wood="Chêne de pays" style="--wood:#c59a60;--wood-ink:#302117">Nouvelle création</button><button data-tab="reseaux" data-wood="Acajou africain" style="--wood:#945037;--wood-ink:#fff5de">Publications &amp; réseaux sociaux</button><button data-tab="pilotage" data-wood="Merisier" style="--wood:#bd7950;--wood-ink:#302117">Pilotage d’entreprise</button><button data-tab="messages" data-wood="Frêne" style="--wood:#e0cba3;--wood-ink:#302117">Messagerie</button><button data-tab="stats" data-wood="Noyer" style="--wood:#72503b;--wood-ink:#fff5de">Statistiques</button><button data-tab="parametres" data-wood="Douglas" style="--wood:#d39c6e;--wood-ink:#302117">Paramètres</button><button data-tab="stock" data-wood="Hêtre échauffé" style="--wood:#c5aa91;--wood-ink:#302117">Marché de Noël</button></nav>
-<section id="creation" hidden><h2>Nouvelle création</h2><form id="draft"><label>Nom<input name="title" required maxlength="150"/></label><label>Essence<input name="wood" maxlength="100"/></label><label>Description<textarea name="description" rows="5"></textarea></label><label>Prix (€)<input name="price" type="number" min="0" step=".01"/></label><label>Photos (aperçu temporaire)<input id="photos" type="file" accept="image/*" multiple/></label><div id="preview"></div><fieldset><legend>Destinations souhaitées</legend><label><input type="checkbox" name="dest" value="Site officiel" checked/> Site officiel</label><label><input type="checkbox" name="dest" value="Facebook" checked/> Facebook</label><label><input type="checkbox" name="dest" value="Instagram" checked/> Instagram</label></fieldset><button type="submit">Enregistrer le brouillon</button><p id="status" role="status"></p></form></section>
-<section id="reseaux" hidden><h2>Publications &amp; réseaux sociaux</h2><p>Prépare tes textes ici, puis publie manuellement dans Meta Business Suite.</p><a href="https://business.facebook.com/" target="_blank" rel="noopener noreferrer">Ouvrir Meta Business Suite</a><h3>Brouillons enregistrés sur cet appareil</h3><button id="exportdrafts" type="button">Sauvegarder les brouillons (JSON)</button><div id="drafts"></div></section>
-<section id="pilotage" hidden><h2>Pilotage d’entreprise</h2><p>Retrouve tes devis, chantiers et suivi de l’atelier dans le portail existant. Le lien direct reste à identifier.</p><a href="https://organic-woodcraft-tarifs-bible.faithfuljay8.chatgpt.site/outils.html" target="_blank" rel="noopener noreferrer">Ouvrir le portail de pilotage</a></section>
-<section id="messages" hidden><h2>Messagerie</h2><p>Connexion Meta non configurée.</p><a href="https://business.facebook.com/" target="_blank" rel="noopener noreferrer">Ouvrir la messagerie Meta</a></section>
-<section id="stats" hidden><h2>Statistiques</h2><p id="count"></p><p>Audience et performances Meta : non connectées.</p></section>
-<section id="stock" hidden><h2>Marché de Noël — 12 décembre</h2><p>Suivi initial renseigné le 4 décembre.</p><div id="stockrows"></div><p id="stocktotal"></p><button id="stockexport" type="button">Exporter le suivi CSV</button> <button id="stocksave">Enregistrer le suivi</button><p id="stockstatus" role="status"></p></section><section id="parametres" hidden><h2>Paramètres</h2><p>Authentification serveur et stockage partagé à configurer avant mise en production. Aucun jeton API ne doit être enregistré dans le navigateur ou le dépôt GitHub.</p></section></main>
-<script is:inline>
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" content="#10291f" />
+    <link rel="icon" href="/gestion-privee/icone-192.png" />
+    <link rel="apple-touch-icon" href="/gestion-privee/icone-192.png" />
+    <link rel="manifest" href="/gestion-privee/manifest.webmanifest" />
+    <title>Organic Woodcraft · Mes outils</title>
+  </head>
+  <body>
+    <header id="accueil">
+      <a class="brand" href="#accueil" aria-label="Organic Woodcraft, accueil des outils">
+        <Image src={logo} alt="" width={160} height={161} loading="eager" />
+      </a>
+      <h1>Mes outils</h1>
+    </header>
+    <main>
+      <nav aria-label="Outils Organic Woodcraft">
+        {tools.map(({ label, href, icon, color, photo }) => (
+          <a class="tool" href={href} style={{
+            "--wood-color": color,
+            "--wood-photo": photo ? `url("${photo}")` : "none",
+          }}>
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d={icons[icon]} />
+            </svg>
+            <span>{label}</span>
+          </a>
+        ))}
+      </nav>
+
+      <section id="creation" class="module" tabindex="-1">
+        <h2>Nouvelle création</h2>
+        <form id="draft">
+          <label>Nom<input name="title" required maxlength="150" /></label>
+          <label>Essence<input name="wood" maxlength="100" /></label>
+          <label>Description<textarea name="description" rows="5"></textarea></label>
+          <label>Prix (€)<input name="price" type="number" min="0" step=".01" /></label>
+          <label>Photos (aperçu temporaire)<input id="photos" type="file" accept="image/*" multiple /></label>
+          <div id="preview"></div>
+          <fieldset>
+            <legend>Destinations souhaitées</legend>
+            <label><input type="checkbox" name="dest" value="Site officiel" checked /> Site officiel</label>
+            <label><input type="checkbox" name="dest" value="Facebook" checked /> Facebook</label>
+            <label><input type="checkbox" name="dest" value="Instagram" checked /> Instagram</label>
+          </fieldset>
+          <button type="submit">Enregistrer le brouillon</button>
+          <p id="status" role="status"></p>
+        </form>
+        <a href="#reseaux">Voir les brouillons</a>
+      </section>
+
+      <section id="reseaux" class="module" tabindex="-1">
+        <h2>Publications &amp; réseaux sociaux</h2>
+        <p>Prépare tes textes ici, puis publie dans Meta Business Suite.</p>
+        <a href={meta + "/latest/posts/published"}>Ouvrir les publications dans Meta Business Suite</a>
+        <h3>Brouillons enregistrés sur cet appareil</h3>
+        <p><a href="#creation">Ajouter une création</a></p>
+        <button id="exportdrafts" type="button">Sauvegarder les brouillons (JSON)</button>
+        <div id="drafts"></div>
+      </section>
+
+      <section id="stock" class="module" tabindex="-1">
+        <h2>Marché de Noël du 12 décembre</h2>
+        <div id="stockrows"></div>
+        <p id="stocktotal"></p>
+        <button id="stockexport" type="button">Exporter le suivi CSV</button>
+        <button id="stocksave" type="button">Enregistrer le suivi</button>
+        <p id="stockstatus" role="status"></p>
+      </section>
+
+      <section id="parametres" class="module" tabindex="-1">
+        <h2>Paramètres</h2>
+        <p>Les brouillons et le suivi du marché sont enregistrés dans ce navigateur.</p>
+        <a href="#stats">Statistiques</a>
+      </section>
+
+      <section id="stats" class="module" tabindex="-1">
+        <h2>Statistiques</h2>
+        <p id="count"></p>
+        <a href={meta + "/latest/insights/overview"}>Ouvrir les statistiques dans Meta Business Suite</a>
+      </section>
+    </main>
+    <script is:inline>
 const initialStock=[{name:'Planches à découper',done:27,pending:0},{name:'Plateaux de lit',done:0,pending:3},{name:'Plateaux de service',done:0,pending:4},{name:'Dessous de plat',done:0,pending:2},{name:'Paires de boucles d’oreilles',done:0,pending:0}];let stock=initialStock;try{const saved=JSON.parse(localStorage.getItem('ow-stock-v1'));if(Array.isArray(saved)&&saved.length===initialStock.length)stock=saved}catch{};const sr=document.getElementById('stockrows');function totals(){document.getElementById('stocktotal').textContent=stock.reduce((a,b)=>a+b.done,0)+' terminés • '+stock.reduce((a,b)=>a+b.pending,0)+' en cours'};stock.forEach((s,i)=>{const a=document.createElement('article'),h=document.createElement('h3');h.textContent=s.name;a.append(h);for(const [k,t] of [['done','Terminés'],['pending','En cours']]){const l=document.createElement('label'),n=document.createElement('input');l.textContent=t;n.type='number';n.min='0';n.step='1';n.value=s[k];n.oninput=()=>{stock[i][k]=Math.max(0,Math.floor(Number(n.value)||0));totals()};l.append(n);a.append(l)}sr.append(a)});totals();document.getElementById('stockexport').onclick=()=>{const csv='Création;Terminés;En cours\n'+stock.map(s=>[s.name,s.done,s.pending].join(';')).join('\n');const u=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='organic-woodcraft-marche-noel.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};document.getElementById('stocksave').onclick=()=>{try{localStorage.setItem('ow-stock-v1',JSON.stringify(stock));document.getElementById('stockstatus').textContent='Suivi enregistré sur cet appareil.'}catch{document.getElementById('stockstatus').textContent='Stockage indisponible.'}};
 const key='ow-drafts-v1';let drafts=[];try{drafts=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(drafts))drafts=[]}catch{}
 const form=document.getElementById('draft'),status=document.getElementById('status');function persist(next){try{localStorage.setItem(key,JSON.stringify(next));drafts=next;render();return true}catch{status.textContent='Stockage local indisponible.';return false}}
 document.getElementById('exportdrafts').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(drafts,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='organic-woodcraft-brouillons.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
-function render(){const root=document.getElementById('drafts');root.replaceChildren();document.getElementById('count').textContent=drafts.length+' brouillon(s) local(aux)';if(!drafts.length)root.textContent='Aucun brouillon.';drafts.forEach((d,i)=>{const a=document.createElement('article'),h=document.createElement('h3'),p=document.createElement('p'),b=document.createElement('button'),c=document.createElement('button');h.textContent=d.title;p.textContent=[d.wood,d.description,d.price?d.price+' €':'',d.dest.join(' • ')].filter(Boolean).join('\n');b.textContent='Copier le texte';b.onclick=async()=>{try{await navigator.clipboard.writeText(d.title+'\n'+p.textContent);b.textContent='Copié'}catch{b.textContent='Copie indisponible'}};c.textContent='Supprimer';c.onclick=()=>{if(confirm('Supprimer ce brouillon ?'))persist(drafts.filter((_,j)=>j!==i))};a.append(h,p,b,c);root.append(a)})}
-document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{document.querySelectorAll('main section').forEach(s=>s.hidden=s.id!==b.dataset.tab);document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));document.getElementById(b.dataset.tab)?.scrollIntoView({block:"start",behavior:"auto"})});
+function render(){const root=document.getElementById('drafts');root.replaceChildren();document.getElementById('count').textContent=drafts.length + (drafts.length === 1 ? ' brouillon local' : ' brouillons locaux');if(!drafts.length)root.textContent='Aucun brouillon.';drafts.forEach((d,i)=>{const a=document.createElement('article'),h=document.createElement('h3'),p=document.createElement('p'),b=document.createElement('button'),c=document.createElement('button');h.textContent=d.title;p.textContent=[d.wood,d.description,d.price?d.price+' €':'',d.dest.join(' • ')].filter(Boolean).join('\n');b.textContent='Copier le texte';b.onclick=async()=>{try{await navigator.clipboard.writeText(d.title+'\n'+p.textContent);b.textContent='Copié'}catch{b.textContent='Copie indisponible'}};c.textContent='Supprimer';c.onclick=()=>{if(confirm('Supprimer ce brouillon ?'))persist(drafts.filter((_,j)=>j!==i))};a.append(h,p,b,c);root.append(a)})}
 let urls=[];document.getElementById('photos').onchange=e=>{urls.forEach(URL.revokeObjectURL);urls=[];const p=document.getElementById('preview');p.replaceChildren();Array.from(e.target.files).slice(0,12).forEach(f=>{if(!f.type.startsWith('image/'))return;const u=URL.createObjectURL(f);urls.push(u);const img=document.createElement('img');img.src=u;img.alt=f.name;p.append(img)})};
-form.onsubmit=e=>{e.preventDefault();const f=new FormData(form);const d={title:String(f.get('title')).trim(),wood:String(f.get('wood')),description:String(f.get('description')),price:String(f.get('price')),dest:f.getAll('dest')};if(!d.title)return;if(persist([d,...drafts]))status.textContent='Brouillon enregistré. Les photos ne sont pas conservées.'};render();
-</script>
-<style is:global>
-*{box-sizing:border-box}body{margin:0;background:#f8f5ed;color:#24352d;font:16px system-ui,sans-serif}header{background:#15372b;color:#e3c88c;text-align:center;padding:30px 15px}header h1{font:normal 30px Georgia,serif;margin:12px 0}header p{margin:0}main{max-width:850px;margin:auto;padding:16px}aside{font-size:13px;border:1px solid #bba66e;padding:12px;border-radius:8px}nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:20px 0}button,a{font:inherit}button{background:#15372b;color:#fff;border:1px solid #a68b4c;border-radius:8px;padding:12px;cursor:pointer}nav button{min-height:64px}button[aria-pressed=true]{background:#806a36}section{scroll-margin-top:16px;background:white;border:1px solid #ddd3ba;border-radius:12px;padding:20px}h2,h3{font-family:Georgia,serif}label{display:block;margin:12px 0}input:not([type=checkbox]),textarea{display:block;width:100%;padding:10px;border:1px solid #aaa;border-radius:5px;font:inherit;margin-top:5px}fieldset{border:1px solid #ddd3ba;margin:16px 0}#preview{display:flex;flex-wrap:wrap;gap:8px}#preview img{width:90px;height:90px;object-fit:cover}article{border-top:1px solid #ddd3ba;padding:12px 0}article p{white-space:pre-wrap;overflow-wrap:anywhere}article button{margin:4px}a{color:#315d45} [hidden]{display:none!important}
-.tool{display:flex;align-items:center;justify-content:center;text-align:center;background:#fffdf6;border:1px solid #a68b4c;border-radius:8px;padding:12px;color:#15372b;text-decoration:none;min-height:64px}nav button{background:#fffdf6;color:#15372b}nav button[aria-pressed=true]{background:#15372b;color:#fff}header{background:radial-gradient(ellipse at top,#31533b,#102b20 75%);border-bottom:3px double #c5a36a;padding:38px 18px}header small{letter-spacing:.18em}header h1{font-size:clamp(25px,6vw,36px)}body{background:#f7f2e7}nav button,nav .tool{position:relative;background:linear-gradient(145deg,#244634,#102b20);color:#f7e6bf;border:1px solid #bca064;border-radius:14px;min-height:94px;box-shadow:0 3px 8px #18332320;font-family:Georgia,serif;font-weight:bold}nav button[aria-pressed=true]{color:var(--wood-ink,#302117);background:repeating-linear-gradient(3deg,transparent 0px,#40271918 2px,transparent 5px,transparent 9px),linear-gradient(110deg,#ffffff22,transparent 40%,#40271922),var(--wood,#c59a60)}nav button[aria-pressed=true]::after{content:attr(data-wood);display:block;font:11px system-ui;margin-top:8px}section{border:1px solid #bca064;box-shadow:0 5px 20px #18332312;border-radius:16px}section h2{color:#15372b;border-bottom:1px solid #c5a36a;padding-bottom:12px}aside{background:#fffaf0} </style></body></html>
+form.onsubmit=e=>{e.preventDefault();const f=new FormData(form);const d={title:String(f.get('title')).trim(),wood:String(f.get('wood')),description:String(f.get('description')),price:String(f.get('price')),dest:f.getAll('dest')};if(!d.title)return;if(persist([d,...drafts]))status.textContent='Brouillon enregistré. Les photos ne sont pas conservées.'};render();    </script>
+    <style is:global>
+      :root {
+        color-scheme: dark;
+        --gold: #d6b67a;
+        --ivory: #f9eacf;
+        --forest: #10291f;
+      }
+
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: radial-gradient(ellipse at 50% 0, #244836, var(--forest) 38rem, #0d231b);
+        color: var(--ivory);
+        font: 1rem/1.5 system-ui, sans-serif;
+      }
+
+      header { text-align: center; padding: 1.5rem 1rem 0.85rem; }
+      .brand { display: inline-flex; border-radius: 50%; }
+      .brand img { display: block; width: clamp(7rem, 26vw, 10rem); height: auto; }
+      h1, h2, h3 { font-family: Georgia, serif; }
+      h1 { margin: 0.45rem 0 0; color: var(--gold); font-size: clamp(1.7rem, 6vw, 2.35rem); font-weight: normal; }
+      main { width: min(100% - 1.75rem, 44rem); margin: auto; padding-bottom: 2rem; }
+      nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }
+      .tool {
+        position: relative;
+        display: grid;
+        align-content: center;
+        justify-items: center;
+        gap: 0.4rem;
+        isolation: isolate;
+        overflow: hidden;
+        min-height: 5.3rem;
+        padding: 0.65rem 0.35rem;
+        border: 1px solid #aa8d61;
+        border-radius: 0.75rem;
+        background: linear-gradient(155deg, #274a37, #142f24 72%);
+        box-shadow: inset 0 1px 0 #f6d69d27, 0 3px 6px #0004;
+        color: var(--ivory);
+        text-align: center;
+        text-decoration: none;
+        font: 600 clamp(0.94rem, 3.6vw, 1.15rem)/1.2 Georgia, serif;
+      }
+
+      .tool svg { color: var(--gold); }
+      .tool::before {
+        position: absolute;
+        z-index: -1;
+        inset: 0;
+        background: linear-gradient(0deg, #21150bd9, #24160780), var(--wood-photo) center 54% / cover, var(--wood-color);
+        opacity: 0;
+        transition: opacity 140ms ease-out;
+        content: "";
+      }
+      @media (hover: hover) {
+        .tool:hover::before { opacity: 1; }
+      }
+
+      .tool:active::before, .tool:focus-visible::before { opacity: 1; }
+      a:focus-visible, button:focus-visible { outline: 2px solid #f5d28f; outline-offset: 3px; }
+      @media (prefers-reduced-motion: reduce) {
+        .tool::before { transition: none; }
+      }
+
+      .module {
+        margin-top: 1.15rem;
+        scroll-margin-top: 1rem;
+        padding: clamp(1rem, 4vw, 1.5rem);
+        border: 1px solid #aa8d61;
+        border-radius: 0.75rem;
+        background: #19382b;
+      }
+      .module:not(:target) { display: none; }
+      .module h2 { margin: 0 0 1rem; color: var(--gold); }
+      .module a { color: var(--gold); }
+      label { display: block; margin: 0.75rem 0; }
+      input:not([type=checkbox]), textarea {
+        display: block;
+        width: 100%;
+        padding: 0.6rem;
+        margin-top: 0.25rem;
+        border: 1px solid #aa8d61;
+        border-radius: 0.35rem;
+        background: #10291f;
+        color: inherit;
+        font: inherit;
+      }
+      fieldset { margin: 1rem 0; border: 1px solid #aa8d61; }
+      button {
+        min-height: 2.75rem;
+        padding: 0.5rem 0.8rem;
+        margin-block: 0.15rem;
+        border: 1px solid #aa8d61;
+        border-radius: 0.4rem;
+        background: #10291f;
+        color: inherit;
+        font: inherit;
+        cursor: pointer;
+      }
+      article { border-top: 1px solid #aa8d6180; padding-block: 0.75rem; }
+      article p { white-space: pre-wrap; overflow-wrap: anywhere; }
+      article button { margin-right: 0.4rem; }
+      #preview { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+      #preview img { width: 5.6rem; height: 5.6rem; object-fit: cover; }
+    </style>
+  </body>
+</html>

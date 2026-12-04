@@ -150,13 +150,39 @@ const icons: Record<string, string> = {
         <div id="drafts"></div>
       </section>
 
-      <section id="stock" class="screen module" tabindex="-1">
-        <h2>Marché de Noël du 12 décembre</h2>
-        <div id="stockrows"></div>
-        <p id="stocktotal"></p>
-        <button id="stockexport" type="button">Exporter le suivi CSV</button>
-        <button id="stocksave" type="button">Enregistrer le suivi</button>
-        <p id="stockstatus" role="status"></p>
+      <section id="stock" class="screen dashboard market-screen" tabindex="-1">
+        <header class="dashboard-title">
+          <img class="module-logo" src="/gestion-privee/logo-dore-192.png" alt="" width="42" height="42" />
+          <h2>Marché de Noël</h2>
+          <a href="#outils" aria-label="Tous les outils"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons.grid} /></svg></a>
+        </header>
+        <div class="dashboard-content">
+          <h3>Marché de Saint-Jacut-les-Pins</h3>
+          <p>Samedi 12 décembre 2026</p>
+          <img class="atelier-photo" src="/accueil/hetre.webp" alt="Plateau de service en hêtre de l’atelier Organic Woodcraft" loading="lazy" />
+          <section class="market-overview" aria-labelledby="market-overview-title">
+            <h4 id="market-overview-title">Suivi de production</h4>
+            <dl class="stock-summary">
+              <div><dt>En cours</dt><dd data-stock-pending>–</dd></div>
+              <div><dt>Terminées</dt><dd data-stock-done>–</dd></div>
+              <div><dt>Total</dt><dd data-stock-all>–</dd></div>
+            </dl>
+            <div class="market-card">
+              <strong>Avancement du marché</strong>
+              <span class="progress-row"><progress data-market-progress max="100" value="0" aria-label="Avancement du marché de Noël"></progress><span data-market-rate>–</span></span>
+            </div>
+          </section>
+          <section class="market-edit" aria-labelledby="market-edit-title">
+            <h4 id="market-edit-title">Liste des créations</h4>
+            <div id="stockrows"></div>
+            <p id="stocktotal"></p>
+            <div class="market-actions">
+              <button id="stocksave" type="button">Enregistrer le suivi</button>
+              <button id="stockexport" type="button">Exporter le suivi CSV</button>
+            </div>
+            <p id="stockstatus" role="status"></p>
+          </section>
+        </div>
       </section>
 
       <section id="parametres" class="screen module" tabindex="-1">
@@ -224,6 +250,11 @@ const initialStock=[{name:'Planches à découper',done:27,pending:0},{name:'Plat
   document.getElementById('all-count').textContent=total;
   document.getElementById('market-progress').value=rate;
   document.getElementById('market-rate').textContent=rate+' %';
+  document.querySelector('[data-stock-done]').textContent=done;
+  document.querySelector('[data-stock-pending]').textContent=pending;
+  document.querySelector('[data-stock-all]').textContent=total;
+  document.querySelector('[data-market-progress]').value=rate;
+  document.querySelector('[data-market-rate]').textContent=rate+' %';
 };stock.forEach((s,i)=>{const a=document.createElement('article'),h=document.createElement('h3');h.textContent=s.name;a.append(h);for(const [k,t] of [['done','Terminés'],['pending','En cours']]){const l=document.createElement('label'),n=document.createElement('input');l.textContent=t;n.type='number';n.min='0';n.step='1';n.value=s[k];n.oninput=()=>{stock[i][k]=Math.max(0,Math.floor(Number(n.value)||0));totals()};l.append(n);a.append(l)}sr.append(a)});totals();document.getElementById('stockexport').onclick=()=>{const csv='Création;Terminés;En cours\n'+stock.map(s=>[s.name,s.done,s.pending].join(';')).join('\n');const u=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='organic-woodcraft-marche-noel.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};document.getElementById('stocksave').onclick=()=>{try{localStorage.setItem('ow-stock-v1',JSON.stringify(stock));document.getElementById('stockstatus').textContent='Suivi enregistré sur cet appareil.'}catch{document.getElementById('stockstatus').textContent='Stockage indisponible.'}};
 const key='ow-drafts-v1';let drafts=[];try{drafts=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(drafts))drafts=[]}catch{}
 const form=document.getElementById('draft'),status=document.getElementById('status');function persist(next){try{localStorage.setItem(key,JSON.stringify(next));drafts=next;render();return true}catch{status.textContent='Stockage local indisponible.';return false}}
@@ -392,7 +423,8 @@ updateTab();
       .market-card strong { font-family: Georgia, serif; font-size: 1.2rem; }
       .market-card > span { font-size: .86rem; }
       .progress-row { display: flex; align-items: center; gap: .55rem; }
-      progress { width: 100%; height: .8rem; appearance: none; accent-color: #10321f; }
+      .progress-row > span { white-space: nowrap; }
+      progress { flex: 1; min-width: 0; height: .8rem; appearance: none; accent-color: #10321f; }
       progress::-webkit-progress-bar { background: #ddc595; border-radius: 1rem; }
       progress::-webkit-progress-value { background: #133925; border-radius: 1rem; }
 
@@ -402,6 +434,17 @@ updateTab();
       .showroom-card small { display: block; }
       .showroom-card .chevron { color: #6a4724; }
 
+      .module-logo { flex: 0 0 auto; border: 1px solid #aa8d61; border-radius: .55rem; }
+      .market-screen h4 { margin: 0 0 .45rem; color: #233323; font: bold 1.15rem Georgia,serif; }
+      .market-screen .market-overview, .market-edit { margin-top: .9rem; }
+      .market-edit { border: 1px solid #c7ad7b; background: #fffaf0; border-radius: .8rem; padding: .8rem; }
+      #stockrows article { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: .55rem; }
+      #stockrows article h3 { grid-column: 1/-1; font-size: 1rem; }
+      #stockrows article label { margin: 0; font-size: .85rem; }
+      #stockrows input { background: #fffdf6; border-color: #b89a65; color: #251b0e; color-scheme: light; }
+      .market-actions { display: flex; flex-wrap: wrap; gap: .45rem; }
+      .market-actions button { background: #153322; color: #fff6dd; font-size: .9rem; }
+      .market-actions #stockexport { background: #fffaf0; color: #263b27; }
       .module { margin: 0 .7rem; padding: 1.15rem; border: 1px solid #92754a; border-radius: .85rem; background: #173221; }
       .module h2 { margin: 0 0 .75rem; color: var(--gold); }
       .module a { color: var(--gold); }

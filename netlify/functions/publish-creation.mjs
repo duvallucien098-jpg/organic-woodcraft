@@ -7,10 +7,11 @@ export default async function(req){
  if(!authorized(req))return json({error:'Accès refusé'},401);
  if(!process.env.META_PAGE_TOKEN)return json({error:'Token Meta absent'},503);
  let d;try{d=await req.json()}catch{return json({error:'JSON invalide'},400)}
+ if(!d||typeof d!=='object')return json({error:'Champs invalides'},400);
  const {title,description,imageUrl,destinations,dryRun}=d;
  if(typeof title!=='string'||!title.trim()||title.length>200||typeof description!=='string'||description.length>1800||!Array.isArray(destinations)||!destinations.length||destinations.some(x=>!['facebook','instagram'].includes(x)))return json({error:'Champs invalides'},400);
- let u;try{u=new URL(imageUrl);if(u.origin!=='https://organic-woodcraft.fr'||!((/^\/(showroom|accueil)\//.test(u.pathname)&&/\.(jpg|jpeg)$/i.test(u.pathname)&&!u.search)||(u.pathname==='/.netlify/functions/creations'&&/^\?photo=[a-f0-9-]{36}-[0-4]$/.test(u.search)))||u.username||u.password||u.hash)throw 0;}catch{return json({error:'Photo JPEG publique du site requise'},400)}
- const caption=title.trim()+'\n\n'+description.trim()+'\n\nhttps://organic-woodcraft.fr/showroom';
+ let u;try{u=new URL(imageUrl);if(!['https://organic-woodcraft.fr','https://organic-woodcraft-wxpf.netlify.app'].includes(u.origin)||!((/^\/(showroom|accueil)\//.test(u.pathname)&&/\.(jpg|jpeg)$/i.test(u.pathname)&&!u.search)||(u.pathname==='/.netlify/functions/creations'&&/^\?photo=[a-f0-9-]{36}-[0-4]$/.test(u.search)))||u.username||u.password||u.hash)throw 0;}catch{return json({error:'Photo JPEG publique du site requise'},400)}
+ const caption=title.trim()+'\n\n'+description.trim()+'\n\n'+u.origin+'/showroom';
  if(dryRun===true)return json({dryRun:true,caption,destinations:[...new Set(destinations)],imageUrl:u.href});
  const results={};
  for(const target of new Set(destinations)){try{

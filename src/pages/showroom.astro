@@ -56,7 +56,7 @@ void loadCreations();
 </section>
 <dialog id="photo-dialog" aria-label="Photo du showroom"><button type="button" class="close" aria-label="Fermer la photo">×</button><button type="button" class="previous" aria-label="Photo précédente">‹</button><figure><img id="large-photo" alt=""/><figcaption><span id="photo-caption"></span><span id="photo-details" hidden></span><nav id="related-project" class="related-project" aria-label="Étapes de ce projet" hidden></nav></figcaption></figure><button type="button" class="next" aria-label="Photo suivante">›</button></dialog>
 <script define:vars={{photos,gallery}}>
-const cardContainers=[...document.querySelectorAll('.photo-card')],cards=[...document.querySelectorAll('.photo')],filters=[...document.querySelectorAll('[data-filter]')];
+const cardContainers=[...document.querySelectorAll('#photo-gallery > .photo-card')],cards=[...document.querySelectorAll('.photo')],filters=[...document.querySelectorAll('[data-filter]')];
 const dialog=document.querySelector('#photo-dialog'),large=document.querySelector('#large-photo'),caption=document.querySelector('#photo-caption'),details=document.querySelector('#photo-details');
 const loadMore=document.querySelector('#load-more'),displayCount=document.querySelector('#display-count');
 const relatedLink=document.querySelector('#related-project');

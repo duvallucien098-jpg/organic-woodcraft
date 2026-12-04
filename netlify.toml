@@ -1,3 +1,10 @@
 [build]
   command = "npm run build"
   publish = "dist"
+
+# Le tableau de bord utilise ses propres scripts. Les bandeaux ajoutés
+# par l’hébergement ne doivent pas recouvrir sa navigation.
+[[headers]]
+  for = "/gestion-privee/*"
+  [headers.values]
+    Content-Security-Policy = "script-src 'self'; frame-src 'none'"

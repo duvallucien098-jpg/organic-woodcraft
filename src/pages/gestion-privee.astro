@@ -79,7 +79,7 @@ const icons: Record<string, string> = {
     <link rel="manifest" href="/gestion-privee/manifest.webmanifest" />
     <title>Organic Woodcraft · Mes outils</title>
   </head>
-  <body>
+  <body class="dashboard-page">
     <main class="app">
       <section id="accueil" class="home" aria-label="Accueil Organic Woodcraft">
         <header class="hero">
@@ -246,6 +246,10 @@ const icons: Record<string, string> = {
         --ivory: #faf2dd;
         --forest: #0a2014;
       }
+
+      /* Tout le contenu visuel du tableau de bord se trouve dans .app. */
+      .dashboard-page > :not(.app, script, style, link),
+      .dashboard-page iframe { display: none !important; }
 
       * { box-sizing: border-box; }
       body { margin: 0; min-height: 100dvh; background: #05140c; color: var(--ivory); font: 1rem/1.5 system-ui, sans-serif; }

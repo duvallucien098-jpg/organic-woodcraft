@@ -1,5 +1,33 @@
 [
   {
+    "src": "/showroom/planche-chataignier-huilee.webp",
+    "thumb": "/showroom/thumbs/planche-chataignier-huilee.webp",
+    "width": 1086,
+    "height": 1448,
+    "title": "Planche à découper en châtaignier — huile de pépins de raisin",
+    "categories": [
+      "terminees",
+      "planches"
+    ],
+    "wood": "Châtaignier",
+    "finish": "Huile de pépins de raisin",
+    "featured": true
+  },
+  {
+    "src": "/showroom/planche-merisier-huilee.webp",
+    "thumb": "/showroom/thumbs/planche-merisier-huilee.webp",
+    "width": 1086,
+    "height": 1448,
+    "title": "Planche à découper en merisier — huile de pépins de raisin",
+    "categories": [
+      "terminees",
+      "planches"
+    ],
+    "wood": "Merisier",
+    "finish": "Huile de pépins de raisin",
+    "featured": true
+  },
+  {
     "src": "/showroom/bois-ec90c71eb82d.webp",
     "thumb": "/showroom/thumbs/bois-ec90c71eb82d.webp",
     "width": 900,

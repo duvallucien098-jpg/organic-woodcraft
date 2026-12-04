@@ -21,7 +21,7 @@ const email = "organic.woodcraft@gmail.com";
     <link rel="manifest" href="/site.webmanifest" />
   </head>
   <body>
-    <header>
+    <header class="luxury-header">
       <a class="brand" href="/">Organic Woodcraft<small>Créations &amp; sur-mesure</small></a>
       <nav aria-label="Navigation principale">
         <a href="/furnitures">Mobilier sur mesure</a>
@@ -29,7 +29,7 @@ const email = "organic.woodcraft@gmail.com";
         <a href="/woods">Essences de bois</a>
         <a href="/showroom">Showroom</a>
         <a href="#contact">Contact</a>
-        <SocialLinks compact />
+        <div class="header-social"><SocialLinks compact /></div>
       </nav>
     </header>
     <main>
@@ -82,7 +82,6 @@ const email = "organic.woodcraft@gmail.com";
 <style>
   :global(html){scroll-behavior:smooth}
   body{margin:0;background:#fcfaf4;color:#29241d;font:16px/1.5 system-ui,sans-serif}
-  header{max-width:1220px;margin:auto;padding:20px 24px;display:flex;justify-content:space-between;align-items:center;gap:20px;border-bottom:1px solid #b99b63}
   a{color:inherit;text-underline-offset:.2em}
   nav{display:flex;flex-wrap:wrap;gap:8px 20px;font-size:.88rem}
   nav a,.brand{text-decoration:none}
@@ -113,7 +112,6 @@ const email = "organic.woodcraft@gmail.com";
   footer p{margin-bottom:12px}footer a{display:inline-block;margin:4px 10px}
   a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
   @media(max-width:650px){
-    header{display:grid;gap:12px;padding:16px 18px}nav{gap:6px 14px}
     .origin{grid-template-columns:1fr 1fr;grid-template-areas:"bouleau bouleau" "grume sciage" "chene merisier"}
     .origin .bouleau img{aspect-ratio:1.15;object-fit:contain;background:#f3eee4}
     .workshop{grid-template-columns:1fr 1fr}.degauchissage{grid-column:1/-1;grid-row:auto}
@@ -121,4 +119,12 @@ const email = "organic.woodcraft@gmail.com";
     .origin,.workshop,.collection{gap:14px 10px}figcaption{font-size:.78rem}
   }
   @media(prefers-reduced-motion:reduce){:global(html){scroll-behavior:auto}}
+  .luxury-header{max-width:none;background:#153328;color:#f8f2e4;padding:30px clamp(20px,5vw,70px);display:flex;flex-direction:column;align-items:center;gap:22px;border-bottom:2px solid #b99b63;text-align:center}
+  .luxury-header .brand{color:#d8bc82;font-size:clamp(1.7rem,4vw,2.8rem);letter-spacing:.045em}
+  .luxury-header .brand small{color:#f1e4ca;line-height:1.6}
+  .luxury-header nav{justify-content:center;align-items:center;gap:12px 25px;width:100%;border-top:1px solid #85734d;padding-top:16px}
+  .luxury-header nav>a{display:flex;align-items:center;min-height:44px;padding:4px 2px;color:#f8f2e4}
+  .luxury-header nav>a:hover{color:#d8bc82;text-decoration:underline}
+  .header-social{border-left:1px solid #85734d;padding-left:16px}
+  @media(max-width:650px){.luxury-header{padding:24px 16px;gap:14px}.luxury-header nav{gap:4px 18px}.header-social{width:100%;border-left:0;border-top:1px solid #85734d;padding:8px 0 0}}
 </style>

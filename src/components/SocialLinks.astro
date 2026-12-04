@@ -7,11 +7,11 @@ const { compact = false } = Astro.props;
   <div class="social-links">
     <a href="https://www.facebook.com/OrganicWoodcraft" target="_blank" rel="noopener noreferrer" aria-label="Organic Woodcraft sur Facebook">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
-      {!compact && <span>Facebook</span>}
+      <span>Facebook</span>
     </a>
     <a href="https://www.instagram.com/organicwoodcraft/" target="_blank" rel="noopener noreferrer" aria-label="Organic Woodcraft sur Instagram">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="18" cy="6" r=".7" fill="currentColor"/></svg>
-      {!compact && <span>Instagram</span>}
+      <span>Instagram</span>
     </a>
   </div>
 </div>
@@ -23,7 +23,7 @@ const { compact = false } = Astro.props;
 .social-links svg{width:30px;height:30px}
 .social-links a:hover{color:#f5deb0}
 .social-links a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
-.compact{background:#153328;padding:0 4px;margin:0;border:0;border-radius:6px;max-width:none;align-self:center}
-.compact .social-links{gap:0}
-.compact svg{width:22px;height:22px}
+.compact{background:transparent;padding:0;margin:0;border:0;max-width:none;align-self:center}
+.compact .social-links{gap:14px}.compact .social-links a{flex-direction:row;gap:8px;padding:8px 4px;color:#d8bc82}.compact .social-links a:hover{color:#fff1cf}
+.compact svg{width:25px;height:25px;flex-shrink:0}
 </style>

@@ -1,7 +1,4 @@
 ---
-import { Image } from "astro:assets";
-import logo from "../components/logo.png";
-
 const atelier = "https://organic-woodcraft-atelier.faithfuljay8.chatgpt.site";
 const tarifs = "https://organic-woodcraft-tarifs-bible.faithfuljay8.chatgpt.site";
 const meta = "https://business.facebook.com";
@@ -19,7 +16,44 @@ const tools = [
   { label: "Paramètres", href: "#parametres", icon: "settings", color: "#a66b42", photo: "/showroom/thumbs/bois-2f0487fca099.webp" },
 ];
 
+const homeTools = [tools[1], tools[2], tools[3], tools[4], tools[5], tools[7]];
+const gridTools = [tools[0], tools[1], tools[2], tools[3], tools[4], tools[5], tools[7], tools[9], tools[8], tools[6]];
+const toolDetails: Record<string, string> = {
+  globe: "Créations et sur-mesure",
+  tools: "Showroom et brouillons",
+  calculator: "Scierie · Combiné · Chantier",
+  list: "Prix par essence et par stade",
+  chart: "Devis et chantiers",
+  tree: "Production et suivi",
+  message: "Facebook et Instagram",
+  settings: "Profil et sauvegardes",
+};
+const socialLinks = [
+  { icon: "instagram", label: "Instagram", href: "https://www.instagram.com/organicwoodcraft/" },
+  { icon: "facebook", label: "Facebook", href: "https://www.facebook.com/OrganicWoodcraft" },
+  { icon: "globe", label: "Site officiel", href: tools[0].href },
+  { icon: "mail", label: "Contact", href: "mailto:organic.woodcraft@gmail.com" },
+];
+const tabs = [
+  { icon: "home", label: "Accueil", href: "#accueil" },
+  { icon: "gallery", label: "Créations", href: "#reseaux" },
+  { icon: "plus", label: "Ajouter", href: "#creation" },
+  { icon: "chart", label: "Stats", href: "#stats" },
+  { icon: "profile", label: "Profil", href: "#parametres" },
+];
+const toolAppearance = ({ color, photo }: typeof tools[number]) => ({
+  "--wood-color": color,
+  "--wood-photo": photo ? `url("${photo}")` : "none",
+});
 const icons: Record<string, string> = {
+  instagram: "M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4Zm9 9a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm1-5h.02",
+  facebook: "M14 21v-8h3l.5-3H14V8c0-1 .4-2 2-2h1.7V3.3A13 13 0 0 0 15.3 3C12.8 3 11 4.5 11 7.4V10H8v3h3v8",
+  mail: "M3 5h18v14H3V5Zm0 1 9 7 9-7",
+  home: "m2 11 10-8 10 8M5 10v11h5v-6h4v6h5V10",
+  gallery: "M3 4h18v16H3V4Zm0 13 5-5 4 4 3-3 6 6M16 8h.02",
+  plus: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Zm-5-10h10m-5-5v10",
+  profile: "M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-8 9v-1a8 8 0 0 1 16 0v1H4Z",
+  grid: "M3 3h7v7H3zm11 0h7v7h-7zM3 14h7v7H3zm11 0h7v7h-7z",
   globe: "M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20Zm0 0c2.76 0 5-4.48 5-10S14.76 2 12 2 7 6.48 7 12s2.24 10 5 10ZM2 12h20",
   tools: "m14 6 4 4m-7-7 10 10-3 3-10-10 3-3Zm1 7-9 9 2 2 9-9M4 4l4 4m9 9 4 4",
   calculator: "M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Zm2 4h8M8 11h1m6 0h1m-8 3h1m6 0h1m-8 3h1m6 0h1",
@@ -38,35 +72,52 @@ const icons: Record<string, string> = {
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex,nofollow" />
-    <meta name="theme-color" content="#10291f" />
+    <meta name="theme-color" content="#0b2115" />
+    <link rel="preload" href="/gestion-privee/maquette.webp" as="image" />
     <link rel="icon" href="/gestion-privee/icone-192.png" />
     <link rel="apple-touch-icon" href="/gestion-privee/icone-192.png" />
     <link rel="manifest" href="/gestion-privee/manifest.webmanifest" />
     <title>Organic Woodcraft · Mes outils</title>
   </head>
   <body>
-    <header id="accueil">
-      <a class="brand" href="#accueil" aria-label="Organic Woodcraft, accueil des outils">
-        <Image src={logo} alt="" width={160} height={161} loading="eager" />
-      </a>
-      <h1>Mes outils</h1>
-    </header>
-    <main>
-      <nav aria-label="Outils Organic Woodcraft">
-        {tools.map(({ label, href, icon, color, photo }) => (
-          <a class="tool" href={href} style={{
-            "--wood-color": color,
-            "--wood-photo": photo ? `url("${photo}")` : "none",
-          }}>
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d={icons[icon]} />
-            </svg>
-            <span>{label}</span>
-          </a>
-        ))}
-      </nav>
+    <main class="app">
+      <section id="accueil" class="home" aria-label="Accueil Organic Woodcraft">
+        <header class="hero">
+          <h1 class="sr-only">Organic Woodcraft — De la forêt au meuble</h1>
+          <div class="brand-art forest-art" aria-hidden="true"></div>
+          <nav class="socials" aria-label="Organic Woodcraft en ligne">
+            {socialLinks.map(({ icon, label, href }) => (
+              <a href={href} aria-label={label}>
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[icon]} /></svg>
+              </a>
+            ))}
+          </nav>
+        </header>
+        <nav class="home-tools" aria-label="Raccourcis">
+          {homeTools.map((tool, i) => (
+            <a class:list={["tool", { featured: i === 0 }]} href={tool.href} style={toolAppearance(tool)}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[tool.icon]} /></svg>
+              <span>{tool.label}</span>
+              <span class="chevron" aria-hidden="true"></span>
+            </a>
+          ))}
+        </nav>
+      </section>
 
-      <section id="creation" class="module" tabindex="-1">
+      <section id="outils" class="screen tool-screen" tabindex="-1" aria-label="Tous les outils">
+        <div class="brand-art ivory-art" role="img" aria-label="Organic Woodcraft — De la forêt au meuble"></div>
+        <nav class="tool-grid" aria-label="Tous les outils">
+          {gridTools.map((tool) => (
+            <a class="tool" href={tool.href} style={toolAppearance(tool)}>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[tool.icon]} /></svg>
+              <span>{tool.label}</span>
+              {toolDetails[tool.icon] && <small>{toolDetails[tool.icon]}</small>}
+            </a>
+          ))}
+        </nav>
+      </section>
+
+      <section id="creation" class="screen module" tabindex="-1">
         <h2>Nouvelle création</h2>
         <p><a href={formulaireShowroom}>Ouvrir le formulaire d’ajout au showroom (version test)</a></p>
         <p>Tu peux préparer ton texte ci-dessous. Le brouillon est enregistré sur cet appareil.</p>
@@ -89,17 +140,17 @@ const icons: Record<string, string> = {
         <a href="#reseaux">Voir les brouillons</a>
       </section>
 
-      <section id="reseaux" class="module" tabindex="-1">
+      <section id="reseaux" class="screen module" tabindex="-1">
         <h2>Publications &amp; réseaux sociaux</h2>
         <p>Retrouve tes brouillons et ouvre Meta Business Suite pour publier ou programmer sur Facebook et Instagram.</p>
         <a href={meta + "/latest/posts/published"}>Ouvrir les publications dans Meta Business Suite</a>
         <h3>Brouillons enregistrés sur cet appareil</h3>
-        <p><a href="#creation">Ajouter une création</a></p>
+        <p><a href="#creation">Ajouter une création</a> · <a href="https://organic-woodcraft.fr/showroom">Voir le showroom</a></p>
         <button id="exportdrafts" type="button">Sauvegarder les brouillons (JSON)</button>
         <div id="drafts"></div>
       </section>
 
-      <section id="stock" class="module" tabindex="-1">
+      <section id="stock" class="screen module" tabindex="-1">
         <h2>Marché de Noël du 12 décembre</h2>
         <div id="stockrows"></div>
         <p id="stocktotal"></p>
@@ -108,129 +159,261 @@ const icons: Record<string, string> = {
         <p id="stockstatus" role="status"></p>
       </section>
 
-      <section id="parametres" class="module" tabindex="-1">
-        <h2>Paramètres</h2>
+      <section id="parametres" class="screen module" tabindex="-1">
+        <h2>Profil</h2>
+        <p>Lucien Duval · Organic Woodcraft</p>
+        <nav class="profile-links" aria-label="Outils et paramètres">
+          <a href="#outils">Tous les outils</a>
+          <a href={tools[8].href}>Bible de l’atelier</a>
+          <a href="#reseaux">Publications &amp; réseaux sociaux</a>
+          <a href="#stats">Tableau de bord</a>
+        </nav>
         <p>Les brouillons et le suivi du marché sont enregistrés dans ce navigateur.</p>
-        <a href="#stats">Statistiques</a>
       </section>
 
-      <section id="stats" class="module" tabindex="-1">
-        <h2>Statistiques</h2>
-        <p id="count"></p>
-        <a href={meta + "/latest/insights/overview"}>Ouvrir les statistiques dans Meta Business Suite</a>
+      <section id="stats" class="screen dashboard" tabindex="-1">
+        <header class="dashboard-title">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons.tree} /></svg>
+          <h2>Tableau de bord</h2>
+          <a href="#outils" aria-label="Tous les outils"><svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons.grid} /></svg></a>
+        </header>
+        <div class="dashboard-content">
+          <h3>Bienvenue Lucien</h3>
+          <p>Organic Woodcraft</p>
+          <img class="atelier-photo" src="/accueil/acajou.webp" alt="Table basse en acajou africain fabriquée à l’atelier" loading="lazy" />
+          <a class="dashboard-link" href="#stock"><strong>Suivi atelier</strong><span class="chevron" aria-hidden="true"></span></a>
+          <dl class="stock-summary">
+            <div><dt>En cours</dt><dd id="pending-count">–</dd></div>
+            <div><dt>Terminées</dt><dd id="done-count">–</dd></div>
+            <div><dt>Total</dt><dd id="all-count">–</dd></div>
+          </dl>
+          <a class="market-card" href="#stock">
+            <strong>Marché de Noël</strong>
+            <span>Saint-Jacut-les-Pins · 12 décembre 2026</span>
+            <span class="progress-row"><progress id="market-progress" max="100" value="0" aria-label="Avancement du marché de Noël"></progress><span id="market-rate">–</span></span>
+          </a>
+          <h3 class="showroom-title">Au showroom</h3>
+          <a class="showroom-card" href="https://organic-woodcraft.fr/showroom">
+            <img src="/showroom/thumbs/bois-9c2eaee26ec4.webp" alt="" loading="lazy" />
+            <span><strong>Planche à découper</strong><small>Châtaignier</small></span>
+            <span class="chevron" aria-hidden="true"></span>
+          </a>
+          <a class="dashboard-link" href="#reseaux"><strong>Publications et brouillons</strong><span id="count"></span></a>
+          <a class="dashboard-link" href={meta + "/latest/insights/overview"}>Statistiques Meta Business Suite</a>
+        </div>
       </section>
+
+      <nav class="tab-bar" aria-label="Navigation de l’application">
+        {tabs.map(({ icon, label, href }) => (
+          <a href={href} aria-current={href === "#accueil" ? "page" : undefined}>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d={icons[icon]} /></svg>
+            <span>{label}</span>
+          </a>
+        ))}
+      </nav>
     </main>
     <script is:inline>
-const initialStock=[{name:'Planches à découper',done:27,pending:0},{name:'Plateaux de lit',done:0,pending:3},{name:'Plateaux de service',done:0,pending:4},{name:'Dessous de plat',done:0,pending:2},{name:'Paires de boucles d’oreilles',done:0,pending:0}];let stock=initialStock;try{const saved=JSON.parse(localStorage.getItem('ow-stock-v1'));if(Array.isArray(saved)&&saved.length===initialStock.length)stock=saved}catch{};const sr=document.getElementById('stockrows');function totals(){document.getElementById('stocktotal').textContent=stock.reduce((a,b)=>a+b.done,0)+' terminés • '+stock.reduce((a,b)=>a+b.pending,0)+' en cours'};stock.forEach((s,i)=>{const a=document.createElement('article'),h=document.createElement('h3');h.textContent=s.name;a.append(h);for(const [k,t] of [['done','Terminés'],['pending','En cours']]){const l=document.createElement('label'),n=document.createElement('input');l.textContent=t;n.type='number';n.min='0';n.step='1';n.value=s[k];n.oninput=()=>{stock[i][k]=Math.max(0,Math.floor(Number(n.value)||0));totals()};l.append(n);a.append(l)}sr.append(a)});totals();document.getElementById('stockexport').onclick=()=>{const csv='Création;Terminés;En cours\n'+stock.map(s=>[s.name,s.done,s.pending].join(';')).join('\n');const u=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='organic-woodcraft-marche-noel.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};document.getElementById('stocksave').onclick=()=>{try{localStorage.setItem('ow-stock-v1',JSON.stringify(stock));document.getElementById('stockstatus').textContent='Suivi enregistré sur cet appareil.'}catch{document.getElementById('stockstatus').textContent='Stockage indisponible.'}};
+const initialStock=[{name:'Planches à découper',done:27,pending:0},{name:'Plateaux de lit',done:0,pending:3},{name:'Plateaux de service',done:0,pending:4},{name:'Dessous de plat',done:0,pending:2},{name:'Paires de boucles d’oreilles',done:0,pending:0}];let stock=initialStock;try{const saved=JSON.parse(localStorage.getItem('ow-stock-v1'));if(Array.isArray(saved)&&saved.length===initialStock.length)stock=saved}catch{};const sr=document.getElementById('stockrows');function totals(){
+  const done=stock.reduce((sum,item)=>sum+item.done,0);
+  const pending=stock.reduce((sum,item)=>sum+item.pending,0);
+  const total=done+pending;
+  const rate=total?Math.round(done/total*100):0;
+  document.getElementById('stocktotal').textContent=done+' terminés • '+pending+' en cours';
+  document.getElementById('done-count').textContent=done;
+  document.getElementById('pending-count').textContent=pending;
+  document.getElementById('all-count').textContent=total;
+  document.getElementById('market-progress').value=rate;
+  document.getElementById('market-rate').textContent=rate+' %';
+};stock.forEach((s,i)=>{const a=document.createElement('article'),h=document.createElement('h3');h.textContent=s.name;a.append(h);for(const [k,t] of [['done','Terminés'],['pending','En cours']]){const l=document.createElement('label'),n=document.createElement('input');l.textContent=t;n.type='number';n.min='0';n.step='1';n.value=s[k];n.oninput=()=>{stock[i][k]=Math.max(0,Math.floor(Number(n.value)||0));totals()};l.append(n);a.append(l)}sr.append(a)});totals();document.getElementById('stockexport').onclick=()=>{const csv='Création;Terminés;En cours\n'+stock.map(s=>[s.name,s.done,s.pending].join(';')).join('\n');const u=URL.createObjectURL(new Blob(['\uFEFF',csv],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='organic-woodcraft-marche-noel.csv';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};document.getElementById('stocksave').onclick=()=>{try{localStorage.setItem('ow-stock-v1',JSON.stringify(stock));document.getElementById('stockstatus').textContent='Suivi enregistré sur cet appareil.'}catch{document.getElementById('stockstatus').textContent='Stockage indisponible.'}};
 const key='ow-drafts-v1';let drafts=[];try{drafts=JSON.parse(localStorage.getItem(key)||'[]');if(!Array.isArray(drafts))drafts=[]}catch{}
 const form=document.getElementById('draft'),status=document.getElementById('status');function persist(next){try{localStorage.setItem(key,JSON.stringify(next));drafts=next;render();return true}catch{status.textContent='Stockage local indisponible.';return false}}
 document.getElementById('exportdrafts').onclick=()=>{const u=URL.createObjectURL(new Blob([JSON.stringify(drafts,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=u;a.download='organic-woodcraft-brouillons.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)};
 function render(){const root=document.getElementById('drafts');root.replaceChildren();document.getElementById('count').textContent=drafts.length + (drafts.length === 1 ? ' brouillon local' : ' brouillons locaux');if(!drafts.length)root.textContent='Aucun brouillon.';drafts.forEach((d,i)=>{const a=document.createElement('article'),h=document.createElement('h3'),p=document.createElement('p'),b=document.createElement('button'),c=document.createElement('button');h.textContent=d.title;p.textContent=[d.wood,d.description,d.price?d.price+' €':'',d.dest.join(' • ')].filter(Boolean).join('\n');b.textContent='Copier le texte';b.onclick=async()=>{try{await navigator.clipboard.writeText(d.title+'\n'+p.textContent);b.textContent='Copié'}catch{b.textContent='Copie indisponible'}};c.textContent='Supprimer';c.onclick=()=>{if(confirm('Supprimer ce brouillon ?'))persist(drafts.filter((_,j)=>j!==i))};a.append(h,p,b,c);root.append(a)})}
 let urls=[];document.getElementById('photos').onchange=e=>{urls.forEach(URL.revokeObjectURL);urls=[];const p=document.getElementById('preview');p.replaceChildren();Array.from(e.target.files).slice(0,12).forEach(f=>{if(!f.type.startsWith('image/'))return;const u=URL.createObjectURL(f);urls.push(u);const img=document.createElement('img');img.src=u;img.alt=f.name;p.append(img)})};
-form.onsubmit=e=>{e.preventDefault();const f=new FormData(form);const d={title:String(f.get('title')).trim(),wood:String(f.get('wood')),description:String(f.get('description')),price:String(f.get('price')),dest:f.getAll('dest')};if(!d.title)return;if(persist([d,...drafts]))status.textContent='Brouillon enregistré. Les photos ne sont pas conservées.'};render();    </script>
+form.onsubmit=e=>{e.preventDefault();const f=new FormData(form);const d={title:String(f.get('title')).trim(),wood:String(f.get('wood')),description:String(f.get('description')),price:String(f.get('price')),dest:f.getAll('dest')};if(!d.title)return;if(persist([d,...drafts]))status.textContent='Brouillon enregistré. Les photos ne sont pas conservées.'};render();
+const tabLinks = [...document.querySelectorAll('.tab-bar a')];
+function updateTab() {
+  const view = location.hash || '#accueil';
+  const selected = {'#stock':'#stats','#outils':'#parametres'}[view] || view;
+  tabLinks.forEach(link=>{
+    if(link.hash === selected) link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  });
+  document.getElementById(view.slice(1))?.scrollIntoView({block:'start'});
+}
+window.addEventListener('hashchange', updateTab);
+updateTab();
+    </script>
     <style is:global>
       :root {
         color-scheme: dark;
-        --gold: #d6b67a;
-        --ivory: #f9eacf;
-        --forest: #10291f;
+        --gold: #f0c46d;
+        --ivory: #faf2dd;
+        --forest: #0a2014;
       }
 
       * { box-sizing: border-box; }
-      body {
-        margin: 0;
-        min-height: 100vh;
-        background: radial-gradient(ellipse at 50% 0, #244836, var(--forest) 38rem, #0d231b);
-        color: var(--ivory);
-        font: 1rem/1.5 system-ui, sans-serif;
+      body { margin: 0; min-height: 100dvh; background: #05140c; color: var(--ivory); font: 1rem/1.5 system-ui, sans-serif; }
+      h1, h2, h3 { font-family: Georgia, serif; }
+      a { color: inherit; }
+      a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid #d59b42; outline-offset: 3px; }
+      svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
+      .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+      .app {
+        position: relative;
+        max-width: 31rem;
+        min-height: 100dvh;
+        margin: 0 auto;
+        padding-bottom: calc(5rem + env(safe-area-inset-bottom));
+        background: linear-gradient(155deg, #102917, #07190e 65%, #0c2918);
+        box-shadow: 0 0 65px #0007;
       }
 
-      header { text-align: center; padding: 1.5rem 1rem 0.85rem; }
-      .brand { display: inline-flex; border-radius: 50%; }
-      .brand img { display: block; width: clamp(7rem, 26vw, 10rem); height: auto; }
-      h1, h2, h3 { font-family: Georgia, serif; }
-      h1 { margin: 0.45rem 0 0; color: var(--gold); font-size: clamp(1.7rem, 6vw, 2.35rem); font-weight: normal; }
-      main { width: min(100% - 1.75rem, 44rem); margin: auto; padding-bottom: 2rem; }
-      nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.7rem; }
+      .screen:not(:target), .app:has(.screen:target) .home { display: none; }
+      .brand-art { background: url("/gestion-privee/maquette.webp") no-repeat; }
+      .forest-art { aspect-ratio: 366 / 286; background-size: 327.59% auto; background-position: 49.94% 4.97%; }
+      .ivory-art { aspect-ratio: 367 / 237; background-size: 326.7% auto; background-position: 1.92% 4.84%; }
+      .hero { position: relative; }
+      .hero::after {
+        position: absolute;
+        inset: auto 0 0;
+        height: 5rem;
+        background: linear-gradient(transparent, #081c10);
+        pointer-events: none;
+        content: "";
+      }
+
+      .socials {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        justify-content: center;
+        gap: clamp(.55rem, 3vw, 1rem);
+        margin: -.9rem auto .7rem;
+      }
+      .socials a {
+        display: grid;
+        place-items: center;
+        width: 2.85rem;
+        height: 2.85rem;
+        border: 1px solid #d5a856;
+        border-radius: 50%;
+        background: #0b2417;
+        color: var(--gold);
+        box-shadow: 0 2px 6px #0008;
+      }
+      .socials a:hover { background: #22402a; }
+
+      .home-tools { display: grid; gap: .36rem; padding: 0 .75rem .5rem; }
       .tool {
         position: relative;
-        display: grid;
-        align-content: center;
-        justify-items: center;
-        gap: 0.4rem;
+        display: flex;
+        align-items: center;
+        gap: .85rem;
+        min-height: 3rem;
+        padding: .5rem .85rem;
         isolation: isolate;
         overflow: hidden;
-        min-height: 5.3rem;
-        padding: 0.65rem 0.35rem;
-        border: 1px solid #aa8d61;
-        border-radius: 0.75rem;
-        background: linear-gradient(155deg, #274a37, #142f24 72%);
-        box-shadow: inset 0 1px 0 #f6d69d27, 0 3px 6px #0004;
+        border: 1px solid #666344;
+        border-radius: .95rem;
+        background: linear-gradient(110deg, #16351f, #0b2315 68%, #102619);
+        box-shadow: inset 0 1px 0 #f6d69d20, 0 2px 4px #0005;
         color: var(--ivory);
-        text-align: center;
         text-decoration: none;
-        font: 600 clamp(0.94rem, 3.6vw, 1.15rem)/1.2 Georgia, serif;
+        font: 600 clamp(1.05rem, 4vw, 1.26rem)/1.18 Georgia, serif;
       }
-
-      .tool svg { color: var(--gold); }
+      .home-tools .tool { min-height: clamp(3rem, 6.5dvh, 3.7rem); }
+      .tool svg { color: var(--gold); width: 1.8rem; height: 1.8rem; }
+      .chevron { width: .56rem; height: .56rem; margin-left: auto; border: solid currentColor; border-width: 0 1.75px 1.75px 0; transform: rotate(-45deg); color: var(--gold); }
       .tool::before {
         position: absolute;
         z-index: -1;
         inset: 0;
-        background: linear-gradient(0deg, #21150bd9, #24160780), var(--wood-photo) center 54% / cover, var(--wood-color);
+        background: linear-gradient(0deg, #23160eda, #281a0b76), var(--wood-photo) center 54% / cover, var(--wood-color);
         opacity: 0;
         transition: opacity 140ms ease-out;
         content: "";
       }
+      .featured {
+        border-color: #e6b66e;
+        background: linear-gradient(105deg, #f8c87ce8, #eab66cc8 62%, #b67530dd), var(--wood-photo) center 52% / cover, #eaae63;
+        color: #28170b;
+      }
+      .featured svg, .featured .chevron { color: #56330b; }
       @media (hover: hover) {
         .tool:hover::before { opacity: 1; }
+        .featured:hover { color: var(--ivory); }
+        .featured:hover :is(svg,.chevron) { color: var(--gold); }
       }
+      .tool:is(:active,:focus-visible)::before { opacity: 1; }
+      .featured:is(:active,:focus-visible) { color: var(--ivory); }
+      .featured:is(:active,:focus-visible) :is(svg,.chevron) { color: var(--gold); }
+      @media (prefers-reduced-motion: reduce) { .tool::before { transition: none; } }
 
-      .tool:active::before, .tool:focus-visible::before { opacity: 1; }
-      a:focus-visible, button:focus-visible { outline: 2px solid #f5d28f; outline-offset: 3px; }
-      @media (prefers-reduced-motion: reduce) {
-        .tool::before { transition: none; }
+      .tab-bar {
+        position: fixed;
+        inset: auto max(.5rem, calc((100% - 30rem) / 2)) max(.45rem, env(safe-area-inset-bottom)) max(.5rem, calc((100% - 30rem) / 2));
+        z-index: 2;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        padding: .35rem;
+        gap: .12rem;
+        border: 1px solid #686346;
+        border-radius: 1.2rem;
+        background: linear-gradient(125deg,#183720,#092315);
+        box-shadow: 0 0 1.4rem #0008;
       }
+      .tab-bar a { display: grid; place-items: center; align-content: center; gap: .15rem; min-height: 3.2rem; border-radius: .85rem; text-decoration: none; font-size: .79rem; }
+      .tab-bar a[aria-current] { color: #fff3d4; background: linear-gradient(#906015, #523502); }
+      .tab-bar a[aria-current] svg { color: #ffce75; }
 
-      .module {
-        margin-top: 1.15rem;
-        scroll-margin-top: 1rem;
-        padding: clamp(1rem, 4vw, 1.5rem);
-        border: 1px solid #aa8d61;
-        border-radius: 0.75rem;
-        background: #19382b;
-      }
-      .module:not(:target) { display: none; }
-      .module h2 { margin: 0 0 1rem; color: var(--gold); }
+      .tool-grid small { font: .78rem/1.2 system-ui,sans-serif; }
+      .tool-screen, .dashboard { background: #f8efd9; color: #241d11; min-height: calc(100dvh - 5rem); }
+      .tool-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: .5rem; padding: .65rem; }
+      .tool-grid .tool { display: grid; align-content: center; justify-items: center; gap: .3rem; text-align: center; min-height: 5.3rem; padding: .45rem .35rem; }
+      .dashboard-title { display: flex; align-items: center; gap: .55rem; padding: .8rem 1rem; background: #0b2416; color: var(--ivory); }
+      .dashboard-title h2 { margin: 0; flex: 1; font-size: 1.25rem; }
+      .dashboard-title svg { color: var(--gold); }
+      .dashboard-title a { min-width: 2.75rem; min-height: 2.75rem; display: grid; place-items: center; }
+      .dashboard-content { padding: .85rem .75rem 1.4rem; }
+      .dashboard-content h3 { margin: 0; font-size: 1.45rem; }
+      .dashboard-content p { margin: -.12rem 0 .65rem; font-size: .9rem; }
+      .atelier-photo { display: block; width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border: 1px solid #b68b49; border-radius: .9rem; }
+      .dashboard-link { display: flex; gap: .4rem; align-items: center; justify-content: space-between; padding: .75rem .2rem .4rem; text-decoration: none; }
+      .dashboard-link .chevron { color: #6a4724; }
+      .dashboard-link > span:not(.chevron) { color: #6a4724; font-size: .88rem; }
+      .stock-summary { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: .35rem; margin: .25rem 0 .8rem; text-align: center; }
+      .stock-summary div, .market-card { border: 1px solid #c7ad7b; background: #fffaf0; border-radius: .75rem; }
+      .stock-summary div { padding: .4rem .1rem; }
+      .stock-summary dt { font-size: .86rem; }
+      .stock-summary dd { margin: 0; color: #674318; font: bold 1.85rem Georgia, serif; }
+      .market-card { display: grid; gap: .15rem; padding: .7rem; text-decoration: none; }
+      .market-card strong { font-family: Georgia, serif; font-size: 1.2rem; }
+      .market-card > span { font-size: .86rem; }
+      .progress-row { display: flex; align-items: center; gap: .55rem; }
+      progress { width: 100%; height: .8rem; appearance: none; accent-color: #10321f; }
+      progress::-webkit-progress-bar { background: #ddc595; border-radius: 1rem; }
+      progress::-webkit-progress-value { background: #133925; border-radius: 1rem; }
+
+      .dashboard-content .showroom-title { font-size: 1.15rem; margin: .9rem 0 .4rem; }
+      .showroom-card { display: flex; align-items: center; gap: .75rem; padding: .45rem .65rem .45rem .45rem; border: 1px solid #c7ad7b; background: #fffaf0; border-radius: .75rem; text-decoration: none; }
+      .showroom-card img { width: 5rem; aspect-ratio: 1; object-fit: cover; border-radius: .55rem; }
+      .showroom-card small { display: block; }
+      .showroom-card .chevron { color: #6a4724; }
+
+      .module { margin: 0 .7rem; padding: 1.15rem; border: 1px solid #92754a; border-radius: .85rem; background: #173221; }
+      .module h2 { margin: 0 0 .75rem; color: var(--gold); }
       .module a { color: var(--gold); }
-      label { display: block; margin: 0.75rem 0; }
-      input:not([type=checkbox]), textarea {
-        display: block;
-        width: 100%;
-        padding: 0.6rem;
-        margin-top: 0.25rem;
-        border: 1px solid #aa8d61;
-        border-radius: 0.35rem;
-        background: #10291f;
-        color: inherit;
-        font: inherit;
-      }
+      .profile-links { display: grid; gap: .6rem; }
+      label { display: block; margin: .75rem 0; }
+      input:not([type=checkbox]), textarea { display: block; width: 100%; padding: .6rem; margin-top: .25rem; border: 1px solid #aa8d61; border-radius: .35rem; background: #0c2317; color: inherit; font: inherit; }
       fieldset { margin: 1rem 0; border: 1px solid #aa8d61; }
-      button {
-        min-height: 2.75rem;
-        padding: 0.5rem 0.8rem;
-        margin-block: 0.15rem;
-        border: 1px solid #aa8d61;
-        border-radius: 0.4rem;
-        background: #10291f;
-        color: inherit;
-        font: inherit;
-        cursor: pointer;
-      }
-      article { border-top: 1px solid #aa8d6180; padding-block: 0.75rem; }
+      button { min-height: 2.75rem; padding: .5rem .8rem; margin-block: .15rem; border: 1px solid #aa8d61; border-radius: .4rem; background: #0c2317; color: inherit; font: inherit; cursor: pointer; }
+      article { border-top: 1px solid #aa8d6180; padding-block: .75rem; }
       article p { white-space: pre-wrap; overflow-wrap: anywhere; }
-      article button { margin-right: 0.4rem; }
-      #preview { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+      article button { margin-right: .4rem; }
+      #preview { display: flex; flex-wrap: wrap; gap: .5rem; }
       #preview img { width: 5.6rem; height: 5.6rem; object-fit: cover; }
     </style>
   </body>

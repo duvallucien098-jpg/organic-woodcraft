@@ -5,16 +5,17 @@ import logo from "../components/logo.png";
 const atelier = "https://organic-woodcraft-atelier.faithfuljay8.chatgpt.site";
 const tarifs = "https://organic-woodcraft-tarifs-bible.faithfuljay8.chatgpt.site";
 const meta = "https://business.facebook.com";
+const formulaireShowroom = "https://deploy-preview-1--organic-woodcraft-wxpf.netlify.app/publier/#upload";
 const tools = [
   { label: "Site officiel", href: "https://organic-woodcraft.fr/", icon: "globe", color: "#82452e", photo: "/accueil/acajou.webp" },
-  { label: "Mes créations", href: "#creation", icon: "tools", color: "#946b43", photo: "/showroom/thumbs/bois-4cc1a6033ea7.webp" },
+  { label: "Nouvelle création", href: "#creation", icon: "tools", color: "#946b43", photo: "/showroom/thumbs/bois-4cc1a6033ea7.webp" },
   { label: "Calculateurs", href: atelier + "/calculateurs", icon: "calculator", color: "#a27342", photo: "/accueil/lit.webp" },
   { label: "Tarifs du bois", href: tarifs + "/", icon: "list", color: "#603b29" },
   { label: "Pilotage d’entreprise", href: atelier + "/", icon: "chart", color: "#9b5442", photo: "/accueil/planche-merisier.webp" },
   { label: "Marché de Noël", href: "#stock", icon: "tree", color: "#9a795d", photo: "/showroom/thumbs/bois-357c9de1f996-retouche.webp" },
   { label: "Publications & réseaux sociaux", href: "#reseaux", icon: "share", color: "#a08e68", photo: "/accueil/bouleau.webp" },
   { label: "Messagerie", href: meta + "/latest/inbox/all", icon: "message", color: "#b29667", photo: "/showroom/thumbs/bois-fe08d9059dd9.webp" },
-  { label: "Bible des essences", href: tarifs + "/bible.html", icon: "book", color: "#83583e", photo: "/accueil/chene-amerique.webp" },
+  { label: "Bible de l’atelier", href: tarifs + "/bible.html", icon: "book", color: "#83583e", photo: "/accueil/chene-amerique.webp" },
   { label: "Paramètres", href: "#parametres", icon: "settings", color: "#a66b42", photo: "/showroom/thumbs/bois-2f0487fca099.webp" },
 ];
 
@@ -67,6 +68,8 @@ const icons: Record<string, string> = {
 
       <section id="creation" class="module" tabindex="-1">
         <h2>Nouvelle création</h2>
+        <p><a href={formulaireShowroom}>Ouvrir le formulaire d’ajout au showroom (version test)</a></p>
+        <p>Tu peux préparer ton texte ci-dessous. Le brouillon est enregistré sur cet appareil.</p>
         <form id="draft">
           <label>Nom<input name="title" required maxlength="150" /></label>
           <label>Essence<input name="wood" maxlength="100" /></label>
@@ -88,7 +91,7 @@ const icons: Record<string, string> = {
 
       <section id="reseaux" class="module" tabindex="-1">
         <h2>Publications &amp; réseaux sociaux</h2>
-        <p>Prépare tes textes ici, puis publie dans Meta Business Suite.</p>
+        <p>Retrouve tes brouillons et ouvre Meta Business Suite pour publier ou programmer sur Facebook et Instagram.</p>
         <a href={meta + "/latest/posts/published"}>Ouvrir les publications dans Meta Business Suite</a>
         <h3>Brouillons enregistrés sur cet appareil</h3>
         <p><a href="#creation">Ajouter une création</a></p>

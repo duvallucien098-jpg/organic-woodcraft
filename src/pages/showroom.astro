@@ -22,17 +22,20 @@ const originals = originalPhotos.map(photo => {
 });
 const isFeatured = (photo: typeof originals[number]) => 'featured' in photo && photo.featured;
 const photos = [...originals.filter(isFeatured), ...additions, ...originals.filter(photo => !isFeatured(photo))];
-const featuredProjects = [
-  { title: 'Plan de travail en L', detail: 'Chêne d’Amérique · Assemblage à l’atelier', src: '/showroom/bois-7a2962d016ce.webp', id: 'plan-travail-en-l-001' },
-  { title: 'Table basse', detail: 'Acajou africain · Vernis mat', src: accueil.acajou.src, id: 'table-basse-acajou-africain-001' },
-  { title: 'Table de cuisine', detail: 'Plateau en châtaignier lamellé-collé', src: '/showroom/bois-52d6bfcea372.webp', id: 'table-manger-chataignier-001' }
+const featuredCategories = [
+  { id: 'plans-de-travail', title: 'Plans de travail', cover: 'Plan de travail en L en chêne d’Amérique', src: '/showroom/bois-7a2962d016ce.webp' },
+  { id: 'tables', title: 'Tables', cover: 'Table basse en acajou africain', src: accueil.acajou.src },
+  { id: 'planches-a-decouper', title: 'Planches à découper', cover: 'Planche en châtaignier huilé', src: '/showroom/planche-chataignier-huilee.webp' }
 ];
 
 function subjectCategories(photo: typeof photos[number]) {
   const title = photo.title;
-  if (/plan de travail|table à manger|table aux bords naturels/i.test(title)) return ['cuisine'];
-  if (/table basse|plateau de table|meuble TV|étagère|^banc\b/i.test(title)) return ['mobilier'];
-  if (/planche[s]? à (découper|saucisson|palets)|plateau[x]? de (lit|service)|billot|support de lecture|pendentif|repose-plante/i.test(title)) return ['accessoires'];
+  if (/plan de travail/i.test(title)) return ['cuisine', 'plans-de-travail'];
+  if (/table à manger|table aux bords naturels/i.test(title)) return ['cuisine', 'tables'];
+  if (/table basse|plateau de table/i.test(title)) return ['mobilier', 'tables'];
+  if (/meuble TV|étagère|^banc\b/i.test(title)) return ['mobilier'];
+  if (/planches? à découper|billot/i.test(title)) return ['accessoires', 'planches-a-decouper'];
+  if (/planches? à (saucisson|palets)|plateaux? de (lit|service)|support de lecture|pendentif|repose-plante/i.test(title)) return ['accessoires'];
   return [];
 }
 const gallery = photos.map((photo,index) => ({
@@ -52,7 +55,9 @@ function projectLinks(group: typeof gallery[number]) {
   }):[];
 }
 const categories = [
-  ['terminees','Réalisations terminées'], ['cuisine','Cuisine et salle à manger'],
+  ['terminees','Réalisations terminées'],
+  ...featuredCategories.map(({id,title}) => [id,title]),
+  ['cuisine','Cuisine et salle à manger'],
   ['mobilier','Mobilier'], ['accessoires','Planches, plateaux et accessoires'],
   ['sur-mesure','Sur mesure'], ['en-cours','Créations en cours'],
   ['atelier','L’atelier'], ['exterieur','Forêt et sciage'],
@@ -67,19 +72,19 @@ const initialBatch = new Set([...initialVisible].slice(0, batchSize));
 <section class="showroom">
   <div class="intro"><p class="eyebrow">DE LA FORÊT AU MEUBLE</p><h1>Le showroom</h1><p>Le bois, le geste et les créations. Entrez dans l’univers d’Organic Woodcraft, de la grume aux dernières finitions.</p></div>
   <section class="featured-projects" aria-labelledby="featured-title">
-    <h2 id="featured-title">Trois projets de l’atelier</h2>
+    <h2 id="featured-title">Explorer le showroom</h2>
     <div class="project-grid">
-      {featuredProjects.map(project => (
-        <a class="featured-project" href={`#terminees/${project.id}`}>
-          <img src={project.src} alt="" decoding="async" />
-          <span><strong>{project.title}</strong><small>{project.detail}</small></span>
+      {featuredCategories.map(category => (
+        <a class="featured-project" href={`#${category.id}`} data-category-link={category.id} aria-controls="photo-gallery">
+          <img src={category.src} alt="" decoding="async" />
+          <span><strong>{category.title}</strong><small>{category.cover}</small></span>
         </a>
       ))}
     </div>
   </section>
-  <h2 class="browse-title">Explorer par catégorie</h2>
+  <h2 class="browse-title">Toutes les rubriques</h2>
   <nav class="filters" aria-label="Rubriques du showroom">{categories.map(([id,label]) => <button type="button" data-filter={id} aria-pressed={id===initialFilter}>{label}</button>)}</nav>
-  <div class="gallery-heading"><h2 id="gallery-title">Réalisations terminées</h2><p id="photo-count" aria-live="polite">{initialVisible.size} photos</p></div>
+  <div class="gallery-heading"><h2 id="gallery-title" tabindex="-1">Réalisations terminées</h2><p id="photo-count" aria-live="polite">{initialVisible.size} photos</p></div>
   <div id="wood-panel" hidden><h2>La singularité du bois massif</h2><p>Chêne, châtaignier, merisier… Chaque essence possède son veinage et sa personnalité. Le bois est séché naturellement avant d’être transformé à l’atelier.</p><a href="/woods">Découvrir les essences de bois →</a></div>
   <p id="empty-gallery" hidden>Les photos de cette rubrique sont en cours d’ajout. Revenez bientôt découvrir les nouvelles créations Organic Woodcraft.</p>
   <div class="gallery" id="photo-gallery">{gallery.map((group,index)=>{const photo=photos[index],links=projectLinks(group);return <article class:list={["photo-card", { "photo-card-featured": "featured" in photo && photo.featured }]} hidden={!initialBatch.has(index)} data-categories={group.categories.join(' ')}><button type="button" class="photo" data-index={index} aria-label={`Agrandir : ${group.title}`}><img src={photo.thumb} alt={group.title} width={photo.width} height={photo.height} fetchpriority={index===0?'high':'auto'} loading={index<6?'eager':'lazy'} decoding="async"/><span class="photo-title">{group.title}<span aria-hidden="true">↗</span></span></button>{links.length>0&&<nav class="card-project-links" aria-label={`Étapes du projet : ${group.title}`}>{links.map(link=><a href={link.href}>{link.label}</a>)}</nav>}</article>})}</div>
@@ -92,6 +97,7 @@ const cardContainers=[...document.querySelectorAll('.photo-card')],cards=[...doc
 const dialog=document.querySelector('#photo-dialog'),large=document.querySelector('#large-photo'),caption=document.querySelector('#photo-caption'),details=document.querySelector('#photo-details');
 const loadMore=document.querySelector('#load-more'),displayCount=document.querySelector('#display-count');
 const relatedLink=document.querySelector('#related-project');
+const categoryLinks=[...document.querySelectorAll('[data-category-link]')];
 let active=initialFilter,current=0,opener=null,shown=batchSize,previousOverflow='',viewerIndices=[];
 function matching(){return gallery.flatMap((group,index)=>active==='tout'||group.categories.includes(active)?[index]:[])}
 function render(){
@@ -106,6 +112,10 @@ function render(){
 function filter(id){
   active=id;shown=batchSize;
   filters.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.filter===id)));
+  categoryLinks.forEach(link=>{
+    if(link.dataset.categoryLink===id)link.setAttribute('aria-current','true');
+    else link.removeAttribute('aria-current');
+  });
   document.querySelector('#wood-panel').hidden=id!=='essences';
   document.querySelector('#gallery-title').textContent=filters.find(button=>button.dataset.filter===id).textContent;
   render();history.replaceState(null,'',id===initialFilter?location.pathname:`#${id}`);
@@ -169,10 +179,11 @@ function applyHash(hash=location.hash, source){
   filter(filters.some(button=>button.dataset.filter===id)?id:initialFilter);
   if(projectId){const groupIndex=gallery.findIndex(group=>group.projectId===decodeURIComponent(projectId)&&(active==='tout'||group.categories.includes(active)));if(groupIndex>=0){shown=Math.max(batchSize,matching().indexOf(groupIndex)+1);render();openGroup(groupIndex,source||cards[groupIndex]);}}
 }
-document.querySelectorAll('.featured-project').forEach(project=>project.addEventListener('click',event=>{
+categoryLinks.forEach(link=>link.addEventListener('click',event=>{
   if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
   event.preventDefault();
-  applyHash(project.hash,project);
+  filter(link.dataset.categoryLink);
+  document.querySelector('#gallery-title').focus();
 }));
 window.addEventListener('hashchange',()=>applyHash());applyHash();
 </script>
@@ -185,9 +196,11 @@ window.addEventListener('hashchange',()=>applyHash());applyHash();
 .featured-project span{display:block;padding:12px 16px}
 .featured-project strong{font:400 1.3rem Georgia,serif}
 .featured-project small{display:block;margin-top:5px;color:#594b3b}
+.featured-project[aria-current=true]{border-color:#153328;box-shadow:0 0 0 2px #153328}
 .featured-project:hover strong{text-decoration:underline}
 .featured-project:focus-visible{outline:3px solid #785524;outline-offset:3px}
 .browse-title{margin:0 0 14px}
+#gallery-title{scroll-margin-top:24px}
 @media(max-width:650px){.project-grid{grid-template-columns:1fr}.featured-project{display:grid;grid-template-columns:minmax(105px,38%) 1fr;align-items:center}.featured-project img{height:115px}.featured-project span{padding:10px 12px}}
 .photo-card-featured .photo img{object-fit:contain;background:#d4c6b5}
 </style>

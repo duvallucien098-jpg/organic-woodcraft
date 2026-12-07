@@ -7,7 +7,7 @@ import Footer from "../components/Footer.astro";
 const origin = ["grume", "sciage", "bouleau", "chene", "merisier"] as const;
 const atelier = ["degauchissage", "combine", "collage"] as const;
 const creations = ["acajou", "lit", "chene-amerique", "grand-plateau", "hetre", "billot", "meuble-tv", "planche-merisier"] as const;
-const email = "organic.woodcraft@gmail.com";
+const tableAssembly = "/showroom/bois-b1cf9dfc12ba.webp";
 ---
 <!doctype html>
 <html lang="fr">
@@ -28,6 +28,7 @@ const email = "organic.woodcraft@gmail.com";
         <a href="/gifts">Idées cadeau</a>
         <a href="/woods">Essences de bois</a>
         <a href="/showroom">Showroom</a>
+        <a href="/showroom#en-cours">Créations en cours</a>
         <a href="#contact">Contact</a>
         <div class="header-social"><SocialLinks compact /></div>
       </nav>
@@ -35,11 +36,29 @@ const email = "organic.woodcraft@gmail.com";
     <main>
       <section class="frame wrap" aria-labelledby="titre">
         <h1 id="titre">De la forêt au meuble</h1>
-        <p class="services"><strong>Sciage à façon pour les particuliers</strong><br />Vente de plateaux bruts et rabotés</p>
+        <p>Mobilier sur mesure et créations en bois massif à Saint-Jacut-les-Pins, dans le Morbihan.</p>
+        <div class="hero-actions">
+          <a class="button" href="/showroom">Voir les réalisations</a>
+          <a class="button" href="https://www.instagram.com/organicwoodcraft/">Suivre les projets sur Instagram</a>
+        </div>
+        <div class="hero-project">
+          <figure>
+            <img src={photos.acajou.src} alt="Table basse en acajou africain terminée" width={photos.acajou.width} height={photos.acajou.height} fetchpriority="high" decoding="async" />
+            <figcaption>Table basse en acajou africain · Pièce finie</figcaption>
+          </figure>
+          <figure>
+            <img src={tableAssembly} alt="Plateau de la même table en cours de collage sous serre-joints" loading="lazy" decoding="async" />
+            <figcaption>Le plateau en cours d’assemblage</figcaption>
+          </figure>
+        </div>
+      </section>
+      <section id="sciage" class="wrap" aria-labelledby="titre-sciage">
+        <h2 id="titre-sciage">Sciage et plateaux de bois</h2>
+        <p>Sciage à façon pour les particuliers et vente de plateaux bruts ou rabotés.</p>
         <div class="origin">
           {origin.map((id) => (
             <figure class={id}>
-              <img src={photos[id].src} alt={photos[id].title} width={photos[id].width} height={photos[id].height} loading={id === "bouleau" ? "eager" : "lazy"} fetchpriority={id === "bouleau" ? "high" : "auto"} decoding="async" />
+              <img src={photos[id].src} alt={photos[id].title} width={photos[id].width} height={photos[id].height} loading="lazy" decoding="async" />
               <figcaption>{photos[id].title}</figcaption>
             </figure>
           ))}
@@ -106,12 +125,21 @@ const email = "organic.woodcraft@gmail.com";
   .collection .acajou{grid-column:1/-1}
   .collection img{aspect-ratio:1.75;object-fit:contain;background:#f3eee4}
   .collection .acajou img{aspect-ratio:2}
+  .hero-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:24px}
+  .hero-actions .button{margin:0;text-decoration:none}
+  .hero-actions .button:first-child{background:#153328;border-color:#153328;color:#fcfaf4}
+  .hero-actions .button:hover{text-decoration:underline}
+  .hero-project{display:grid;grid-template-columns:1.55fr 1fr;gap:18px}
+  .hero-project img{width:100%;height:clamp(170px,27vw,310px);object-fit:cover}
+  #sciage{scroll-margin-top:16px}
   .next,.button{display:table;margin:25px auto 0;color:#785524;text-align:center}
   .button{border:1px solid #b99b63;padding:10px 16px}
   footer{padding:42px 18px;text-align:center;border-top:1px solid #b99b63}
   footer p{margin-bottom:12px}footer a{display:inline-block;margin:4px 10px}
   a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
   @media(max-width:650px){
+    .hero-project{grid-template-columns:1fr;gap:14px}
+    .hero-project img{height:auto;aspect-ratio:1.8}
     .origin{grid-template-columns:1fr 1fr;grid-template-areas:"bouleau bouleau" "grume sciage" "chene merisier"}
     .origin .bouleau img{aspect-ratio:1.15;object-fit:contain;background:#f3eee4}
     .workshop{grid-template-columns:1fr 1fr}.degauchissage{grid-column:1/-1;grid-row:auto}

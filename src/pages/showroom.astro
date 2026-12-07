@@ -22,10 +22,23 @@ const originals = originalPhotos.map(photo => {
 });
 const isFeatured = (photo: typeof originals[number]) => 'featured' in photo && photo.featured;
 const photos = [...originals.filter(isFeatured), ...additions, ...originals.filter(photo => !isFeatured(photo))];
+const featuredProjects = [
+  { title: 'Plan de travail en L', detail: 'Chêne d’Amérique · Assemblage à l’atelier', src: '/showroom/bois-7a2962d016ce.webp', id: 'plan-travail-en-l-001' },
+  { title: 'Table basse', detail: 'Acajou africain · Vernis mat', src: accueil.acajou.src, id: 'table-basse-acajou-africain-001' },
+  { title: 'Table de cuisine', detail: 'Plateau en châtaignier lamellé-collé', src: '/showroom/bois-52d6bfcea372.webp', id: 'table-manger-chataignier-001' }
+];
+
+function subjectCategories(photo: typeof photos[number]) {
+  const title = photo.title;
+  if (/plan de travail|table à manger|table aux bords naturels/i.test(title)) return ['cuisine'];
+  if (/table basse|plateau de table|meuble TV|étagère|^banc\b/i.test(title)) return ['mobilier'];
+  if (/planche[s]? à (découper|saucisson|palets)|plateau[x]? de (lit|service)|billot|support de lecture|pendentif|repose-plante/i.test(title)) return ['accessoires'];
+  return [];
+}
 const gallery = photos.map((photo,index) => ({
   title:photo.title,
   indices:[index],
-  categories:[...photo.categories],
+  categories:[...photo.categories,...subjectCategories(photo)],
   projectId:('projectId' in photo && photo.projectId) || null,
   stage:photo.categories.includes('en-cours') ? 'en-cours' : photo.categories.includes('terminees') ? 'terminees' : 'autre'
 }));
@@ -38,27 +51,48 @@ function projectLinks(group: typeof gallery[number]) {
     return [{index,href:'#'+filterId+'/'+encodeURIComponent(target.projectId),label:target.stage==='terminees'?'Voir le résultat terminé →':target.stage==='en-cours'?'Voir la fabrication →':'Voir les photos associées →'}];
   }):[];
 }
-const categories = [ ['tout','Tout découvrir'], ['terminees','Réalisations terminées'], ['en-cours','Créations en cours'], ['exterieur','Extérieur, abattage et grumes'], ['atelier','L’atelier'], ['planches','Planches'], ['essences','Essences de bois'], ['sur-mesure','Réalisations sur mesure'] ];
+const categories = [
+  ['terminees','Réalisations terminées'], ['cuisine','Cuisine et salle à manger'],
+  ['mobilier','Mobilier'], ['accessoires','Planches, plateaux et accessoires'],
+  ['sur-mesure','Sur mesure'], ['en-cours','Créations en cours'],
+  ['atelier','L’atelier'], ['exterieur','Forêt et sciage'],
+  ['planches','Bois brut et plateaux'], ['essences','Essences de bois'], ['tout','Toutes les photos']
+];
+const initialFilter = 'terminees';
+const initialVisible = new Set(gallery.flatMap((group, index) => group.categories.includes(initialFilter) ? [index] : []));
+const batchSize = 24;
+const initialBatch = new Set([...initialVisible].slice(0, batchSize));
 ---
 <BaseLayout title="Le showroom — Organic Woodcraft" description="Découvrez les réalisations Organic Woodcraft : mobilier, planches, créations en cours et vie de l’atelier, de la forêt au meuble.">
 <section class="showroom">
   <div class="intro"><p class="eyebrow">DE LA FORÊT AU MEUBLE</p><h1>Le showroom</h1><p>Le bois, le geste et les créations. Entrez dans l’univers d’Organic Woodcraft, de la grume aux dernières finitions.</p></div>
-  <nav class="filters" aria-label="Rubriques du showroom">{categories.map(([id,label]) => <button type="button" data-filter={id} aria-pressed={id==='tout'}>{label}</button>)}</nav>
-  <div class="gallery-heading"><h2 id="gallery-title">Tout découvrir</h2><p id="photo-count" aria-live="polite">{photos.length} photos</p></div>
+  <section class="featured-projects" aria-labelledby="featured-title">
+    <h2 id="featured-title">Trois projets de l’atelier</h2>
+    <div class="project-grid">
+      {featuredProjects.map(project => (
+        <a class="featured-project" href={`#terminees/${project.id}`}>
+          <img src={project.src} alt="" decoding="async" />
+          <span><strong>{project.title}</strong><small>{project.detail}</small></span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <h2 class="browse-title">Explorer par catégorie</h2>
+  <nav class="filters" aria-label="Rubriques du showroom">{categories.map(([id,label]) => <button type="button" data-filter={id} aria-pressed={id===initialFilter}>{label}</button>)}</nav>
+  <div class="gallery-heading"><h2 id="gallery-title">Réalisations terminées</h2><p id="photo-count" aria-live="polite">{initialVisible.size} photos</p></div>
   <div id="wood-panel" hidden><h2>La singularité du bois massif</h2><p>Chêne, châtaignier, merisier… Chaque essence possède son veinage et sa personnalité. Le bois est séché naturellement avant d’être transformé à l’atelier.</p><a href="/woods">Découvrir les essences de bois →</a></div>
   <p id="empty-gallery" hidden>Les photos de cette rubrique sont en cours d’ajout. Revenez bientôt découvrir les nouvelles créations Organic Woodcraft.</p>
-  <div class="gallery" id="photo-gallery">{gallery.map((group,index)=>{const photo=photos[index],links=projectLinks(group);return <article class:list={["photo-card", { "photo-card-featured": "featured" in photo && photo.featured }]} data-categories={group.categories.join(' ')}><button type="button" class="photo" data-index={index} aria-label={`Agrandir : ${group.title}`}><img src={photo.thumb} alt={group.title} width={photo.width} height={photo.height} fetchpriority={index===0?'high':'auto'} loading={index<6?'eager':'lazy'} decoding="async"/><span class="photo-title">{group.title}<span aria-hidden="true">↗</span></span></button>{links.length>0&&<nav class="card-project-links" aria-label={`Étapes du projet : ${group.title}`}>{links.map(link=><a href={link.href}>{link.label}</a>)}</nav>}</article>})}</div>
+  <div class="gallery" id="photo-gallery">{gallery.map((group,index)=>{const photo=photos[index],links=projectLinks(group);return <article class:list={["photo-card", { "photo-card-featured": "featured" in photo && photo.featured }]} hidden={!initialBatch.has(index)} data-categories={group.categories.join(' ')}><button type="button" class="photo" data-index={index} aria-label={`Agrandir : ${group.title}`}><img src={photo.thumb} alt={group.title} width={photo.width} height={photo.height} fetchpriority={index===0?'high':'auto'} loading={index<6?'eager':'lazy'} decoding="async"/><span class="photo-title">{group.title}<span aria-hidden="true">↗</span></span></button>{links.length>0&&<nav class="card-project-links" aria-label={`Étapes du projet : ${group.title}`}>{links.map(link=><a href={link.href}>{link.label}</a>)}</nav>}</article>})}</div>
   <div class="more-photos"><p id="display-count" aria-live="polite"></p><button type="button" id="load-more" aria-controls="photo-gallery">Voir la suite</button></div>
   <aside class="custom"><p class="eyebrow">UNE ENVIE, UN PROJET ?</p><h2>Une pièce qui vous ressemble</h2><p>Des dimensions adaptées, un bois qui vous plaît, un usage à imaginer ensemble. Parlons de votre prochaine création.</p><a href="/showroom#sur-mesure">Explorer les réalisations sur mesure →</a></aside>
 </section>
 <dialog id="photo-dialog" aria-label="Photo du showroom"><button type="button" class="close" aria-label="Fermer la photo">×</button><button type="button" class="previous" aria-label="Photo précédente">‹</button><figure><img id="large-photo" alt=""/><figcaption><span id="photo-caption"></span><span id="photo-details" hidden></span><nav id="related-project" class="related-project" aria-label="Étapes de ce projet" hidden></nav></figcaption></figure><button type="button" class="next" aria-label="Photo suivante">›</button></dialog>
-<script define:vars={{photos,gallery}}>
+<script define:vars={{photos,gallery,initialFilter,batchSize}}>
 const cardContainers=[...document.querySelectorAll('.photo-card')],cards=[...document.querySelectorAll('.photo')],filters=[...document.querySelectorAll('[data-filter]')];
 const dialog=document.querySelector('#photo-dialog'),large=document.querySelector('#large-photo'),caption=document.querySelector('#photo-caption'),details=document.querySelector('#photo-details');
 const loadMore=document.querySelector('#load-more'),displayCount=document.querySelector('#display-count');
 const relatedLink=document.querySelector('#related-project');
-const batchSize=24;
-let active='tout',current=0,opener=null,shown=batchSize,previousOverflow='',viewerIndices=[];
+let active=initialFilter,current=0,opener=null,shown=batchSize,previousOverflow='',viewerIndices=[];
 function matching(){return gallery.flatMap((group,index)=>active==='tout'||group.categories.includes(active)?[index]:[])}
 function render(){
   const list=matching(),displayed=new Set(list.slice(0,shown));
@@ -74,7 +108,7 @@ function filter(id){
   filters.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.filter===id)));
   document.querySelector('#wood-panel').hidden=id!=='essences';
   document.querySelector('#gallery-title').textContent=filters.find(button=>button.dataset.filter===id).textContent;
-  render();history.replaceState(null,'',id==='tout'?location.pathname:`#${id}`);
+  render();history.replaceState(null,'',id===initialFilter?location.pathname:`#${id}`);
 }
 filters.forEach(button=>button.addEventListener('click',()=>filter(button.dataset.filter)));
 loadMore.addEventListener('click',()=>{
@@ -130,14 +164,30 @@ large.addEventListener('touchend',event=>{
   if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5)move(dx<0?1:-1);
   touchStart=null;
 },{passive:true});
-function applyHash(){
-  const [rawId,projectId]=location.hash.slice(1).split('/'),id=rawId||'tout';
-  filter(filters.some(button=>button.dataset.filter===id)?id:'tout');
-  if(projectId){const groupIndex=gallery.findIndex(group=>group.projectId===decodeURIComponent(projectId)&&(active==='tout'||group.categories.includes(active)));if(groupIndex>=0){shown=Math.max(batchSize,matching().indexOf(groupIndex)+1);render();openGroup(groupIndex,cards[groupIndex]);}}
+function applyHash(hash=location.hash, source){
+  const [rawId,projectId]=hash.slice(1).split('/'),id=rawId||initialFilter;
+  filter(filters.some(button=>button.dataset.filter===id)?id:initialFilter);
+  if(projectId){const groupIndex=gallery.findIndex(group=>group.projectId===decodeURIComponent(projectId)&&(active==='tout'||group.categories.includes(active)));if(groupIndex>=0){shown=Math.max(batchSize,matching().indexOf(groupIndex)+1);render();openGroup(groupIndex,source||cards[groupIndex]);}}
 }
-window.addEventListener('hashchange',applyHash);applyHash();
+document.querySelectorAll('.featured-project').forEach(project=>project.addEventListener('click',event=>{
+  if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
+  event.preventDefault();
+  applyHash(project.hash,project);
+}));
+window.addEventListener('hashchange',()=>applyHash());applyHash();
 </script>
 <style>
 .showroom{max-width:1280px;margin:auto;padding:64px 24px;color:#29241d}.intro{max-width:720px;margin-bottom:36px}.eyebrow{letter-spacing:.2em;color:#785524;font-size:12px;font-weight:600}h1{font-family:Georgia,serif;font-size:clamp(42px,7vw,76px);line-height:1.1;margin:16px 0 22px}h2{font-family:Georgia,serif;font-size:28px}.intro>p:last-child{color:#594b3b;font-size:19px;line-height:1.7}.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px}.filters button{border:1px solid #b99b63;border-radius:24px;padding:10px 16px;color:#29241d;font-size:14px;cursor:pointer}.filters button[aria-pressed=true]{background:#785524;color:#fcfaf4;border-color:#785524}.filters button:hover{border-color:#785524}.filters button:focus-visible,.photo:focus-visible{outline:3px solid #785524;outline-offset:4px}.gallery-heading{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:20px}.more-photos{text-align:center;margin:28px 0 0}.more-photos p{color:#594b3b;font-size:13px;margin-bottom:12px}.more-photos button{border:1px solid #785524;border-radius:24px;padding:12px 24px;color:#785524;cursor:pointer}.more-photos button:hover{background:#785524;color:#fcfaf4}.more-photos button:focus-visible,dialog button:focus-visible{outline:3px solid #e3c18a;outline-offset:4px}.more-photos button[hidden]{display:none}.gallery-heading p{color:#594b3b;font-size:14px}.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.photo-card{min-width:0;background:#f3eee4;border:1px solid #b99b6366;border-radius:12px;overflow:hidden}.photo-card[hidden]{display:none}.card-project-links{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 14px}.card-project-links a{color:#785524;font-size:13px;text-decoration:underline;text-underline-offset:3px}.card-project-links a:focus-visible{outline:2px solid #e3c18a;outline-offset:3px}.photo{width:100%;position:relative;display:block;text-align:left;background:#f3eee4;border:1px solid #b99b6366;border-radius:12px;overflow:hidden;cursor:zoom-in}.photo[hidden],#wood-panel[hidden]{display:none}.photo img{width:100%;height:280px;object-fit:cover;transition:transform .3s}.photo-badge{position:absolute;top:12px;right:12px;border-radius:18px;background:#201c17e6;border:1px solid #78552488;padding:5px 10px;color:#e3c18a;font-size:12px}dialog button[hidden]{display:none}.photo:hover img{transform:scale(1.025)}.photo-title{display:flex;justify-content:space-between;padding:14px 16px;font-size:14px}.custom{margin-top:64px;padding:36px;background:#f3eee4;border:1px solid #b99b6377;border-radius:12px}.custom p:not(.eyebrow),#wood-panel p{color:#594b3b;line-height:1.7;max-width:680px;margin:16px 0}.custom a,#wood-panel a{color:#785524;text-decoration:underline;text-underline-offset:5px}.custom h2{margin-top:12px}#empty-gallery{padding:28px;border:1px solid #b99b6377;border-radius:12px;color:#594b3b;background:#f3eee4}#empty-gallery[hidden]{display:none}#wood-panel{margin-bottom:24px;padding:32px;background:#f3eee4;border-radius:12px}dialog{position:fixed;inset:0;margin:auto;border:0;background:#201c17;color:white;width:95vw;max-width:1500px;height:92dvh;padding:50px 64px 24px;border-radius:12px}dialog::backdrop{background:#000d}dialog figure{height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px}dialog img{flex:1;min-height:0;width:100%;max-width:100%;max-height:100%;object-fit:contain}dialog figcaption{flex-shrink:0;max-height:35%;overflow:auto;text-align:center;color:#e5dcc3;font-size:14px}#photo-details{display:block;font-size:13px;line-height:1.5;max-width:850px;margin:6px auto 0;color:#e5dcc3}#photo-details[hidden]{display:none}.related-project{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin:10px auto 0;padding:9px 16px;border:1px solid #785524;border-radius:22px;color:#e3c18a;font-size:14px;text-decoration:none}.related-project a{color:inherit;text-decoration:none;padding:4px 8px}.related-project a:focus-visible{outline:2px solid #e3c18a}.related-project:hover{background:#382d22}.related-project:focus-visible{outline:3px solid #e3c18a;outline-offset:4px}.related-project[hidden]{display:none}dialog button{position:absolute;font-size:36px;cursor:pointer;background:#382d22;border-radius:8px;padding:0 12px}dialog .close{right:16px;top:8px}dialog .previous{left:8px;top:48%}dialog .next{right:8px;top:48%}@media(max-width:850px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.photo img{height:230px}}@media(max-width:540px){.showroom{padding:36px 16px}.gallery{gap:12px}.photo img{height:180px}.photo-title{font-size:12px;padding:10px}.filters{gap:8px}.filters button{font-size:12px;padding:9px 12px}.gallery-heading h2{font-size:23px}dialog{width:100vw;height:100dvh;border-radius:0;padding:52px 38px 20px}.custom{padding:24px}}
+ .featured-projects{margin-bottom:38px}
+.project-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.featured-project{display:block;color:inherit;text-decoration:none;border:1px solid #b99b63;border-radius:12px;overflow:hidden;background:#f3eee4}
+.featured-project img{display:block;width:100%;height:clamp(170px,22vw,265px);object-fit:cover}
+.featured-project span{display:block;padding:12px 16px}
+.featured-project strong{font:400 1.3rem Georgia,serif}
+.featured-project small{display:block;margin-top:5px;color:#594b3b}
+.featured-project:hover strong{text-decoration:underline}
+.featured-project:focus-visible{outline:3px solid #785524;outline-offset:3px}
+.browse-title{margin:0 0 14px}
+@media(max-width:650px){.project-grid{grid-template-columns:1fr}.featured-project{display:grid;grid-template-columns:minmax(105px,38%) 1fr;align-items:center}.featured-project img{height:115px}.featured-project span{padding:10px 12px}}
 .photo-card-featured .photo img{object-fit:contain;background:#d4c6b5}
 </style>

@@ -5,6 +5,7 @@ const {title,intro,photos,galleryUrl,galleryLabel} = Astro.props;
 ---
 <section class="collection">
   <p class="eyebrow">DE LA FORÊT AU MEUBLE</p><h1>{title}</h1><p class="intro">{intro}</p>
+  <slot name="after-intro" />
   <div class="creations">{photos.map(photo => <a href={galleryUrl} aria-label={`Voir dans le showroom : ${photo.title}`}><img src={photo.thumb} alt={photo.title} width={photo.width} height={photo.height} loading="lazy" decoding="async"/><h2>{photo.title}</h2></a>)}</div>
   <p class="note">Chaque pièce possède son veinage et son histoire. Les photos présentent des réalisations de l’atelier ; les disponibilités et les détails se précisent selon votre projet.</p>
   <a class="gallery-link" href={galleryUrl}>{galleryLabel} →</a>

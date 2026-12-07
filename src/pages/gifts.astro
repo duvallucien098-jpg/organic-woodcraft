@@ -3,9 +3,24 @@ import '../styles/global.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CreationCollection from '../components/CreationCollection.astro';
 import allPhotos from '../data/showroom.json';
-const selectedPhotos=["/showroom/planche-chataignier-huilee.webp","/showroom/planche-merisier-huilee.webp","/showroom/bois-357c9de1f996-retouche.webp","/showroom/bois-c71bc8384d1f.webp","/showroom/bois-1597c677d457.webp","/showroom/bois-7ff45f73c427.webp","/showroom/bois-c21b5b309e60.webp","/showroom/bois-9e488cde37eb.webp"];
+const selectedPhotos=["/showroom/planche-chataignier-huilee.webp","/showroom/planche-merisier-huilee.webp","/showroom/bois-9eabf902aa40.webp","/showroom/bois-357c9de1f996-retouche.webp","/showroom/bois-c71bc8384d1f.webp","/showroom/bois-1597c677d457.webp","/showroom/bois-7ff45f73c427.webp","/showroom/bois-c21b5b309e60.webp","/showroom/bois-9e488cde37eb.webp"];
 const photos=selectedPhotos.flatMap(src=>{const photo=allPhotos.find(p=>p.src===src&&p.categories.includes('terminees'));return photo?[photo]:[]});
+const giftPrices = [
+  ["Planches à découper", "15 à 60 €"],
+  ["Plateaux de lit", "60 à 80 €"],
+  ["Plateaux de service", "25 à 60 €"]
+];
 ---
 <BaseLayout title="Idées cadeau en bois — Organic Woodcraft" description="Planches de service, supports de lecture et petites créations en bois massif. Découvrez les idées cadeau de l’atelier Organic Woodcraft.">
-  <CreationCollection title="Idées cadeau" intro="De nouvelles idées prennent forme à l’atelier. En attendant de vous les montrer, voici quelques pièces en bois massif à offrir ou à garder pour soi." photos={photos} galleryUrl="/showroom#accessoires" galleryLabel="Découvrir les réalisations de l’atelier"/>
+  <CreationCollection title="Idées cadeau" intro="De nouvelles idées prennent forme à l’atelier. J’ai hâte de vous les montrer. Voici quelques pièces en bois massif à offrir ou à garder pour soi." photos={photos} galleryUrl="/showroom#accessoires" galleryLabel="Découvrir les réalisations de l’atelier">
+    <dl slot="after-intro" class="gift-prices" aria-label="Fourchettes de prix">
+      {giftPrices.map(([name, price]) => <div><dt>{name}</dt><dd>{price}</dd></div>)}
+    </dl>
+  </CreationCollection>
 </BaseLayout>
+
+<style>
+  .gift-prices{display:flex;flex-wrap:wrap;column-gap:32px;row-gap:14px;margin:24px 0;padding:16px 0;border-block:1px solid #b99b6380}
+  .gift-prices dt{font-weight:600}
+  .gift-prices dd{margin:3px 0 0;color:#785524}
+</style>

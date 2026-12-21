@@ -282,5 +282,13 @@
   {
     "file": "bois-table-basse-chene-amerique-longitudinale.json.gz",
     "sha256": "0f405adba01a9708165cb82ebcf7d1b471634dc294702f8bfdd218203b9b6484"
+  },
+  {
+    "file": "bois-banc-chataignier-naturel-v2.json.gz",
+    "sha256": "42f4fa7fd5d3c3233def2baed20410c65c32025052559b7b35cea5294959b28c"
+  },
+  {
+    "file": "bois-banc-chataignier-clair-v2.json.gz",
+    "sha256": "10876a1303d4a7c26147982b4a504778bd717db0571161d91efd38776dca9ba4"
   }
 ]

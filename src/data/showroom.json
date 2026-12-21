@@ -1,5 +1,35 @@
 [
   {
+    "src": "/showroom/plateau-lit-peuplier-3-quarts.webp",
+    "thumb": "/showroom/thumbs/plateau-lit-peuplier-3-quarts.webp",
+    "width": 1448,
+    "height": 1086,
+    "title": "Plateau de lit en peuplier",
+    "categories": [
+      "terminees",
+      "accessoires",
+      "plateaux-de-lit"
+    ],
+    "wood": "Peuplier",
+    "projectId": "plateau-lit-peuplier-001",
+    "description": "Plateau de lit en peuplier, avec bord naturel incurvé et pieds en métal noir. Photographie de la création, fond et éclairage retouchés."
+  },
+  {
+    "src": "/showroom/plateau-lit-peuplier-face.webp",
+    "thumb": "/showroom/thumbs/plateau-lit-peuplier-face.webp",
+    "width": 1448,
+    "height": 1086,
+    "title": "Plateau de lit en peuplier — vue de face",
+    "categories": [
+      "terminees",
+      "accessoires",
+      "plateaux-de-lit"
+    ],
+    "wood": "Peuplier",
+    "projectId": "plateau-lit-peuplier-001",
+    "description": "Plateau de lit en peuplier, avec bord naturel incurvé et pieds en métal noir. Photographie de la création, fond et éclairage retouchés."
+  },
+  {
     "src": "/showroom/photo-20261221-9606.webp",
     "thumb": "/showroom/thumbs/photo-20261221-9606.webp",
     "width": 1086,

@@ -254,5 +254,9 @@
   {
     "file": "photos-20261221-9582.json.gz",
     "sha256": "93a7fb0e03bfa0fd2a673a05974970ebd7e7e6bf50e8b2ecba807853330dfa4a"
+  },
+  {
+    "file": "photos-20261222-peuplier.json.gz",
+    "sha256": "f08d825d4c35f3441f3b909d4af1e9029f35964ba4855dd7060c30de0d66969f"
   }
 ]

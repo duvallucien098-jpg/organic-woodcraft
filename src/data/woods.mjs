@@ -45,8 +45,8 @@ export const woods = [
     "id": "peuplier",
     "name": "Peuplier",
     "description": "Un bois clair et léger, au dessin souvent discret, qui laisse la forme de l’objet s’exprimer.",
-    "uses": "Planches à palets, aménagements intérieurs, objets légers.",
-    "image": "/showroom/bois-79b2a74340b6-retouche.webp"
+    "uses": "Plateaux de lit, planches à palets, aménagements intérieurs et objets légers.",
+    "image": "/showroom/plateau-lit-peuplier-3-quarts.webp"
   },
   {
     "id": "pin-maritime",

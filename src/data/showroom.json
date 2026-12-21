@@ -553,7 +553,8 @@
     ],
     "wood": "Chêne d’Amérique",
     "finish": "Vernis incolore",
-    "projectId": "table-basse-chene-amerique-001"
+    "projectId": "table-basse-chene-amerique-001",
+    "featured": true
   },
   {
     "src": "/showroom/bois-9c2eaee26ec4.webp",
@@ -603,10 +604,10 @@
     "projectId": "support-lecture-chataignier-001"
   },
   {
-    "src": "/showroom/bois-table-basse-chene-amerique-detail.webp",
-    "thumb": "/showroom/thumbs/bois-table-basse-chene-amerique-detail.webp",
-    "width": 1448,
-    "height": 1086,
+    "src": "/showroom/bois-table-basse-chene-amerique-longitudinale.webp",
+    "thumb": "/showroom/thumbs/bois-table-basse-chene-amerique-longitudinale.webp",
+    "width": 1086,
+    "height": 1448,
     "title": "Table basse en chêne d’Amérique — vernis incolore",
     "categories": [
       "terminees",

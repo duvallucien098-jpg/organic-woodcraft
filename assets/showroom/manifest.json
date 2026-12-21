@@ -278,5 +278,9 @@
   {
     "file": "bois-table-basse-chene-amerique-retouche.json.gz",
     "sha256": "e00c8b2f551c64d0c31c9e17a82092d09917e4a3fe07690dc987982d9ba6dae3"
+  },
+  {
+    "file": "bois-table-basse-chene-amerique-longitudinale.json.gz",
+    "sha256": "0f405adba01a9708165cb82ebcf7d1b471634dc294702f8bfdd218203b9b6484"
   }
 ]

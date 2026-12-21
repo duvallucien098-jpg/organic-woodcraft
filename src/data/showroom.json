@@ -1,5 +1,244 @@
 [
   {
+    "src": "/showroom/photo-20261221-9606.webp",
+    "thumb": "/showroom/thumbs/photo-20261221-9606.webp",
+    "width": 1086,
+    "height": 1448,
+    "title": "Plateau de lit en hêtre échauffé — pieds dorés",
+    "categories": [
+      "terminees",
+      "accessoires"
+    ],
+    "wood": "Hêtre échauffé",
+    "projectId": "plateau-lit-hetre-dore-20261221",
+    "description": "Photographie de la création, fond et éclairage retouchés."
+  },
+  {
+    "src": "/showroom/photo-20261221-9605.webp",
+    "thumb": "/showroom/thumbs/photo-20261221-9605.webp",
+    "width": 1086,
+    "height": 1448,
+    "title": "Plateau de lit en hêtre échauffé — pieds noirs",
+    "categories": [
+      "terminees",
+      "accessoires"
+    ],
+    "wood": "Hêtre échauffé",
+    "projectId": "plateau-lit-hetre-noir-20261221",
+    "description": "Photographie de la création, fond et éclairage retouchés."
+  },
+  {
+    "src": "/showroom/photo-20261221-9604.webp",
+    "thumb": "/showroom/thumbs/photo-20261221-9604.webp",
+    "width": 1086,
+    "height": 1448,
+    "title": "Plateau de lit en hêtre échauffé — pieds noirs, autre vue",
+    "categories": [
+      "terminees",
+      "accessoires"
+    ],
+    "wood": "Hêtre échauffé",
+    "projectId": "plateau-lit-hetre-noir-20261221",
+    "description": "Photographie de la création, fond et éclairage retouchés."
+  },
+  {
+    "src": "/showroom/photo-20261221-9602.webp",
+    "thumb": "/showroom/thumbs/photo-20261221-9602.webp",
+    "width": 1086,
+    "height": 1448,
+    "title": "Plateau de service en chêne",
+    "categories": [
+      "terminees",
+      "accessoires"
+    ],
+    "wood": "Chêne",
+    "description": "Photographie de la création, fond et éclairage retouchés."
+  },
+  {
+    "src": "/showroom/photo-20261221-9603.webp",
+    "thumb": "/showroom/thumbs/photo-20261221-9603.webp",
+    "width": 1086,
+    "height": 1448,
+    "title": "Plateau de service en bouleau échauffé",
+    "categories": [
+      "terminees",
+      "accessoires"
+    ],
+    "wood": "Bouleau échauffé",
+    "description": "Photographie de la création, fond et éclairage retouchés."
+  },
+  {
+    "src": "/showroom/photo-20261221-9601.webp",
+    "thumb": "/showroom/thumbs/photo-20261221-9601.webp",
+    "width": 1086,
+    "height": 1448,
+    "title": "Planche à découper en châtaignier",
+    "categories": [
+      "terminees",
+      "accessoires"
+    ],
+    "wood": "Châtaignier",
+    "description": "Photographie de la création, fond et éclairage retouchés."
+  },
+  {
+    "src": "/showroom/photo-20261221-9600.webp",
+    "thumb": "/showroom/thumbs/photo-20261221-9600.webp",
+    "width": 1086,
+    "height": 1448,
+    "title": "Planche à découper en bouleau",
+    "categories": [
+      "terminees",
+      "accessoires"
+    ],
+    "wood": "Bouleau",
+    "description": "Photographie de la création, fond et éclairage retouchés."
+  },
+  {
+    "src": "/showroom/photo-20261221-9599.webp",
+    "thumb": "/showroom/thumbs/photo-20261221-9599.webp",
+    "width": 1086,
+    "height": 1448,
+    "title": "Planche à découper en châtaignier",
+    "categories": [
+      "terminees",
+      "accessoires"
+    ],
+    "wood": "Châtaignier",
+    "description": "Photographie de la création, fond et éclairage retouchés."
+  },
+  {
+    "src": "/showroom/photo-20261221-9598.webp",
+    "thumb": "/showroom/thumbs/photo-20261221-9598.webp",
+    "width": 1536,
+    "height": 1024,
+    "title": "Planche à découper en châtaignier",
+    "categories": [
+      "terminees",
+      "accessoires"
+    ],
+    "wood": "Châtaignier",
+    "description": "Photographie de la création, fond et éclairage retouchés."
+  },
+  {
+    "src": "/showroom/photo-20261221-9597.webp",
+    "thumb": "/showroom/thumbs/photo-20261221-9597.webp",
+    "width": 1600,
+    "height": 900,
+    "title": "Plateau de service en bouleau",
+    "categories": [
+      "terminees",
+      "accessoires"
+    ],
+    "wood": "Bouleau",
+    "description": "Photographie de la création, fond et éclairage retouchés."
+  },
+  {
+    "src": "/showroom/photo-20261221-9589.webp",
+    "thumb": "/showroom/thumbs/photo-20261221-9589.webp",
+    "width": 1086,
+    "height": 1448,
+    "title": "Passage en scierie d’un tronc de pin maritime échauffé",
+    "categories": [
+      "atelier",
+      "exterieur"
+    ],
+    "wood": "Pin maritime échauffé",
+    "description": "Sciage sur la Wood-Mizer de l’atelier Organic Woodcraft. Photo légèrement retouchée."
+  },
+  {
+    "src": "/showroom/photo-20261221-9588.webp",
+    "thumb": "/showroom/thumbs/photo-20261221-9588.webp",
+    "width": 1086,
+    "height": 1448,
+    "title": "Planche à découper XXL en hêtre",
+    "categories": [
+      "terminees",
+      "accessoires"
+    ],
+    "wood": "Hêtre",
+    "description": "Photographie de la création, fond et éclairage retouchés."
+  },
+  {
+    "src": "/showroom/photo-20261221-9587.webp",
+    "thumb": "/showroom/thumbs/photo-20261221-9587.webp",
+    "width": 1086,
+    "height": 1448,
+    "title": "Planche à découper en chêne",
+    "categories": [
+      "terminees",
+      "accessoires"
+    ],
+    "wood": "Chêne",
+    "description": "Photographie de la création, fond et éclairage retouchés."
+  },
+  {
+    "src": "/showroom/photo-20261221-9586.webp",
+    "thumb": "/showroom/thumbs/photo-20261221-9586.webp",
+    "width": 1086,
+    "height": 1448,
+    "title": "Planche à découper en bouleau",
+    "categories": [
+      "terminees",
+      "accessoires"
+    ],
+    "wood": "Bouleau",
+    "description": "Photographie de la création, fond et éclairage retouchés."
+  },
+  {
+    "src": "/showroom/photo-20261221-9585.webp",
+    "thumb": "/showroom/thumbs/photo-20261221-9585.webp",
+    "width": 1086,
+    "height": 1448,
+    "title": "Planche à découper en bouleau",
+    "categories": [
+      "terminees",
+      "accessoires"
+    ],
+    "wood": "Bouleau",
+    "description": "Photographie de la création, fond et éclairage retouchés."
+  },
+  {
+    "src": "/showroom/photo-20261221-9584.webp",
+    "thumb": "/showroom/thumbs/photo-20261221-9584.webp",
+    "width": 1448,
+    "height": 1086,
+    "title": "Dessous de table en bouleau échauffé",
+    "categories": [
+      "terminees",
+      "accessoires"
+    ],
+    "wood": "Bouleau échauffé",
+    "description": "Photographie de la création, fond et éclairage retouchés."
+  },
+  {
+    "src": "/showroom/photo-20261221-9583.webp",
+    "thumb": "/showroom/thumbs/photo-20261221-9583.webp",
+    "width": 1448,
+    "height": 1086,
+    "title": "Plateau de service en châtaignier",
+    "categories": [
+      "terminees",
+      "accessoires"
+    ],
+    "wood": "Châtaignier",
+    "projectId": "plateau-service-chataignier-20261221",
+    "description": "Photographie de la création, fond et éclairage retouchés."
+  },
+  {
+    "src": "/showroom/photo-20261221-9582.webp",
+    "thumb": "/showroom/thumbs/photo-20261221-9582.webp",
+    "width": 1086,
+    "height": 1448,
+    "title": "Plateau de service en châtaignier — autre vue",
+    "categories": [
+      "terminees",
+      "accessoires"
+    ],
+    "wood": "Châtaignier",
+    "projectId": "plateau-service-chataignier-20261221",
+    "description": "Photographie de la création, fond et éclairage retouchés."
+  },
+  {
     "src": "/showroom/planche-chataignier-huilee.webp",
     "thumb": "/showroom/thumbs/planche-chataignier-huilee.webp",
     "width": 1086,

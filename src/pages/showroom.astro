@@ -3,6 +3,7 @@ import '../styles/global.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import originalPhotos from '../data/showroom.json';
 import accueil from '../data/accueil.json';
+import { woods, woodIds, displayedWoodIds, classify } from '../data/woods.mjs';
 
 const selected = Object.values(accueil);
 const replacements = new Map(selected.filter(photo => photo.key).map(photo => [`bois-${photo.key}.webp`, photo]));
@@ -12,36 +13,31 @@ const additions = selected.filter(photo => !photo.key).map(photo => ({
   title: photo.title,
   width: photo.width,
   height: photo.height,
-  categories: [photo.category === 'en-cours' ? 'atelier' : 'terminees']
+  categories: photo.category === 'en-cours' ? ['atelier','en-cours'] : ['terminees']
 }));
 const originals = originalPhotos.map(photo => {
   const replacement = replacements.get(photo.src.split('/').at(-1) ?? '');
   if (!replacement) return photo;
+  if (replacement.src === accueil.bouleau.src) return { ...photo, src: replacement.src, thumb: replacement.src, title: replacement.title, width: replacement.width, height: replacement.height };
+  // Retain original, more precise material and project descriptions.
   return { ...photo, src: replacement.src, thumb: replacement.src,
-    title: replacement.title, width: replacement.width, height: replacement.height };
+    title: photo.title, width: replacement.width, height: replacement.height };
 });
 const isFeatured = (photo: typeof originals[number]) => 'featured' in photo && photo.featured;
-const photos = [...originals.filter(isFeatured), ...additions, ...originals.filter(photo => !isFeatured(photo))];
+const photos = [...originals.filter(isFeatured), ...additions, ...originals.filter(photo => !isFeatured(photo))].map(photo=>({...photo, categories:classify(photo), woods:woodIds(photo)}));
 const featuredCategories = [
-  { id: 'plans-de-travail', title: 'Plans de travail', cover: 'Plan de travail en L en chêne d’Amérique', src: '/showroom/bois-7a2962d016ce.webp' },
-  { id: 'tables', title: 'Tables', cover: 'Table basse en acajou africain', src: accueil.acajou.src },
-  { id: 'planches-a-decouper', title: 'Planches à découper', cover: 'Planche en châtaignier huilé', src: '/showroom/planche-chataignier-huilee.webp' }
+  { id: 'plans-de-travail', title: 'Plans de travail', cover: 'Plans en bois massif', src: '/showroom/bois-7a2962d016ce.webp' },
+  { id: 'tables', title: 'Tables', cover: 'Tables basses et à manger', src: accueil.acajou.src },
+  { id: 'planches-a-decouper', title: 'Planches à découper', cover: 'Planches et billots', src: '/showroom/planche-chataignier-huilee.webp' },
+  { id: 'plateaux-de-service', title: 'Plateaux de service', cover: 'Plateaux à poignées', src: '/showroom/photo-20261221-9603.webp' },
+  { id: 'plateaux-de-lit', title: 'Plateaux de lit', cover: 'Plateaux sur pieds', src: '/showroom/photo-20261221-9606.webp' },
+  { id: 'mobilier', title: 'Mobilier', cover: 'Bancs, étagères et meubles', src: accueil['meuble-tv'].src }
 ];
-
-function subjectCategories(photo: typeof photos[number]) {
-  const title = photo.title;
-  if (/plan de travail/i.test(title)) return ['cuisine', 'plans-de-travail'];
-  if (/table à manger|table aux bords naturels/i.test(title)) return ['cuisine', 'tables'];
-  if (/table basse|plateau de table/i.test(title)) return ['mobilier', 'tables'];
-  if (/meuble TV|étagère|^banc\b/i.test(title)) return ['mobilier'];
-  if (/planches? à découper|billot/i.test(title)) return ['accessoires', 'planches-a-decouper'];
-  if (/planches? à (saucisson|palets)|plateaux? de (lit|service)|support de lecture|pendentif|repose-plante/i.test(title)) return ['accessoires'];
-  return [];
-}
 const gallery = photos.map((photo,index) => ({
   title:photo.title,
   indices:[index],
-  categories:[...photo.categories,...subjectCategories(photo)],
+  categories:photo.categories,
+  woods:photo.woods,
   projectId:('projectId' in photo && photo.projectId) || null,
   stage:photo.categories.includes('en-cours') ? 'en-cours' : photo.categories.includes('terminees') ? 'terminees' : 'autre'
 }));
@@ -51,17 +47,18 @@ function projectLinks(group: typeof gallery[number]) {
     if(target.projectId!==group.projectId||target.stage===group.stage||stages.has(target.stage))return [];
     stages.add(target.stage);
     const filterId=target.stage==='autre'?target.categories[0]:target.stage;
-    return [{index,href:'#'+filterId+'/'+encodeURIComponent(target.projectId),label:target.stage==='terminees'?'Voir le résultat terminé →':target.stage==='en-cours'?'Voir la fabrication →':'Voir les photos associées →'}];
+    return [{index,href:'/showroom/#'+filterId+'/'+encodeURIComponent(target.projectId),label:target.stage==='terminees'?'Voir le résultat terminé →':target.stage==='en-cours'?'Voir la fabrication →':'Voir les photos associées →'}];
   }):[];
 }
 const categories = [
   ['terminees','Réalisations terminées'],
   ...featuredCategories.map(({id,title}) => [id,title]),
-  ['cuisine','Cuisine et salle à manger'],
-  ['mobilier','Mobilier'], ['accessoires','Planches, plateaux et accessoires'],
-  ['sur-mesure','Sur mesure'], ['en-cours','Créations en cours'],
-  ['atelier','L’atelier'], ['exterieur','Forêt et sciage'],
-  ['planches','Bois brut et plateaux'], ['essences','Essences de bois'], ['tout','Toutes les photos']
+  ['dessous-de-table','Dessous et chemins de table'], ['jeux','Jeux et planches à palets'], ['objets','Objets et décoration'],
+  ['menuiseries','Menuiseries'], ['lamelle-colle','Lamellé-collé'], ['expositions','Expositions'], ['autres-creations','Autres créations'],
+  ['creations','Toutes les créations'], ['sur-mesure','Sur mesure'], ['en-cours','Créations en cours'],
+  ['atelier','L’atelier'], ['exterieur','Forêt, grumes et sciage'],
+  ['planches','Bois brut et plateaux'], ['essences','Essences de bois'], ['tout','Toutes les photos'],
+  ['cuisine','Cuisine et salle à manger'], ['accessoires','Accessoires']
 ];
 const initialFilter = 'terminees';
 const initialVisible = new Set(gallery.flatMap((group, index) => group.categories.includes(initialFilter) ? [index] : []));
@@ -83,44 +80,55 @@ const initialBatch = new Set([...initialVisible].slice(0, batchSize));
     </div>
   </section>
   <h2 class="browse-title">Toutes les rubriques</h2>
+  <div class="wood-selector"><label for="wood-filter">Filtrer par essence</label><select id="wood-filter"><option value="">Toutes les essences</option>{woods.map(wood=><option value={wood.id}>{wood.name}</option>)}</select><a href="#essences" data-category-link="essences">Voir toutes les fiches bois →</a></div>
   <nav class="filters" aria-label="Rubriques du showroom">{categories.map(([id,label]) => <button type="button" data-filter={id} aria-pressed={id===initialFilter}>{label}</button>)}</nav>
   <div class="gallery-heading"><h2 id="gallery-title" tabindex="-1">Réalisations terminées</h2><p id="photo-count" aria-live="polite">{initialVisible.size} photos</p></div>
-  <div id="wood-panel" hidden><h2>La singularité du bois massif</h2><p>Chêne, châtaignier, merisier… Chaque essence possède son veinage et sa personnalité. Le bois est séché naturellement avant d’être transformé à l’atelier.</p><a href="/woods">Découvrir les essences de bois →</a></div>
+  <div id="wood-panel" hidden><h2>Les essences de bois</h2><p>Choisissez une essence pour découvrir sa personnalité et toutes les créations associées. Selon les disponibilités de l’atelier.</p><div class="wood-directory">{woods.map(wood=><a href={`?bois=${wood.id}#creations`} data-wood-link={wood.id}>{wood.name}</a>)}</div><p><a href="/woods/">Voir le guide complet des essences →</a></p></div>
+  <div id="selected-wood" hidden class="selected-wood">{woods.map(wood=><article data-wood-info={wood.id} hidden>{wood.image && <img src={wood.image} alt={wood.name} loading="lazy" decoding="async"/>}<div><h2>{wood.name}</h2><p>{wood.description}</p><p><strong>Idées d’usage :</strong> {wood.uses}</p><a href={`/woods/#${wood.id}`}>Fiche essence →</a> <a data-wood-link={wood.id} href={`?bois=${wood.id}#creations`}>Toutes les créations en {wood.name.toLowerCase()} →</a></div></article>)}</div>
   <p id="empty-gallery" hidden>Les photos de cette rubrique sont en cours d’ajout. Revenez bientôt découvrir les nouvelles créations Organic Woodcraft.</p>
-  <div class="gallery" id="photo-gallery">{gallery.map((group,index)=>{const photo=photos[index],links=projectLinks(group);return <article class:list={["photo-card", { "photo-card-featured": "featured" in photo && photo.featured }]} hidden={!initialBatch.has(index)} data-categories={group.categories.join(' ')}><button type="button" class="photo" data-index={index} aria-label={`Agrandir : ${group.title}`}><img src={photo.thumb} alt={group.title} width={photo.width} height={photo.height} fetchpriority={index===0?'high':'auto'} loading={index<6?'eager':'lazy'} decoding="async"/><span class="photo-title">{group.title}<span aria-hidden="true">↗</span></span></button>{links.length>0&&<nav class="card-project-links" aria-label={`Étapes du projet : ${group.title}`}>{links.map(link=><a href={link.href}>{link.label}</a>)}</nav>}</article>})}</div>
+  <div class="gallery" id="photo-gallery">{gallery.map((group,index)=>{const photo=photos[index],links=projectLinks(group);return <article class:list={["photo-card", { "photo-card-featured": "featured" in photo && photo.featured }]} hidden={!initialBatch.has(index)} data-categories={group.categories.join(' ')}><button type="button" class="photo" data-index={index} aria-label={`Agrandir : ${group.title}`}><img src={photo.thumb} alt={group.title} width={photo.width} height={photo.height} fetchpriority={index===0?'high':'auto'} loading={index<6?'eager':'lazy'} decoding="async"/><span class="photo-title">{group.title}<span aria-hidden="true">↗</span></span></button>{group.woods.length>0&&<nav class="wood-chips" aria-label="Essences de la création">{displayedWoodIds(group.woods).map(id=><a href={`?bois=${id}#creations`} data-wood-link={id}>{woods.find(w=>w.id===id)?.name}</a>)}</nav>}{links.length>0&&<nav class="card-project-links" aria-label={`Étapes du projet : ${group.title}`}>{links.map(link=><a href={link.href}>{link.label}</a>)}</nav>}</article>})}</div>
   <div class="more-photos"><p id="display-count" aria-live="polite"></p><button type="button" id="load-more" aria-controls="photo-gallery">Voir la suite</button></div>
   <aside class="custom"><p class="eyebrow">UNE ENVIE, UN PROJET ?</p><h2>Une pièce qui vous ressemble</h2><p>Des dimensions adaptées, un bois qui vous plaît, un usage à imaginer ensemble. Parlons de votre prochaine création.</p><a href="/showroom#sur-mesure">Explorer les réalisations sur mesure →</a></aside>
 </section>
-<dialog id="photo-dialog" aria-label="Photo du showroom"><button type="button" class="close" aria-label="Fermer la photo">×</button><button type="button" class="previous" aria-label="Photo précédente">‹</button><figure><img id="large-photo" alt=""/><figcaption><span id="photo-caption"></span><span id="photo-details" hidden></span><nav id="related-project" class="related-project" aria-label="Étapes de ce projet" hidden></nav></figcaption></figure><button type="button" class="next" aria-label="Photo suivante">›</button></dialog>
-<script define:vars={{photos,gallery,initialFilter,batchSize}}>
+<dialog id="photo-dialog" aria-label="Photo du showroom"><button type="button" class="close" aria-label="Fermer la photo">×</button><button type="button" class="previous" aria-label="Photo précédente">‹</button><figure><img id="large-photo" alt=""/><figcaption><span id="photo-caption"></span><span id="photo-details" hidden></span><nav id="dialog-woods" class="wood-chips" aria-label="Essences"></nav><nav id="related-project" class="related-project" aria-label="Étapes de ce projet" hidden></nav></figcaption></figure><button type="button" class="next" aria-label="Photo suivante">›</button></dialog>
+<script define:vars={{photos,gallery,initialFilter,batchSize,woods}}>
 const cardContainers=[...document.querySelectorAll('.photo-card')],cards=[...document.querySelectorAll('.photo')],filters=[...document.querySelectorAll('[data-filter]')];
 const dialog=document.querySelector('#photo-dialog'),large=document.querySelector('#large-photo'),caption=document.querySelector('#photo-caption'),details=document.querySelector('#photo-details');
 const loadMore=document.querySelector('#load-more'),displayCount=document.querySelector('#display-count');
 const relatedLink=document.querySelector('#related-project');
 const categoryLinks=[...document.querySelectorAll('[data-category-link]')];
-let active=initialFilter,current=0,opener=null,shown=batchSize,previousOverflow='',viewerIndices=[];
-function matching(){return gallery.flatMap((group,index)=>active==='tout'||group.categories.includes(active)?[index]:[])}
+const woodFilter=document.querySelector('#wood-filter');
+let wood='',active=initialFilter,current=0,opener=null,shown=batchSize,previousOverflow='',viewerIndices=[];
+function matching(){return gallery.flatMap((group,index)=>(active==='tout'||group.categories.includes(active))&&(!wood||group.woods.includes(wood))?[index]:[])}
 function render(){
   const list=matching(),displayed=new Set(list.slice(0,shown));
   cardContainers.forEach((card,index)=>card.hidden=!displayed.has(index));
   const total=list.length,photoTotal=list.reduce((sum,index)=>sum+gallery[index].indices.length,0);
   document.querySelector('#photo-count').textContent=`${photoTotal} photo${photoTotal===1?'':'s'}`;
-  document.querySelector('#empty-gallery').hidden=active==='essences'||total>0;
+  document.querySelector('#empty-gallery').hidden=(active==='essences'&&!wood)||total>0;
+  document.querySelector('#selected-wood').hidden=!wood;
+  document.querySelectorAll('[data-wood-info]').forEach(item=>item.hidden=item.dataset.woodInfo!==wood);
+  woodFilter.value=wood;
   displayCount.textContent=total?`${Math.min(shown,total)} / ${total} aperçus affichés`:'';
   loadMore.hidden=shown>=total;
 }
+function updateUrl(project=''){const query=wood?'?bois='+encodeURIComponent(wood):'';const hash=(active===initialFilter&&!project&&!wood)?'':'#'+active+(project?'/'+encodeURIComponent(project):'');history.replaceState(null,'',location.pathname+query+hash);}
 function filter(id){
   active=id;shown=batchSize;
+  if(id==='essences')wood='';
   filters.forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.filter===id)));
   categoryLinks.forEach(link=>{
     if(link.dataset.categoryLink===id)link.setAttribute('aria-current','true');
     else link.removeAttribute('aria-current');
   });
   document.querySelector('#wood-panel').hidden=id!=='essences';
-  document.querySelector('#gallery-title').textContent=filters.find(button=>button.dataset.filter===id).textContent;
-  render();history.replaceState(null,'',id===initialFilter?location.pathname:`#${id}`);
+  document.querySelector('#gallery-title').textContent=filters.find(button=>button.dataset.filter===id).textContent+(wood?' · '+woods.find(w=>w.id===wood).name:'');
+  render();updateUrl();
 }
 filters.forEach(button=>button.addEventListener('click',()=>filter(button.dataset.filter)));
+woodFilter.addEventListener('change',()=>{wood=woodFilter.value;filter(active==='essences'?'creations':active);});
+document.addEventListener('click',event=>{const link=event.target.closest('[data-wood-link]');if(!link||event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;event.preventDefault();if(dialog.open)dialog.close();wood=link.dataset.woodLink;filter('creations');requestAnimationFrame(()=>document.querySelector('#gallery-title').focus());});
+
 loadMore.addEventListener('click',()=>{
   const next=matching()[shown];shown+=batchSize;render();
   if(next!==undefined)cards[next].focus({preventScroll:true});
@@ -130,6 +138,7 @@ function show(index){
   large.src=photo.src;large.alt=photo.title;
   details.textContent=photo.description||'';details.hidden=!photo.description;
   caption.textContent=`${photo.title} · Photo ${viewerIndices.indexOf(index)+1} / ${viewerIndices.length}`;
+  const nav=document.querySelector('#dialog-woods');nav.replaceChildren();photo.woods.forEach(id=>{const link=document.createElement('a');link.dataset.woodLink=id;link.href='?bois='+id+'#creations';link.textContent=woods.find(w=>w.id===id).name;nav.append(link);});
 }
 function openGroup(groupIndex,source) {
   const group=gallery[groupIndex];
@@ -146,10 +155,10 @@ function openGroup(groupIndex,source) {
     const filterId=target.stage==='autre'?(target.categories.includes('atelier')?'atelier':target.categories[0]):target.stage;
     link.href='#'+filterId+'/'+encodeURIComponent(target.projectId);
     link.textContent=target.stage==='terminees'?'Voir le résultat terminé →':target.stage==='en-cours'?'Voir la fabrication →':'Voir les étapes à l’atelier →';
-    link.addEventListener('click',event=>{event.preventDefault();filter(filterId);const position=matching().indexOf(targetIndex);shown=Math.max(batchSize,position+1);render();openGroup(targetIndex,cards[targetIndex]);});
+    link.addEventListener('click',event=>{event.preventDefault();wood='';filter(filterId);const position=matching().indexOf(targetIndex);shown=Math.max(batchSize,position+1);render();openGroup(targetIndex,cards[targetIndex]);});
     relatedLink.append(link);
   });
-  if(group.projectId)history.replaceState(null,'','#'+active+'/'+encodeURIComponent(group.projectId));
+  if(group.projectId)updateUrl(group.projectId);
   if(!dialog.open) {
     previousOverflow=document.body.style.overflow;
     dialog.showModal();document.body.style.overflow='hidden';
@@ -175,9 +184,11 @@ large.addEventListener('touchend',event=>{
   touchStart=null;
 },{passive:true});
 function applyHash(hash=location.hash, source){
-  const [rawId,projectId]=hash.slice(1).split('/'),id=rawId||initialFilter;
+  const [rawId,projectId]=hash.slice(1).split('/');
+  const requested=new URLSearchParams(location.search).get('bois');wood=woods.some(w=>w.id===requested)?requested:'';
+  const id=rawId||(wood?'creations':initialFilter);
   filter(filters.some(button=>button.dataset.filter===id)?id:initialFilter);
-  if(projectId){const groupIndex=gallery.findIndex(group=>group.projectId===decodeURIComponent(projectId)&&(active==='tout'||group.categories.includes(active)));if(groupIndex>=0){shown=Math.max(batchSize,matching().indexOf(groupIndex)+1);render();openGroup(groupIndex,source||cards[groupIndex]);}}
+  if(projectId){const groupIndex=gallery.findIndex(group=>group.projectId===decodeURIComponent(projectId)&&(active==='tout'||group.categories.includes(active))&&(!wood||group.woods.includes(wood)));if(groupIndex>=0){shown=Math.max(batchSize,matching().indexOf(groupIndex)+1);render();openGroup(groupIndex,source||cards[groupIndex]);}}
 }
 categoryLinks.forEach(link=>link.addEventListener('click',event=>{
   if(event.button!==0||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
@@ -185,7 +196,7 @@ categoryLinks.forEach(link=>link.addEventListener('click',event=>{
   filter(link.dataset.categoryLink);
   document.querySelector('#gallery-title').focus();
 }));
-window.addEventListener('hashchange',()=>applyHash());applyHash();
+window.addEventListener('hashchange',()=>applyHash());window.addEventListener('popstate',()=>applyHash());applyHash();
 </script>
 <style>
 .showroom{max-width:1280px;margin:auto;padding:64px 24px;color:#29241d}.intro{max-width:720px;margin-bottom:36px}.eyebrow{letter-spacing:.2em;color:#785524;font-size:12px;font-weight:600}h1{font-family:Georgia,serif;font-size:clamp(42px,7vw,76px);line-height:1.1;margin:16px 0 22px}h2{font-family:Georgia,serif;font-size:28px}.intro>p:last-child{color:#594b3b;font-size:19px;line-height:1.7}.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:36px}.filters button{border:1px solid #b99b63;border-radius:24px;padding:10px 16px;color:#29241d;font-size:14px;cursor:pointer}.filters button[aria-pressed=true]{background:#785524;color:#fcfaf4;border-color:#785524}.filters button:hover{border-color:#785524}.filters button:focus-visible,.photo:focus-visible{outline:3px solid #785524;outline-offset:4px}.gallery-heading{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:20px}.more-photos{text-align:center;margin:28px 0 0}.more-photos p{color:#594b3b;font-size:13px;margin-bottom:12px}.more-photos button{border:1px solid #785524;border-radius:24px;padding:12px 24px;color:#785524;cursor:pointer}.more-photos button:hover{background:#785524;color:#fcfaf4}.more-photos button:focus-visible,dialog button:focus-visible{outline:3px solid #e3c18a;outline-offset:4px}.more-photos button[hidden]{display:none}.gallery-heading p{color:#594b3b;font-size:14px}.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.photo-card{min-width:0;background:#f3eee4;border:1px solid #b99b6366;border-radius:12px;overflow:hidden}.photo-card[hidden]{display:none}.card-project-links{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 14px}.card-project-links a{color:#785524;font-size:13px;text-decoration:underline;text-underline-offset:3px}.card-project-links a:focus-visible{outline:2px solid #e3c18a;outline-offset:3px}.photo{width:100%;position:relative;display:block;text-align:left;background:#f3eee4;border:1px solid #b99b6366;border-radius:12px;overflow:hidden;cursor:zoom-in}.photo[hidden],#wood-panel[hidden]{display:none}.photo img{width:100%;height:280px;object-fit:cover;transition:transform .3s}.photo-badge{position:absolute;top:12px;right:12px;border-radius:18px;background:#201c17e6;border:1px solid #78552488;padding:5px 10px;color:#e3c18a;font-size:12px}dialog button[hidden]{display:none}.photo:hover img{transform:scale(1.025)}.photo-title{display:flex;justify-content:space-between;padding:14px 16px;font-size:14px}.custom{margin-top:64px;padding:36px;background:#f3eee4;border:1px solid #b99b6377;border-radius:12px}.custom p:not(.eyebrow),#wood-panel p{color:#594b3b;line-height:1.7;max-width:680px;margin:16px 0}.custom a,#wood-panel a{color:#785524;text-decoration:underline;text-underline-offset:5px}.custom h2{margin-top:12px}#empty-gallery{padding:28px;border:1px solid #b99b6377;border-radius:12px;color:#594b3b;background:#f3eee4}#empty-gallery[hidden]{display:none}#wood-panel{margin-bottom:24px;padding:32px;background:#f3eee4;border-radius:12px}dialog{position:fixed;inset:0;margin:auto;border:0;background:#201c17;color:white;width:95vw;max-width:1500px;height:92dvh;padding:50px 64px 24px;border-radius:12px}dialog::backdrop{background:#000d}dialog figure{height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:14px}dialog img{flex:1;min-height:0;width:100%;max-width:100%;max-height:100%;object-fit:contain}dialog figcaption{flex-shrink:0;max-height:35%;overflow:auto;text-align:center;color:#e5dcc3;font-size:14px}#photo-details{display:block;font-size:13px;line-height:1.5;max-width:850px;margin:6px auto 0;color:#e5dcc3}#photo-details[hidden]{display:none}.related-project{display:flex;gap:16px;flex-wrap:wrap;justify-content:center;margin:10px auto 0;padding:9px 16px;border:1px solid #785524;border-radius:22px;color:#e3c18a;font-size:14px;text-decoration:none}.related-project a{color:inherit;text-decoration:none;padding:4px 8px}.related-project a:focus-visible{outline:2px solid #e3c18a}.related-project:hover{background:#382d22}.related-project:focus-visible{outline:3px solid #e3c18a;outline-offset:4px}.related-project[hidden]{display:none}dialog button{position:absolute;font-size:36px;cursor:pointer;background:#382d22;border-radius:8px;padding:0 12px}dialog .close{right:16px;top:8px}dialog .previous{left:8px;top:48%}dialog .next{right:8px;top:48%}@media(max-width:850px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.photo img{height:230px}}@media(max-width:540px){.showroom{padding:36px 16px}.gallery{gap:12px}.photo img{height:180px}.photo-title{font-size:12px;padding:10px}.filters{gap:8px}.filters button{font-size:12px;padding:9px 12px}.gallery-heading h2{font-size:23px}dialog{width:100vw;height:100dvh;border-radius:0;padding:52px 38px 20px}.custom{padding:24px}}
@@ -203,4 +214,7 @@ window.addEventListener('hashchange',()=>applyHash());applyHash();
 #gallery-title{scroll-margin-top:24px}
 @media(max-width:650px){.project-grid{grid-template-columns:1fr}.featured-project{display:grid;grid-template-columns:minmax(105px,38%) 1fr;align-items:center}.featured-project img{height:115px}.featured-project span{padding:10px 12px}}
 .photo-card-featured .photo img{object-fit:contain;background:#d4c6b5}
+
+.wood-selector{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 18px}.wood-selector label{font-weight:600}.wood-selector select{border:1px solid #b99b63;border-radius:8px;padding:10px 12px;background:#fcfaf4;color:#29241d;max-width:100%}.wood-selector a,.selected-wood a{color:#785524;text-decoration:underline;text-underline-offset:3px}.wood-chips{display:flex;gap:6px;flex-wrap:wrap;padding:0 12px 12px}.wood-chips a,.wood-directory a{font-size:13px;border:1px solid #b99b63;border-radius:20px;padding:5px 10px;color:#684c2c;text-decoration:none}.wood-chips a:hover,.wood-directory a:hover{background:#e8dbbd}.wood-directory{display:flex;gap:8px;flex-wrap:wrap}.selected-wood{margin:0 0 24px}.selected-wood[hidden],.selected-wood article[hidden]{display:none}.selected-wood article{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);align-items:center;gap:22px;border:1px solid #b99b6377;background:#f3eee4;padding:20px;border-radius:12px}.selected-wood article:not(:has(img)){grid-template-columns:1fr}.selected-wood img{width:100%;height:220px;object-fit:contain;background:#e6d9c4;border-radius:8px}.selected-wood p{margin:12px 0;color:#594b3b;line-height:1.55}.selected-wood a{display:inline-block;margin:4px 12px 0 0}.wood-chips a:focus-visible,.wood-directory a:focus-visible,.wood-selector select:focus-visible{outline:2px solid #785524;outline-offset:3px}#dialog-woods{justify-content:center;margin:10px 0 0;padding:0}#dialog-woods a{color:#e3c18a}
+@media(max-width:600px){.selected-wood article{grid-template-columns:1fr}.selected-wood img{height:240px}.wood-selector{align-items:flex-start}.wood-selector select{width:100%}}
 </style>

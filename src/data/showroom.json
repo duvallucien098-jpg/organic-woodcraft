@@ -335,10 +335,10 @@
     "projectId": "support-lecture-chataignier-001"
   },
   {
-    "src": "/showroom/bois-4b44bba3be94.webp",
-    "thumb": "/showroom/thumbs/bois-4b44bba3be94.webp",
-    "width": 1200,
-    "height": 900,
+    "src": "/showroom/bois-banc-chataignier-clair.webp",
+    "thumb": "/showroom/thumbs/bois-banc-chataignier-clair.webp",
+    "width": 1448,
+    "height": 1086,
     "title": "Banc en châtaignier — huile de pépins de raisin",
     "categories": [
       "terminees",
@@ -474,10 +474,10 @@
     "finish": "Brut"
   },
   {
-    "src": "/showroom/bois-75f646153b04.webp",
-    "thumb": "/showroom/thumbs/bois-75f646153b04.webp",
-    "width": 1200,
-    "height": 900,
+    "src": "/showroom/bois-banc-chataignier-naturel.webp",
+    "thumb": "/showroom/thumbs/bois-banc-chataignier-naturel.webp",
+    "width": 1448,
+    "height": 1086,
     "title": "Banc en châtaignier — huile de pépins de raisin",
     "categories": [
       "terminees",
@@ -542,10 +542,10 @@
     "finish": "Brut, sans finition"
   },
   {
-    "src": "/showroom/bois-897eb9697f41.webp",
-    "thumb": "/showroom/thumbs/bois-897eb9697f41.webp",
-    "width": 900,
-    "height": 1200,
+    "src": "/showroom/bois-table-basse-chene-amerique-retouche.webp",
+    "thumb": "/showroom/thumbs/bois-table-basse-chene-amerique-retouche.webp",
+    "width": 1448,
+    "height": 1086,
     "title": "Table basse en chêne d’Amérique — vernis incolore",
     "categories": [
       "terminees",
@@ -579,20 +579,6 @@
     "finish": "Brut"
   },
   {
-    "src": "/showroom/bois-efb312629726.webp",
-    "thumb": "/showroom/thumbs/bois-efb312629726.webp",
-    "width": 1200,
-    "height": 900,
-    "title": "Banc en châtaignier — huile de pépins de raisin",
-    "categories": [
-      "terminees",
-      "sur-mesure"
-    ],
-    "wood": "Châtaignier",
-    "finish": "Huile de pépins de raisin",
-    "projectId": "banc-chataignier-001"
-  },
-  {
     "src": "/showroom/bois-79b2a74340b6-retouche.webp",
     "thumb": "/showroom/thumbs/bois-79b2a74340b6-retouche.webp",
     "width": 900,
@@ -617,24 +603,10 @@
     "projectId": "support-lecture-chataignier-001"
   },
   {
-    "src": "/showroom/bois-30b2cb16dbed.webp",
-    "thumb": "/showroom/thumbs/bois-30b2cb16dbed.webp",
-    "width": 900,
-    "height": 1200,
-    "title": "Table basse en chêne d’Amérique — vernis incolore",
-    "categories": [
-      "terminees",
-      "sur-mesure"
-    ],
-    "wood": "Chêne d’Amérique",
-    "finish": "Vernis incolore",
-    "projectId": "table-basse-chene-amerique-001"
-  },
-  {
-    "src": "/showroom/bois-2df661c706fe.webp",
-    "thumb": "/showroom/thumbs/bois-2df661c706fe.webp",
-    "width": 1200,
-    "height": 597,
+    "src": "/showroom/bois-table-basse-chene-amerique-detail.webp",
+    "thumb": "/showroom/thumbs/bois-table-basse-chene-amerique-detail.webp",
+    "width": 1448,
+    "height": 1086,
     "title": "Table basse en chêne d’Amérique — vernis incolore",
     "categories": [
       "terminees",
@@ -744,20 +716,6 @@
     "wood": "Châtaignier",
     "finish": "Huile de pépins de raisin",
     "projectId": "repose-plante-chataignier-001"
-  },
-  {
-    "src": "/showroom/bois-4f0ca695de6b.webp",
-    "thumb": "/showroom/thumbs/bois-4f0ca695de6b.webp",
-    "width": 1200,
-    "height": 597,
-    "title": "Banc en châtaignier — huile de pépins de raisin",
-    "categories": [
-      "terminees",
-      "sur-mesure"
-    ],
-    "projectId": "banc-chataignier-001",
-    "wood": "Châtaignier",
-    "finish": "Huile de pépins de raisin"
   },
   {
     "src": "/showroom/bois-1a42674fe31a.webp",

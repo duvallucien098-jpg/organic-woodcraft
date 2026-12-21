@@ -258,5 +258,9 @@
   {
     "file": "photos-20261222-peuplier.json.gz",
     "sha256": "f08d825d4c35f3441f3b909d4af1e9029f35964ba4855dd7060c30de0d66969f"
+  },
+  {
+    "file": "photos-20261222-meuble-tv.json.gz",
+    "sha256": "184c470c89c0e00d92b0d3d7b335f1d4c0dbd1b4ba09ca1ae9237652c604486b"
   }
 ]

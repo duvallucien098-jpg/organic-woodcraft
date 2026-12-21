@@ -713,10 +713,10 @@
     "projectId": "support-lecture-chataignier-001"
   },
   {
-    "src": "/showroom/bois-04a6b720a0d4.webp",
-    "thumb": "/showroom/thumbs/bois-04a6b720a0d4.webp",
-    "width": 1200,
-    "height": 597,
+    "src": "/showroom/meuble-tv-chene-chataignier.webp",
+    "thumb": "/showroom/thumbs/meuble-tv-chene-chataignier.webp",
+    "width": 1448,
+    "height": 1086,
     "title": "Meuble TV — plateau en chêne de pays, structure et traverses intermédiaires en châtaignier — huile de pépins de raisin",
     "categories": [
       "terminees",
@@ -728,7 +728,8 @@
       "top": "Chêne de pays",
       "structure": "Châtaignier",
       "intermediateRails": "Châtaignier"
-    }
+    },
+    "description": "Photographie de la création, fond et éclairage retouchés."
   },
   {
     "src": "/showroom/bois-05b334d48b26.webp",

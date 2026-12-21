@@ -1,17 +1,10 @@
 export const woods = [
   {
-    "id": "chene",
-    "name": "Chêne",
-    "description": "Un bois aux teintes miel à brunes et au veinage prononcé. Son caractère intemporel s’accorde aussi bien aux intérieurs modernes que rustiques.",
-    "uses": "Plans de travail, tables, mobilier, plateaux de service.",
-    "image": "/showroom/bois-04a6b720a0d4.webp"
-  },
-  {
     "id": "chene-de-pays",
     "name": "Chêne de pays",
-    "description": "Un bois de caractère, dont les nuances et le dessin évoluent selon l’arbre. Une belle matière pour les projets en bois massif.",
-    "uses": "Plans de travail, étagères, mobilier.",
-    "image": "/showroom/bois-4cc1a6033ea7.webp"
+    "description": "Un bois aux teintes miel à brunes et au veinage prononcé, dont les nuances et le dessin évoluent selon l’arbre. Une belle matière pour les projets en bois massif.",
+    "uses": "Plans de travail, tables, mobilier, étagères et plateaux de service.",
+    "image": "/showroom/photo-20261221-9602.webp"
   },
   {
     "id": "chene-amerique",
@@ -54,13 +47,6 @@ export const woods = [
     "description": "Un bois clair et léger, au dessin souvent discret, qui laisse la forme de l’objet s’exprimer.",
     "uses": "Planches à palets, aménagements intérieurs, objets légers.",
     "image": "/showroom/bois-79b2a74340b6-retouche.webp"
-  },
-  {
-    "id": "pin",
-    "name": "Pin",
-    "description": "Des teintes claires à dorées, des nœuds et un veinage résineux reconnaissable.",
-    "uses": "Mobilier, étagères, aménagements adaptés au bois choisi.",
-    "image": "/showroom/bois-32edf1532dbc.webp"
   },
   {
     "id": "pin-maritime",
@@ -145,12 +131,12 @@ export function woodIds(photo) {
  const s=norm((photo.wood||'')+' '+photo.title);
  const ids=[];
  const add=(id,rx)=>{if(rx.test(s))ids.push(id)};
- add('chene',/\bchene\b/); add('chene-de-pays',/\bchene de pays\b/); add('chene-amerique',/\bchene d amerique\b/);
+ add('chene-de-pays',/\bchene\b(?! d amerique\b)/); add('chene-amerique',/\bchene d amerique\b/);
  add('chataignier',/\bchataignier\b/); add('merisier',/\bmerisier\b/); add('bouleau',/\bbouleau\b/); add('hetre',/\bhetre\b/); add('peuplier',/\bpeuplier\b/);
- add('pin',/\bpin\b/); add('pin-maritime',/\bpin maritime\b/); add('douglas',/\bdouglas\b/); add('noyer',/\bnoyer\b/); add('acajou',/\bacajou\b/); add('acacia',/\b(acacia|robinier)\b/); add('frene',/\bfrene\b/); add('cedre',/\bcedre\b/); add('cedre-rouge',/\bcedre rouge\b/); add('if',/\bif\b/); add('houx',/\bhoux\b/); add('ginkgo',/\bginkgo\b/); return ids;
+ add('pin-maritime',/\bpin maritime\b/); add('douglas',/\bdouglas\b/); add('noyer',/\bnoyer\b/); add('acajou',/\bacajou\b/); add('acacia',/\b(acacia|robinier)\b/); add('frene',/\bfrene\b/); add('cedre',/\bcedre\b/); add('cedre-rouge',/\bcedre rouge\b/); add('if',/\bif\b/); add('houx',/\bhoux\b/); add('ginkgo',/\bginkgo\b/); return ids;
 }
 export function displayedWoodIds(ids) {
- return ids.filter(id=> !((id==='chene' && ids.some(x=>x.startsWith('chene-'))) || (id==='pin' && ids.includes('pin-maritime')) || (id==='cedre' && ids.includes('cedre-rouge'))));
+ return ids.filter(id=> !(id==='cedre' && ids.includes('cedre-rouge')));
 }
 export function classify(photo) {
  const t=norm(photo.title), old=photo.categories||[], out=new Set(old);

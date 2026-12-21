@@ -185,7 +185,7 @@ large.addEventListener('touchend',event=>{
 },{passive:true});
 function applyHash(hash=location.hash, source){
   const [rawId,projectId]=hash.slice(1).split('/');
-  const requested=new URLSearchParams(location.search).get('bois');wood=woods.some(w=>w.id===requested)?requested:'';
+  const oldRequested=new URLSearchParams(location.search).get('bois');const requested=oldRequested==='chene'?'chene-de-pays':oldRequested==='pin'?'pin-maritime':oldRequested;wood=woods.some(w=>w.id===requested)?requested:'';
   const id=rawId||(wood?'creations':initialFilter);
   filter(filters.some(button=>button.dataset.filter===id)?id:initialFilter);
   if(projectId){const groupIndex=gallery.findIndex(group=>group.projectId===decodeURIComponent(projectId)&&(active==='tout'||group.categories.includes(active))&&(!wood||group.woods.includes(wood)));if(groupIndex>=0){shown=Math.max(batchSize,matching().indexOf(groupIndex)+1);render();openGroup(groupIndex,source||cards[groupIndex]);}}

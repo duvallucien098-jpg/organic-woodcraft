@@ -46,12 +46,12 @@
     "thumb": "/showroom/thumbs/photo-20261221-9602.webp",
     "width": 1086,
     "height": 1448,
-    "title": "Plateau de service en chêne",
+    "title": "Plateau de service en chêne de pays",
     "categories": [
       "terminees",
       "accessoires"
     ],
-    "wood": "Chêne",
+    "wood": "Chêne de pays",
     "description": "Photographie de la création, fond et éclairage retouchés."
   },
   {
@@ -163,12 +163,12 @@
     "thumb": "/showroom/thumbs/photo-20261221-9587.webp",
     "width": 1086,
     "height": 1448,
-    "title": "Planche à découper en chêne",
+    "title": "Planche à découper en chêne de pays",
     "categories": [
       "terminees",
       "accessoires"
     ],
-    "wood": "Chêne",
+    "wood": "Chêne de pays",
     "description": "Photographie de la création, fond et éclairage retouchés."
   },
   {
@@ -335,12 +335,12 @@
     "thumb": "/showroom/thumbs/bois-55bda993708e.webp",
     "width": 1200,
     "height": 800,
-    "title": "Plateau de lit en chêne — huile de pépins de raisin",
+    "title": "Plateau de lit en chêne de pays — huile de pépins de raisin",
     "categories": [
       "terminees",
       "sur-mesure"
     ],
-    "wood": "Chêne",
+    "wood": "Chêne de pays",
     "finish": "Huile de pépins de raisin",
     "projectId": "plateau-lit-chene-001"
   },
@@ -744,12 +744,12 @@
     "thumb": "/showroom/thumbs/bois-d5e667ab272f.webp",
     "width": 1200,
     "height": 800,
-    "title": "Plateau de lit en chêne — huile de pépins de raisin",
+    "title": "Plateau de lit en chêne de pays — huile de pépins de raisin",
     "categories": [
       "terminees",
       "sur-mesure"
     ],
-    "wood": "Chêne",
+    "wood": "Chêne de pays",
     "finish": "Huile de pépins de raisin",
     "projectId": "plateau-lit-chene-001"
   },
@@ -1277,11 +1277,11 @@
     "thumb": "/showroom/thumbs/bois-2e18e982ba5c.webp",
     "width": 1086,
     "height": 1448,
-    "title": "Fabrication de linteaux en chêne — usinage",
+    "title": "Fabrication de linteaux en chêne de pays — usinage",
     "categories": [
       "en-cours"
     ],
-    "wood": "Chêne",
+    "wood": "Chêne de pays",
     "projectId": "linteaux-chene-001",
     "projectTitle": "Fabrication des linteaux en chêne",
     "retouch": "Visage flouté"
@@ -1304,11 +1304,11 @@
     "thumb": "/showroom/thumbs/bois-5de759ec246b.webp",
     "width": 900,
     "height": 1200,
-    "title": "Linteau en chêne — après usinage",
+    "title": "Linteau en chêne de pays — après usinage",
     "categories": [
       "terminees"
     ],
-    "wood": "Chêne",
+    "wood": "Chêne de pays",
     "projectId": "linteaux-chene-001",
     "projectTitle": "Linteau en chêne — après usinage"
   },
@@ -1391,11 +1391,11 @@
     "thumb": "/showroom/thumbs/bois-c57076b01599.webp",
     "width": 1200,
     "height": 900,
-    "title": "Prototype de table à manger — plateau en acajou africain et pieds en chêne",
+    "title": "Prototype de table à manger — plateau en acajou africain et pieds en chêne de pays",
     "categories": [
       "en-cours"
     ],
-    "wood": "Acajou africain et chêne",
+    "wood": "Acajou africain et chêne de pays",
     "materials": {
       "top": "Acajou africain",
       "legs": "Chêne"
@@ -1637,11 +1637,11 @@
     "thumb": "/showroom/thumbs/bois-1cc13ca10e90.webp",
     "width": 900,
     "height": 1200,
-    "title": "Sciage d’une grume de chêne",
+    "title": "Sciage d’une grume de chêne de pays",
     "categories": [
       "atelier"
     ],
-    "wood": "Chêne"
+    "wood": "Chêne de pays"
   },
   {
     "src": "/showroom/bois-98c2a6143f51-retouche.webp",
@@ -1662,22 +1662,22 @@
     "thumb": "/showroom/thumbs/bois-8106a37afd3d.webp",
     "width": 900,
     "height": 1200,
-    "title": "Mise en place d’une grume de chêne sur la scierie",
+    "title": "Mise en place d’une grume de chêne de pays sur la scierie",
     "categories": [
       "atelier"
     ],
-    "wood": "Chêne"
+    "wood": "Chêne de pays"
   },
   {
     "src": "/showroom/bois-f64279489383.webp",
     "thumb": "/showroom/thumbs/bois-f64279489383.webp",
     "width": 900,
     "height": 1200,
-    "title": "Réglage d’une grume de chêne en cours de sciage",
+    "title": "Réglage d’une grume de chêne de pays en cours de sciage",
     "categories": [
       "atelier"
     ],
-    "wood": "Chêne"
+    "wood": "Chêne de pays"
   },
   {
     "src": "/showroom/bois-78310ae016da-retouche.webp",
@@ -1704,7 +1704,7 @@
       "atelier",
       "en-cours"
     ],
-    "wood": "Chêne",
+    "wood": "Chêne de pays",
     "projectId": "linteaux-chene-001",
     "projectTitle": "Fabrication des linteaux en chêne"
   },
@@ -1724,12 +1724,12 @@
     "thumb": "/showroom/thumbs/bois-07631e87eaf9.webp",
     "width": 900,
     "height": 1200,
-    "title": "Sciage d’une grume de chêne pour la fabrication d’un linteau",
+    "title": "Sciage d’une grume de chêne de pays pour la fabrication d’un linteau",
     "categories": [
       "atelier",
       "en-cours"
     ],
-    "wood": "Chêne",
+    "wood": "Chêne de pays",
     "projectId": "linteaux-chene-001",
     "projectTitle": "Fabrication des linteaux en chêne"
   },
@@ -1911,22 +1911,22 @@
     "thumb": "/showroom/thumbs/bois-32a11332ff81.webp",
     "width": 1200,
     "height": 900,
-    "title": "Sciage d’une grume de chêne",
+    "title": "Sciage d’une grume de chêne de pays",
     "categories": [
       "planches"
     ],
-    "wood": "Chêne"
+    "wood": "Chêne de pays"
   },
   {
     "src": "/showroom/bois-afe326d880cf.webp",
     "thumb": "/showroom/thumbs/bois-afe326d880cf.webp",
     "width": 900,
     "height": 1200,
-    "title": "Planche de chêne fraîchement sciée",
+    "title": "Planche de chêne de pays fraîchement sciée",
     "categories": [
       "planches"
     ],
-    "wood": "Chêne"
+    "wood": "Chêne de pays"
   },
   {
     "src": "/showroom/bois-e5bd0f8f189c.webp",
@@ -1966,11 +1966,11 @@
     "thumb": "/showroom/thumbs/bois-bb48fdbe9642.webp",
     "width": 900,
     "height": 1200,
-    "title": "Planches de chêne brutes",
+    "title": "Planches de chêne de pays brutes",
     "categories": [
       "planches"
     ],
-    "wood": "Chêne"
+    "wood": "Chêne de pays"
   },
   {
     "src": "/showroom/bois-f4104f1dd139.webp",
@@ -1999,22 +1999,22 @@
     "thumb": "/showroom/thumbs/bois-abc7a3175ec4.webp",
     "width": 900,
     "height": 1200,
-    "title": "Plateaux et planches de chêne bruts",
+    "title": "Plateaux et planches de chêne de pays bruts",
     "categories": [
       "planches"
     ],
-    "wood": "Chêne"
+    "wood": "Chêne de pays"
   },
   {
     "src": "/showroom/bois-33becbcecbd5.webp",
     "thumb": "/showroom/thumbs/bois-33becbcecbd5.webp",
     "width": 900,
     "height": 1200,
-    "title": "Planche de chêne brute",
+    "title": "Planche de chêne de pays brute",
     "categories": [
       "planches"
     ],
-    "wood": "Chêne"
+    "wood": "Chêne de pays"
   },
   {
     "src": "/showroom/bois-c6a58271213f.webp",
@@ -2054,33 +2054,33 @@
     "thumb": "/showroom/thumbs/bois-32edf1532dbc.webp",
     "width": 900,
     "height": 1200,
-    "title": "Planches de pin présentant un bleuissement",
+    "title": "Planches de pin maritime présentant un bleuissement",
     "categories": [
       "planches"
     ],
-    "wood": "Pin"
+    "wood": "Pin maritime"
   },
   {
     "src": "/showroom/bois-8a2a8b0efc86.webp",
     "thumb": "/showroom/thumbs/bois-8a2a8b0efc86.webp",
     "width": 900,
     "height": 1200,
-    "title": "Poutres de chêne pluricentenaire de récupération",
+    "title": "Poutres de chêne de pays pluricentenaire de récupération",
     "categories": [
       "planches"
     ],
-    "wood": "Chêne"
+    "wood": "Chêne de pays"
   },
   {
     "src": "/showroom/bois-5cc1c70786ac.webp",
     "thumb": "/showroom/thumbs/bois-5cc1c70786ac.webp",
     "width": 900,
     "height": 1200,
-    "title": "Plateau de chêne",
+    "title": "Plateau de chêne de pays",
     "categories": [
       "planches"
     ],
-    "wood": "Chêne"
+    "wood": "Chêne de pays"
   },
   {
     "src": "/showroom/bois-a898ca7ae0e8.webp",
@@ -2313,7 +2313,7 @@
     "thumb": "/showroom/thumbs/bois-12b5c46962b3.webp",
     "width": 1200,
     "height": 900,
-    "title": "Réduction de la hauteur d’une grosse section de chêne pour passage à la scierie",
+    "title": "Réduction de la hauteur d’une grosse section de chêne de pays pour passage à la scierie",
     "categories": [
       "exterieur"
     ],
@@ -2345,7 +2345,7 @@
     "thumb": "/showroom/thumbs/bois-11ef8ba790fc.webp",
     "width": 900,
     "height": 1200,
-    "title": "Transport d’une grume de chêne",
+    "title": "Transport d’une grume de chêne de pays",
     "categories": [
       "exterieur"
     ]
@@ -2355,7 +2355,7 @@
     "thumb": "/showroom/thumbs/bois-e2d4b6fa902c.webp",
     "width": 900,
     "height": 1200,
-    "title": "Récupération d’un chêne tombé dans la rivière sur une parcelle familiale",
+    "title": "Récupération d’un chêne de pays tombé dans la rivière sur une parcelle familiale",
     "categories": [
       "exterieur"
     ]
@@ -2489,7 +2489,7 @@
     "thumb": "/showroom/thumbs/bois-33960b93ab8d.webp",
     "width": 1200,
     "height": 900,
-    "title": "Débit du chêne",
+    "title": "Débit du chêne de pays",
     "categories": [
       "exterieur"
     ]
@@ -2499,7 +2499,7 @@
     "thumb": "/showroom/thumbs/bois-3548c05e5eb8.webp",
     "width": 1200,
     "height": 900,
-    "title": "Extraction du chêne depuis la rivière",
+    "title": "Extraction du chêne de pays depuis la rivière",
     "categories": [
       "exterieur"
     ]
@@ -2509,7 +2509,7 @@
     "thumb": "/showroom/thumbs/bois-b17ced63c714-prive.webp",
     "width": 1200,
     "height": 900,
-    "title": "Dépôt de grumes de chêne",
+    "title": "Dépôt de grumes de chêne de pays",
     "categories": [
       "exterieur"
     ],
@@ -2533,7 +2533,7 @@
     "thumb": "/showroom/thumbs/bois-be0b58104cb8.webp",
     "width": 1200,
     "height": 900,
-    "title": "Mise au propre de la végétation avant enlèvement des grumes de chêne",
+    "title": "Mise au propre de la végétation avant enlèvement des grumes de chêne de pays",
     "categories": [
       "exterieur"
     ],
@@ -2545,7 +2545,7 @@
     "thumb": "/showroom/thumbs/bois-9063e4c44bd8.webp",
     "width": 900,
     "height": 1200,
-    "title": "Grosse section de chêne avant passage en scierie",
+    "title": "Grosse section de chêne de pays avant passage en scierie",
     "categories": [
       "exterieur"
     ],
@@ -2592,7 +2592,7 @@
     "thumb": "/showroom/thumbs/bois-0cd727ca45dc.webp",
     "width": 597,
     "height": 1200,
-    "title": "Chêne — aperçu du bois",
+    "title": "Chêne de pays — aperçu du bois",
     "categories": [
       "essences",
       "planches"

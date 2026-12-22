@@ -396,18 +396,35 @@
     "projectTitle": "Lamellés-collés en châtaignier"
   },
   {
-    "src": "/showroom/bois-7a2962d016ce.webp",
-    "thumb": "/showroom/thumbs/bois-7a2962d016ce.webp",
-    "width": 1200,
-    "height": 880,
-    "title": "Plan de travail en L en chêne d’Amérique brut",
+    "src": "/showroom/bois-plan-travail-chene-amerique-installe.webp",
+    "thumb": "/showroom/thumbs/bois-plan-travail-chene-amerique-installe.webp",
+    "width": 1536,
+    "height": 1152,
+    "title": "Plan de travail en L en chêne d’Amérique — installé",
     "categories": [
       "terminees",
       "sur-mesure"
     ],
+    "wood": "Chêne d’Amérique",
+    "description": "Plan de travail sur mesure en chêne d’Amérique, assemblage en L, présenté dans la cuisine après installation.",
+    "projectId": "plan-travail-en-l-001",
+    "featured": true
+  },
+  {
+    "src": "/showroom/bois-7a2962d016ce.webp",
+    "thumb": "/showroom/thumbs/bois-7a2962d016ce.webp",
+    "width": 1200,
+    "height": 880,
+    "title": "Plan de travail en L en chêne d’Amérique — fabrication à l’atelier",
+    "categories": [
+      "en-cours",
+      "atelier",
+      "sur-mesure"
+    ],
     "projectId": "plan-travail-en-l-001",
     "wood": "Chêne d’Amérique",
-    "finish": "Brut"
+    "finish": "Brut",
+    "description": "Plan de travail brut sur le combiné à bois, avant les finitions et l’installation."
   },
   {
     "src": "/showroom/bois-f6c928043fea.webp",

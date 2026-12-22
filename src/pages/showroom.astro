@@ -26,7 +26,7 @@ const originals = originalPhotos.map(photo => {
 const isFeatured = (photo: typeof originals[number]) => 'featured' in photo && photo.featured;
 const photos = [...originals.filter(isFeatured), ...additions, ...originals.filter(photo => !isFeatured(photo))].map(photo=>({...photo, categories:classify(photo), woods:woodIds(photo)}));
 const featuredCategories = [
-  { id: 'plans-de-travail', title: 'Plans de travail', cover: 'Plans en bois massif', src: '/showroom/bois-7a2962d016ce.webp' },
+  { id: 'plans-de-travail', title: 'Plans de travail', cover: 'Plans en bois massif', src: '/showroom/bois-plan-travail-chene-amerique-installe.webp' },
   { id: 'tables', title: 'Tables', cover: 'Tables basses et à manger', src: accueil.acajou.src },
   { id: 'planches-a-decouper', title: 'Planches à découper', cover: 'Planches et billots', src: '/showroom/planche-chataignier-huilee.webp' },
   { id: 'plateaux-de-service', title: 'Plateaux de service', cover: 'Plateaux à poignées', src: '/showroom/photo-20261221-9603.webp' },

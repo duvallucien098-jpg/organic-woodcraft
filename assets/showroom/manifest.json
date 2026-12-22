@@ -290,5 +290,9 @@
   {
     "file": "bois-banc-chataignier-clair-v2.json.gz",
     "sha256": "10876a1303d4a7c26147982b4a504778bd717db0571161d91efd38776dca9ba4"
+  },
+  {
+    "file": "bois-plan-travail-chene-amerique-installe.json.gz",
+    "sha256": "f610beaea78d3f2dfad596c31be4e76f3e325c6c447d2730355d1d6a0a76b2b2"
   }
 ]

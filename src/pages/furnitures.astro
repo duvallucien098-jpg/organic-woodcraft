@@ -3,7 +3,7 @@ import '../styles/global.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CreationCollection from '../components/CreationCollection.astro';
 import allPhotos from '../data/showroom.json';
-const selectedPhotos=["/showroom/bois-ec90c71eb82d.webp","/showroom/bois-banc-chataignier-naturel-v2.webp","/showroom/bois-55bda993708e.webp","/showroom/bois-34398e0b2e1e.webp","/showroom/bois-7a2962d016ce.webp","/showroom/bois-table-basse-chene-amerique-retouche.webp"];
+const selectedPhotos=["/showroom/bois-ec90c71eb82d.webp","/showroom/bois-banc-chataignier-naturel-v2.webp","/showroom/bois-55bda993708e.webp","/showroom/bois-34398e0b2e1e.webp","/showroom/bois-plan-travail-chene-amerique-installe.webp","/showroom/bois-table-basse-chene-amerique-retouche.webp"];
 const photos=selectedPhotos.flatMap(src=>{const photo=allPhotos.find(p=>p.src===src&&p.categories.includes('sur-mesure'));return photo?[photo]:[]});
 ---
 <BaseLayout title="Mobilier sur mesure — Organic Woodcraft" description="Tables, plans de travail, panneaux et mobilier en bois massif fabriqués à Saint-Jacut-les-Pins. Découvrez les réalisations Organic Woodcraft.">

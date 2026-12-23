@@ -33,7 +33,7 @@ const woods = [
       <label>Préparation ou finition<select name="stade">{stages.map((stage, index) => <option value={index} selected={index === 2}>{stage}</option>)}</select></label>
       <label class="check"><input name="traitement" type="checkbox" checked /> Ajouter le traitement à 50 €/m²</label>
       <p class="note">Le traitement est calculé une seule fois sur la surface longueur × largeur. Le stade « Verni » comprend déjà le vernis. Décochez le traitement si vous ne souhaitez aucune opération supplémentaire.</p>
-      <p class="note">Le raboté est estimé à partir du brut sec, majoré de 15 %.</p>
+      <p class="note">Le tarif du bois raboté dépend de l’essence choisie, à partir de 1 900 €/m³.</p>
       <button>Calculer mon estimation</button>
       <output hidden></output>
       <a id="demander-ce-plateau" href="/furnitures#demande-de-devis" hidden>Demander un devis pour ce plateau</a>
@@ -66,13 +66,11 @@ const woods = [
     const stageIndex = Number(stage.value);
     const rates = JSON.parse(wood.selectedOptions[0].dataset.rates!) as [number, number][];
     const [min, max] = rates[stageIndex];
-    const dryRates = rates[1].map(rate => volume * rate * 1.15);
     const sandedRate = (wood.value === 'Chêne de pays' || wood.value === 'Chêne d’Amérique (type à confirmer)')
       ? 12000
       : rates[3][1] * 0.85;
     const sandedPrice = volume * sandedRate;
-    const prices = stageIndex === 2 ? dryRates
-      : stageIndex === 3 ? [sandedPrice, sandedPrice]
+    const prices = stageIndex === 3 ? [sandedPrice, sandedPrice]
       : [volume * min, volume * max];
     const surcharge = data.has('traitement') ? area * 50 : 0;
     const [low, high] = prices.map(price => euros.format(price + surcharge));

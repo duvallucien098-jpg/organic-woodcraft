@@ -1,98 +1,395 @@
 ---
 import '../styles/global.css';
 import BaseLayout from '../layouts/BaseLayout.astro';
-
 const stages = ['Frais scié', 'Brut sec', 'Raboté', 'Poncé', 'Verni'];
-// Fourchettes de vente €/m³, section « Vente de mes bois » du référentiel.
 const woods = [
-  ['Bouleau', [[600,675],[950,1050],[1900,2800],[8000,11300],[9100,13100]]],
-  ['Cèdre', [[600,1200],[950,1900],[1900,2600],[8600,13600],[9900,16600]]],
-  ['Châtaignier', [[775,1150],[1200,1800],[1900,2300],[8700,12500],[10100,14900]]],
-  ['Chêne d’Amérique (type à confirmer)', [[1075,1600],[1700,2500],[2500,3600],[7000,8600],[7350,9500]]],
-  ['Chêne de pays', [[1150,1900],[1800,3000],[2200,3200],[9700,15600],[11600,19100]]],
-  ['Frêne', [[600,1200],[950,1900],[1900,3100],[8900,14600],[10500,17600]]],
-  ['Hêtre', [[600,800],[950,1250],[1900,2200],[8000,11900],[9100,14100]]],
-  ['If', [[1075,2925],[1700,4600],[2800,5200],[12100,23600],[14600,28600]]],
-  ['Merisier', [[600,1475],[950,2300],[1900,3100],[9800,16100],[11600,19600]]],
-  ['Noyer', [[1150,3050],[1800,4800],[2700,4800],[12600,22600],[15100,27100]]],
-  ['Peuplier', [[600,600],[950,950],[1900,1900],[7000,9500],[7900,11000]]],
-  ['Douglas', [[600,675],[950,1050],[1900,1900],[7100,10000],[8100,11700]]],
-] as const;
+  {
+    "name": "Bouleau",
+    "rates": [
+      [
+        600,
+        675
+      ],
+      [
+        950,
+        1050
+      ],
+      [
+        1900,
+        2800
+      ],
+      [
+        8000,
+        11300
+      ]
+    ],
+    "color": "#e1ab6d",
+    "photo": "/showroom/photo-20261221-9597.webp",
+    "caption": "Plateau de service en bouleau"
+  },
+  {
+    "name": "Cèdre",
+    "rates": [
+      [
+        600,
+        1200
+      ],
+      [
+        950,
+        1900
+      ],
+      [
+        1900,
+        2600
+      ],
+      [
+        8600,
+        13600
+      ]
+    ],
+    "color": "#c28b61",
+    "photo": null,
+    "caption": ""
+  },
+  {
+    "name": "Châtaignier",
+    "rates": [
+      [
+        775,
+        1150
+      ],
+      [
+        1200,
+        1800
+      ],
+      [
+        1900,
+        2300
+      ],
+      [
+        8700,
+        12500
+      ]
+    ],
+    "color": "#c69666",
+    "photo": "/showroom/photo-20261221-9583.webp",
+    "caption": "Plateau de service en châtaignier"
+  },
+  {
+    "name": "Chêne d’Amérique (type à confirmer)",
+    "rates": [
+      [
+        1075,
+        1600
+      ],
+      [
+        1700,
+        2500
+      ],
+      [
+        2500,
+        3600
+      ],
+      [
+        7000,
+        8600
+      ]
+    ],
+    "color": "#bf8b5c",
+    "photo": "/showroom/bois-table-basse-chene-amerique-retouche.webp",
+    "caption": "Table basse en chêne d’Amérique — vernis incolore"
+  },
+  {
+    "name": "Chêne de pays",
+    "rates": [
+      [
+        1150,
+        1900
+      ],
+      [
+        1800,
+        3000
+      ],
+      [
+        2200,
+        3200
+      ],
+      [
+        9700,
+        15600
+      ]
+    ],
+    "color": "#d5b087",
+    "photo": "/showroom/photo-20261221-9602.webp",
+    "caption": "Plateau de service en chêne de pays"
+  },
+  {
+    "name": "Frêne",
+    "rates": [
+      [
+        600,
+        1200
+      ],
+      [
+        950,
+        1900
+      ],
+      [
+        1900,
+        3100
+      ],
+      [
+        8900,
+        14600
+      ]
+    ],
+    "color": "#d4b68a",
+    "photo": null,
+    "caption": ""
+  },
+  {
+    "name": "Hêtre",
+    "rates": [
+      [
+        600,
+        800
+      ],
+      [
+        950,
+        1250
+      ],
+      [
+        1900,
+        2200
+      ],
+      [
+        8000,
+        11900
+      ]
+    ],
+    "color": "#d0b394",
+    "photo": "/showroom/photo-20261221-9588.webp",
+    "caption": "Planche à découper XXL en hêtre"
+  },
+  {
+    "name": "If",
+    "rates": [
+      [
+        1075,
+        2925
+      ],
+      [
+        1700,
+        4600
+      ],
+      [
+        2800,
+        5200
+      ],
+      [
+        12100,
+        23600
+      ]
+    ],
+    "color": "#bd8051",
+    "photo": null,
+    "caption": ""
+  },
+  {
+    "name": "Merisier",
+    "rates": [
+      [
+        600,
+        1475
+      ],
+      [
+        950,
+        2300
+      ],
+      [
+        1900,
+        3100
+      ],
+      [
+        9800,
+        16100
+      ]
+    ],
+    "color": "#aa662c",
+    "photo": "/showroom/planche-merisier-huilee.webp",
+    "caption": "Planche à découper en merisier — huile de pépins de raisin"
+  },
+  {
+    "name": "Noyer",
+    "rates": [
+      [
+        1150,
+        3050
+      ],
+      [
+        1800,
+        4800
+      ],
+      [
+        2700,
+        4800
+      ],
+      [
+        12600,
+        22600
+      ]
+    ],
+    "color": "#78503a",
+    "photo": null,
+    "caption": ""
+  },
+  {
+    "name": "Peuplier",
+    "rates": [
+      [
+        600,
+        600
+      ],
+      [
+        950,
+        950
+      ],
+      [
+        1900,
+        1900
+      ],
+      [
+        7000,
+        9500
+      ]
+    ],
+    "color": "#d1cac2",
+    "photo": "/showroom/plateau-lit-peuplier-3-quarts.webp",
+    "caption": "Plateau de lit en peuplier"
+  },
+  {
+    "name": "Douglas",
+    "rates": [
+      [
+        600,
+        675
+      ],
+      [
+        950,
+        1050
+      ],
+      [
+        1900,
+        1900
+      ],
+      [
+        7100,
+        10000
+      ]
+    ],
+    "color": "#a18d6d",
+    "photo": "/showroom/bois-2f0487fca099.webp",
+    "caption": "Planches de douglas brutes"
+  }
+];
+const initial = woods.find(w => w.name === 'Chêne de pays')!;
 ---
-<BaseLayout title="Calculateur de prix de plateau — Organic Woodcraft">
-  <section class="calculator">
-    <h1>Estimer le prix d’un plateau</h1>
-    <p>Indiquez les dimensions de votre plateau rectangulaire, l’essence et l’état de préparation souhaité.</p>
-    <form id="plateau-calculator">
-      <div class="dimensions">
-        <label>Longueur (cm)<input name="longueur" type="number" min="0.1" max="2000" step="any" required /></label>
-        <label>Largeur (cm)<input name="largeur" type="number" min="0.1" max="500" step="any" required /></label>
-        <label>Épaisseur (mm)<input name="epaisseur" type="number" min="0.1" max="500" step="any" required /></label>
-      </div>
-      <label>Essence de bois<select name="essence">{woods.map(([name, rates]) => <option data-rates={JSON.stringify(rates)} selected={name === 'Chêne de pays'}>{name}</option>)}</select></label>
-      <label>Préparation ou finition<select name="stade">{stages.map((stage, index) => <option value={index} selected={index === 2}>{stage}</option>)}</select></label>
-      <label class="check"><input name="traitement" type="checkbox" checked /> Ajouter le traitement à 50 €/m²</label>
-      <p class="note">Le traitement est calculé une seule fois sur la surface longueur × largeur. Le stade « Verni » comprend déjà le vernis. Décochez le traitement si vous ne souhaitez aucune opération supplémentaire.</p>
-      <p class="note">Le tarif du bois raboté dépend de l’essence choisie, à partir de 1 900 €/m³.</p>
-      <button>Calculer mon estimation</button>
-      <output hidden></output>
-      <a id="demander-ce-plateau" href="/furnitures#demande-de-devis" hidden>Demander un devis pour ce plateau</a>
-    </form>
-    <noscript><p>Activez JavaScript pour calculer en ligne, ou demandez un devis.</p></noscript>
-    <p class="note">Estimation indicative sous réserve de disponibilité et de validation du devis. Livraison, pose et formes spéciales, notamment en L, sont chiffrées sur devis.</p>
-    <a href="/furnitures#demande-de-devis">Demander un devis</a>
+<BaseLayout title="Configurateur 3D de plateau et de table — Organic Woodcraft" description="Imaginez votre plateau de bois massif dans un intérieur, choisissez l’essence, les dimensions et la finition puis estimez votre prix et demandez un devis personnalisé.">
+  <section class="ow-config" aria-label="Configurateur de création">
+    <header class="intro">
+      <div class="eyebrow"><span></span> ORGANIC WOODCRAFT · L’ATELIER SUR MESURE</div>
+      <h1>Imaginez votre <em>pièce unique.</em></h1>
+      <p>Choisissez le bois, donnez-lui ses dimensions et retrouvez-le dans un intérieur. Chaque création commence par votre idée.</p>
+    </header>
+    <div class="config-grid">
+      <section class="scene-column" aria-label="Visualisation de votre projet">
+        <div class="scene-card">
+          <div class="scene-head"><div><span class="overline">VOTRE CRÉATION EN DIRECT</span><strong id="scene-title">Chêne de pays</strong></div><span class="live"><i></i> Aperçu 3D</span></div>
+          <div class="scene" id="scene" data-mode="room">
+            <img class="room-photo" src="/configurateur/salon-bleu-canard.webp" alt="" width="1440" height="1080" fetchpriority="high" />
+            <canvas id="model" width="1200" height="900" aria-label="Simulation 3D indicative de la pièce avec ses dimensions choisies"></canvas>
+            <div class="scene-tag" id="scene-dims">180 × 90 cm · 40 mm</div>
+            <div class="scene-estimate" id="scene-cost">777,60 €</div>
+          </div>
+          <div class="scene-toolbar">
+            <div class="view-switch" role="group" aria-label="Mode de visualisation">
+              <button type="button" class="view active" id="view-room" aria-pressed="true">⌂ <span>En situation</span></button>
+              <button type="button" class="view" id="view-plate" aria-pressed="false">◇ <span>Plateau seul</span></button>
+            </div>
+            <label class="rotate-label">Rotation <input id="rotation" type="range" min="-60" max="60" step="1" value="-12" aria-label="Tourner la pièce" /></label>
+            <button type="button" class="reset" id="reset-view" title="Réinitialiser la vue" aria-label="Réinitialiser la vue">↺</button>
+          </div>
+          <p id="scene-note" class="scene-note">Piètement et décor illustratifs, non compris dans l’estimation du plateau. Les cotes réelles sont affichées ; le rendu du veinage est indicatif.</p>
+        </div>
+        <div class="wood-reference">
+          <div class="reference-photo" id="reference-photo" style={'--reference-color:'+initial.color}>
+            <img id="wood-photo" src={initial.photo} alt={initial.caption} width="500" height="500" loading="eager" />
+            <span id="wood-photo-badge">RÉALISATION DE L’ATELIER</span>
+            <canvas id="wood-swatch" width="320" height="180" aria-label="Échantillon indicatif du bois" hidden></canvas>
+          </div>
+          <div class="reference-copy">
+            <span class="overline">LA MATIÈRE, EN VRAI</span>
+            <h2 id="wood-name">Chêne de pays</h2>
+            <p id="wood-caption">{initial.caption}. Une réalisation Organic Woodcraft.</p>
+            <p class="reference-note">Chaque planche est différente : la teinte, les nœuds et le veinage varient naturellement selon le bois et la finition.</p>
+            <a href="/woods">Découvrir les essences de bois →</a>
+          </div>
+        </div>
+      </section>
+      <form class="controls" id="plateau-calculator">
+        <div class="control-head"><span class="overline">CONFIGURATEUR</span><h2>À vos mesures</h2><p>Le rendu et le prix évoluent instantanément.</p></div>
+        <fieldset class="step"><legend><span>01</span> L’essence de bois</legend>
+          <label for="essence" class="field-label">Choisir votre bois</label>
+          <div class="wood-selector-row"><div class="select-wood"><span id="current-color" style={'background:'+initial.color}></span><select id="essence" name="essence">{woods.map(w => <option data-rates={JSON.stringify(w.rates)} data-color={w.color} data-photo={w.photo ?? ''} data-caption={w.caption} selected={w === initial}>{w.name}</option>)}</select></div><div class="wood-mini" id="wood-mini" style={'background:'+initial.color}><img id="mini-photo" src={initial.photo} alt="Aperçu de la réalisation" width="72" height="48" /></div></div>
+          <div class="wood-chips" aria-label="Accès rapide aux essences">{woods.filter(w => ['Chêne de pays','Châtaignier','Merisier','Douglas','Noyer','Bouleau'].includes(w.name)).map(w => <button type="button" class="wood-chip" data-wood={w.name} aria-pressed={w===initial}><i style={'background:'+w.color}></i>{w.name === 'Chêne de pays' ? 'Chêne' : w.name}</button>)}</div>
+        </fieldset>
+        <fieldset class="step"><legend><span>02</span> Les dimensions</legend>
+          <div class="measurement"><label for="longueur">Longueur <small>cm</small></label><div class="measurement-row"><input id="longueur" name="longueur" type="number" min="0.1" max="2000" step="any" value="180" required /><input type="range" data-for="longueur" min="20" max="400" step="5" value="180" aria-label="Ajuster la longueur" /></div></div>
+          <div class="measurement"><label for="largeur">Largeur <small>cm</small></label><div class="measurement-row"><input id="largeur" name="largeur" type="number" min="0.1" max="500" step="any" value="90" required /><input type="range" data-for="largeur" min="10" max="180" step="5" value="90" aria-label="Ajuster la largeur" /></div></div>
+          <div class="measurement"><label for="epaisseur">Épaisseur <small>mm</small></label><div class="measurement-row"><input id="epaisseur" name="epaisseur" type="number" min="0.1" max="500" step="any" value="40" required /><input type="range" data-for="epaisseur" min="10" max="100" step="1" value="40" aria-label="Ajuster l’épaisseur" /></div></div>
+          <p class="mini-note">Saisissez vos cotes précises dans les champs, ou glissez les curseurs. Forme rectangulaire.</p>
+        </fieldset>
+        <fieldset class="step"><legend><span>03</span> La préparation</legend>
+          <label for="stade" class="field-label">État ou finition souhaitée</label>
+          <select id="stade" name="stade">{stages.map((s,i) => <option value={i} selected={i===3}>{s}</option>)}</select>
+          <p id="stage-description" class="mini-note">Surface poncée, sans vernis.</p>
+          <label class="check" id="treatment-label"><input name="traitement" id="traitement" type="checkbox" /><span>Traitement complémentaire <small>+ 50 €/m²</small></span></label>
+          <p class="mini-note" id="treatment-note">Facultatif, calculé une seule fois sur la surface. Le prix « Verni » inclut déjà le vernis.</p>
+        </fieldset>
+        <section class="estimate" aria-label="Estimation du projet">
+          <span class="overline">ESTIMATION DU PLATEAU</span>
+          <output id="estimation" aria-live="polite">777,60 €</output>
+          <div class="estimate-detail"><span>Surface <b id="surface">1,62 m²</b></span><span>Volume <b id="volume">0,0648 m³</b></span></div>
+          <p class="estimate-extra" id="estimate-extra">Sans traitement complémentaire.</p>
+          <p class="mini-note">Prix indicatif du plateau seul. Piètement, pose, livraison et formes spéciales sont chiffrés sur devis.</p>
+          <button type="submit" class="quote-button">Demander un devis pour ce projet <span aria-hidden="true">→</span></button>
+          <a class="quote-fallback" href="/furnitures#demande-de-devis">Demande de devis sans configuration</a>
+        </section>
+      </form>
+    </div>
+    <p class="disclaimer">Simulation d'ambiance et estimation indicative, sous réserve de disponibilité du bois et de validation du devis par l’atelier. L’image du décor est illustrative ; les photos signalées comme réalisations montrent de véritables créations Organic Woodcraft.</p>
+    <noscript><p>Activez JavaScript pour personnaliser votre projet, ou <a href="/furnitures#demande-de-devis">demandez un devis</a>.</p></noscript>
   </section>
 </BaseLayout>
-<script>
-  const form = document.querySelector<HTMLFormElement>('#plateau-calculator')!;
-  const wood = form.elements.namedItem('essence') as HTMLSelectElement;
-  const stage = form.elements.namedItem('stade') as HTMLSelectElement;
-  const output = form.querySelector('output')!;
-  const quote = form.querySelector<HTMLAnchorElement>('#demander-ce-plateau')!;
-  const euros = new Intl.NumberFormat('fr-FR', {style:'currency',currency:'EUR'});
-  const number = new Intl.NumberFormat('fr-FR', {maximumFractionDigits:6});
-  form.addEventListener('input', () => {
-    output.hidden = true;
-    quote.hidden = true;
-  });
-  form.addEventListener('submit', event => {
-    event.preventDefault();
-    const data = new FormData(form);
-    const length = Number(data.get('longueur'));
-    const width = Number(data.get('largeur'));
-    const thickness = Number(data.get('epaisseur'));
-    const area = (length / 100) * (width / 100);
-    const volume = area * (thickness / 1000);
-    const stageIndex = Number(stage.value);
-    const rates = JSON.parse(wood.selectedOptions[0].dataset.rates!) as [number, number][];
-    const [min, max] = rates[stageIndex];
-    const sandedRate = (wood.value === 'Chêne de pays' || wood.value === 'Chêne d’Amérique (type à confirmer)')
-      ? 12000
-      : rates[3][1] * 0.85;
-    const sandedPrice = volume * sandedRate;
-    const prices = stageIndex === 3 ? [sandedPrice, sandedPrice]
-      : [volume * min, volume * max];
-    const surcharge = data.has('traitement') ? area * 50 : 0;
-    const [low, high] = prices.map(price => euros.format(price + surcharge));
-    const range = low === high ? low : `${low} à ${high}`;
-    const detail = `Surface : ${number.format(area)} m² · Volume : ${number.format(volume)} m³ · Supplément traitement : ${euros.format(surcharge)}`;
-    output.textContent = `${range}\n${detail}`;
-    output.hidden = false;
-    quote.hidden = false;
-  });
-</script>
+<script>import '../scripts/configurateur.js';</script>
 <style>
-  .calculator{max-width:780px;margin:auto;padding:36px 20px 60px}
-  h1{font:clamp(2rem,6vw,4rem)/1.1 Georgia,serif;margin:0 0 16px}
-  p{margin:0 0 16px}
-  form{display:grid;gap:14px;background:#f3eee4;border:1px solid #b99b63;padding:clamp(16px,4vw,28px);margin-bottom:20px}
-  .dimensions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
-  label{display:grid;gap:5px;font-weight:600}
-  input:not([type=checkbox]),select{width:100%;padding:8px;background:#fffefa;border:1px solid #a49172}
-  .check{display:flex;align-items:center;gap:8px}
-  button{justify-self:start;background:#201c17;color:#faf0de;padding:10px 18px;cursor:pointer}
-  output{white-space:pre-line;font-weight:700;color:#65461d}
-  a{text-decoration:underline;color:#785524}
-  .note{font-size:.875rem}
-  @media(max-width:480px){.dimensions{grid-template-columns:1fr}}
+  .ow-config{--forest:#18372e;--gold:#ab8752;--paper:#f7f3eb;--ink:#2a2b25;--muted:#6b6b5c;max-width:1450px;margin:0 auto;padding:clamp(20px,4vw,60px) clamp(14px,3vw,42px) 48px;color:var(--ink)}
+  .intro{max-width:820px;margin:0 auto 30px;text-align:center}.eyebrow,.overline{font-size:.68rem;font-weight:700;letter-spacing:.13em;color:#846a43}.eyebrow{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:12px}.eyebrow span{width:24px;height:1px;background:var(--gold)}
+  h1{font:400 clamp(2.4rem,5.6vw,4.7rem)/1.04 Georgia,serif;margin:0 0 14px;color:var(--forest);letter-spacing:-.043em}h1 em{font-weight:400;color:#9b7443}.intro p{font-size:clamp(.95rem,1.4vw,1.1rem);line-height:1.55;color:var(--muted);max-width:600px;margin:auto}
+  .config-grid{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(320px, .92fr);gap:clamp(14px,2.4vw,34px);align-items:start}.scene-column{min-width:0;display:grid;gap:16px}
+  .scene-card,.controls,.wood-reference{background:#fffcf6;border:1px solid #d5c7ac;border-radius:20px;overflow:hidden;box-shadow:0 8px 26px #4937210b}
+  .scene-head{display:flex;align-items:center;justify-content:space-between;padding:15px 20px;gap:10px}.scene-head strong{display:block;color:var(--forest);font:400 1.4rem Georgia,serif;margin-top:3px}.live{font-size:.72rem;color:var(--forest);background:#e8eee6;padding:7px 10px;border-radius:30px;white-space:nowrap;display:flex;gap:7px;align-items:center}.live i{width:7px;height:7px;background:#769268;border-radius:50%}
+  .scene{position:relative;overflow:hidden;aspect-ratio:4/3;background:#e6ded1;isolation:isolate}.room-photo,#model{position:absolute;inset:0;width:100%;height:100%;display:block}.room-photo{object-fit:cover}.scene[data-mode="plate"] .room-photo{display:none}.scene[data-mode="plate"]{background:radial-gradient(ellipse at 50% 30%,#faf8f0,#ded6c9)}#model{touch-action:pan-y}.scene-tag,.scene-estimate{position:absolute;bottom:12px;border-radius:8px;padding:8px 10px;font-size:clamp(.7rem,1.2vw,.92rem);font-weight:650;color:#fff;background:#1f322be8;box-shadow:0 3px 12px #29241d22;pointer-events:none}.scene-tag{left:12px}.scene-estimate{right:12px;color:#ffe9bb}
+  .scene-toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px;padding:12px 15px;border-bottom:1px solid #e6decb}.view-switch{display:flex;gap:4px;padding:4px;border-radius:12px;background:#eee9dd}.view,.reset{font:inherit;font-size:.81rem;border:0;background:transparent;border-radius:8px;color:#504d41;padding:8px 10px;cursor:pointer;white-space:nowrap}.view.active{background:var(--forest);color:white;box-shadow:0 2px 6px #0001}.rotate-label{display:flex;align-items:center;gap:7px;font-size:.78rem;color:#615b4f;margin-left:auto}.rotate-label input{width:90px;accent-color:var(--forest)}.reset{font-size:1.15rem;border:1px solid #d4c7ac;line-height:1}.scene-note{font-size:.75rem;color:#655e50;line-height:1.5;margin:0;padding:10px 16px}
+  .wood-reference{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);min-height:180px}.reference-photo{position:relative;background:var(--reference-color,#b88c57);min-height:185px;overflow:hidden}.reference-photo img,.reference-photo canvas{display:block;width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.reference-photo [hidden]{display:none}.reference-photo span{position:absolute;left:8px;top:8px;z-index:1;background:#21352bdf;color:#fff;padding:6px 8px;border-radius:5px;font-size:.57rem;letter-spacing:.08em;font-weight:700}.reference-copy{padding:18px 20px;align-self:center}.reference-copy h2{font:400 clamp(1.3rem,2.5vw,2.1rem)/1.1 Georgia,serif;color:var(--forest);margin:7px 0}.reference-copy p{font-size:.85rem;line-height:1.5;margin:0 0 9px}.reference-copy .reference-note{font-size:.74rem;color:var(--muted)}.reference-copy a,.quote-fallback{color:#75572e;font-size:.78rem;text-decoration:underline;text-underline-offset:3px}
+  .controls{padding:clamp(14px,2.2vw,25px);display:grid;gap:14px}.control-head h2{font:400 2rem/1.05 Georgia,serif;color:var(--forest);margin:4px 0 5px}.control-head p{font-size:.83rem;color:var(--muted);margin:0}.step{border:0;border-top:1px solid #ded5c3;padding:11px 0 0;margin:0;min-width:0;display:grid;gap:9px}.step legend{font-family:Georgia,serif;font-size:1.16rem;font-weight:600;color:var(--forest);padding:0 7px 0 0}.step legend span{color:#9e7a46;font:600 .68rem system-ui;letter-spacing:.06em;margin-right:6px}
+  .field-label,.measurement label{font-size:.78rem;color:#57584d;font-weight:650}.controls select,.controls input[type="number"]{font:inherit;font-size:.93rem;border:1px solid #c9b99a;background:#fffefa;color:#2d372e;border-radius:10px;padding:10px;min-width:0;width:100%;box-sizing:border-box}.wood-selector-row{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:8px;align-items:center}.wood-mini{height:44px;border-radius:8px;overflow:hidden;background:#b88c57;border:1px solid #c9b99a}.wood-mini img{width:100%;height:100%;object-fit:cover;display:block}.wood-mini img[hidden]{display:none}.select-wood{position:relative}.select-wood select{padding-left:42px}.select-wood span{position:absolute;width:24px;height:24px;border-radius:6px;left:10px;top:50%;transform:translateY(-50%);border:1px solid #49372144;pointer-events:none}.wood-chips{display:flex;flex-wrap:wrap;gap:5px}.wood-chip{border:1px solid #d7cdba;border-radius:20px;background:#faf7ed;color:#554d3e;display:flex;align-items:center;gap:5px;font-size:.7rem;padding:5px 8px;cursor:pointer}.wood-chip i{display:block;width:11px;height:11px;border-radius:50%;border:1px solid #4f39243b}.wood-chip[aria-pressed=true]{border-color:#31513d;background:#e4ede2;color:#234230;font-weight:700}
+  .measurement{display:grid;gap:4px}.measurement label{display:flex;justify-content:space-between;align-items:center}.measurement label small{font-weight:400}.measurement-row{display:grid;grid-template-columns:90px minmax(0,1fr);align-items:center;gap:11px}.measurement-row input[type=range]{width:100%;accent-color:var(--forest);cursor:pointer}.mini-note{font-size:.72rem;color:#655e50;line-height:1.45;margin:0}.check{display:flex;align-items:center;gap:9px;font-size:.82rem;line-height:1.35;cursor:pointer}.check input{width:17px;height:17px;accent-color:var(--forest);flex-shrink:0}.check small{display:block;color:#96733d;font-size:.72rem}.check.disabled{opacity:.6;cursor:default}
+  .estimate{background:var(--forest);color:#fff8e9;border-radius:14px;padding:17px;display:grid;gap:9px}.estimate .overline{color:#e2c58d}.estimate output{display:block;font:400 clamp(1.7rem,3vw,2.5rem)/1.2 Georgia,serif;color:#fff6e3;overflow-wrap:anywhere;letter-spacing:-.025em}.estimate-detail{display:flex;gap:12px;font-size:.76rem;flex-wrap:wrap;color:#e5ded2}.estimate-detail b{font-weight:700;color:white}.estimate-extra,.estimate .mini-note{font-size:.73rem;color:#e7deca;margin:0}.estimate .mini-note{border-top:1px solid #ffffff25;padding-top:8px}.quote-button{font:650 .9rem/1.25 system-ui;background:#d7b674;border:none;border-radius:9px;padding:13px 10px;color:#1c342a;display:flex;justify-content:space-between;align-items:center;gap:8px;cursor:pointer}.quote-button:disabled{opacity:.45;cursor:not-allowed}.quote-button span{font-size:1.05rem}.quote-fallback{color:#eee2c9;text-align:center;font-size:.7rem}
+  .disclaimer{font-size:.75rem;color:#706858;max-width:900px;margin:22px auto 0;text-align:center;line-height:1.5}button,input,select{font-family:inherit}:is(button,input,select,a):focus-visible{outline:2px solid #bb8b4d;outline-offset:3px}
+  @media(min-width:1050px){.scene-column{position:sticky;top:100px}}
+  @media(max-width:850px){.config-grid{grid-template-columns:1fr}.scene-column{gap:10px}.scene-card{border-radius:14px}.intro{margin-bottom:20px}.wood-reference{min-height:132px}.reference-photo{min-height:140px}.reference-copy{padding:12px}.reference-copy p{font-size:.76rem}.reference-copy .reference-note{font-size:.68rem}.scene-head{padding:10px 12px}.scene-head strong{font-size:1.15rem}.scene-toolbar{padding:8px;gap:6px}.view,.reset{padding:7px 8px}.rotate-label input{width:65px}.controls{border-radius:14px;gap:13px}.scene-note{padding:8px 10px;font-size:.68rem}}
+  @media(max-width:850px) and (min-height:760px){.scene-column{display:contents}.scene-card{position:sticky;top:78px;z-index:5;order:1}.controls{order:2}.wood-reference{order:3}.scene-note{display:none}.scene{aspect-ratio:4/3}.scene-card:focus-within{z-index:6}.controls :is(input,select,button){scroll-margin-top:440px}}
+  @media(max-width:420px){.ow-config{padding-inline:9px}.scene-toolbar .view{font-size:.7rem;padding:6px}.rotate-label{font-size:.65rem;gap:4px}.rotate-label input{width:50px}.reference-copy a{font-size:.7rem}.scene-tag,.scene-estimate{bottom:8px;padding:6px 7px}.scene-tag{left:8px}.scene-estimate{right:8px}.wood-reference{border-radius:12px}.control-head h2{font-size:1.7rem}}
 </style>
+

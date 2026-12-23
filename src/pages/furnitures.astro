@@ -12,6 +12,11 @@ const photos=selectedPhotos.flatMap(src=>{const photo=allPhotos.find(p=>p.src===
     <h2 id="titre-demande">Parlons de votre projet</h2>
     <p>Vous avez une idée de meuble ou de plateau sur mesure ? Laissez-moi vos coordonnées et décrivez votre projet. Je vous répondrai sous 7 jours pour échanger avec vous et préparer un devis adapté.</p>
     <p>Pour les fabrications sur mesure, comptez jusqu’à 6 semaines après validation du devis. Le délai de réalisation et les modalités de remise ou de livraison seront précisés sur votre devis.</p>
+    <aside class="config-invite" aria-labelledby="titre-calculateur">
+      <div><h3 id="titre-calculateur">Imaginez votre plateau en 3D</h3>
+      <p>Choisissez votre bois, réglez vos dimensions et votre finition, visualisez votre projet dans un intérieur et obtenez une estimation indicative.</p></div>
+      <a class="config-link" href="/calculateur/">Créer ma pièce sur mesure →</a>
+    </aside>
     <div class="order-terms">
       <h3>Paiement et remise de votre commande</h3>
       <ul>
@@ -30,15 +35,35 @@ const photos=selectedPhotos.flatMap(src=>{const photo=allPhotos.find(p=>p.src===
       <button type="submit" aria-describedby="envoi-mail">Préparer mon e-mail</button>
       <p class="form-info" id="envoi-mail">Votre messagerie s’ouvrira avec votre demande préremplie. Vous pourrez la relire avant de l’envoyer. Vous pouvez aussi m’appeler au <a href="tel:+33637228179">06 37 22 81 79</a>.</p>
     </form>
-    <aside aria-labelledby="titre-calculateur">
-      <h3 id="titre-calculateur">Bientôt, le calculateur de prix</h3>
-      <p>Vous pourrez indiquer la longueur, la largeur, l’épaisseur, l’essence de bois et la finition de votre plateau pour obtenir une estimation immédiate. Le devis confirmera le prix de votre projet.</p>
-    </aside>
+
   </section>
 </BaseLayout>
 
 <script>
   const form = document.querySelector<HTMLFormElement>('#projet-sur-mesure');
+  // Configuration transférée depuis le calculateur, éditable avant envoi.
+  const project = form?.querySelector<HTMLTextAreaElement>('textarea[name="projet"]');
+  const q = new URLSearchParams(location.search);
+  if (project && !project.value && q.get('configuration') === 'plateau') {
+    const length = Number(q.get('longueur')), width = Number(q.get('largeur')), thickness = Number(q.get('epaisseur'));
+    const species = (q.get('essence') ?? '').trim().slice(0, 100);
+    const allowed = ['Frais scié','Brut sec','Raboté','Poncé','Verni'];
+    const finish = q.get('finition') ?? '';
+    const n = new Intl.NumberFormat('fr-FR',{maximumFractionDigits:4});
+    if (Number.isFinite(length) && length>=.1 && length<=2000 && Number.isFinite(width) && width>=.1 && width<=500 && Number.isFinite(thickness) && thickness>=.1 && thickness<=500 && species && allowed.includes(finish)) {
+      const treatment = (q.get('traitement') ?? '').trim().slice(0,120);
+      const estimate = (q.get('estimation') ?? '').trim().slice(0,100);
+      const view = (q.get('visualisation') ?? '').trim().slice(0,100);
+      project.value = ['Projet configuré : plateau rectangulaire en bois massif',
+        'Essence : '+species,
+        'Dimensions : '+n.format(length)+' × '+n.format(width)+' cm · épaisseur '+n.format(thickness)+' mm',
+        'Préparation : '+finish,
+        ...(treatment?['Traitement : '+treatment]:[]),
+        ...(view?['Visualisation : '+view]:[]),
+        ...(estimate?['Estimation indicative du plateau seul : '+estimate+' (à confirmer sur devis)']:[]),
+        '', 'Précisions / usage / commune : '].join('\n');
+    }
+  }
   form?.addEventListener('submit', (event) => {
     event.preventDefault();
     const data = new FormData(form);
@@ -72,5 +97,6 @@ const photos=selectedPhotos.flatMap(src=>{const photo=allPhotos.find(p=>p.src===
   .order-terms ul{list-style:disc;padding-left:22px;margin:12px 0}
   .order-terms li{margin:5px 0}
   .order-terms p{margin:0}
-  aside{border-top:1px solid #b99b63;margin-top:30px;padding:22px 0 0}
+  .config-invite{margin:24px 0;padding:20px;background:#1b3a31;color:#f8edda;border:1px solid #b69a66;border-radius:12px;display:grid;gap:12px}.config-invite h3{margin:0 0 8px;color:#f6e8cd}.config-invite p{margin:0;color:#e8dfd1}.config-link{justify-self:start;background:#dbbc80;color:#1b352b;border-radius:7px;padding:10px 14px;text-decoration:none;font-weight:650}.config-link:hover{text-decoration:underline}
 </style>
+

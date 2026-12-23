@@ -3,14 +3,14 @@ import {estimatePlateau} from './prix-plateau.js';
 const qs = id => document.getElementById(id);
 const form=qs('plateau-calculator');
 if(form) {
- const canvas=qs('model'), ctx=canvas.getContext('2d',{alpha:true}), swatch=qs('wood-swatch'), swctx=swatch.getContext('2d');
+ const canvas=qs('model'), ctx=canvas.getContext('2d',{alpha:true}), swatch=qs('wood-swatch'), swctx=swatch.getContext('2d'), mini=qs('mini-swatch'), minictx=mini.getContext('2d');
  const ess=qs('essence'), stage=qs('stade'), tr=qs('traitement'), rotation=qs('rotation');
  const room=qs('scene'), roomBtn=qs('view-room'), plateBtn=qs('view-plate');
  const dimensions=['longueur','largeur','epaisseur'].map(qs);
  const formats={money:new Intl.NumberFormat('fr-FR',{style:'currency',currency:'EUR'}),num:new Intl.NumberFormat('fr-FR',{maximumFractionDigits:6})};
  const labels=['Frais scié','Brut sec','Raboté','Poncé','Verni'];
  const descriptions=['Bois fraîchement scié, non sec.','Bois sec, brut de sciage.','Bois dégauchi et raboté, non poncé.','Surface poncée, sans vernis.','Surface poncée avec vernis compris (+ 50 €/m²).'];
- let requestedMode='room', lastPhoto=null, lastTextureKey='', texture=null, renderFrame=0, latest=null;
+ let requestedMode='room', lastTextureKey='', texture=null, renderFrame=0, latest=null;
  const W=1200,H=900;
  const realGrainIds={'Bouleau':0,'Châtaignier':1,'Chêne d’Amérique (type à confirmer)':2,'Chêne de pays':3,'Hêtre':4,'Merisier':5,'Peuplier':6,'Douglas':7};
  const atlas=new Image();atlas.onload=()=>{lastTextureKey='';refresh()};atlas.src='/configurateur/veinages-atelier.webp';
@@ -55,7 +55,7 @@ if(form) {
    if(finish<2){for(let i=0;i<100;i++){tc.fillStyle='rgba(255,249,221,.06)';tc.fillRect(r()*t.width,r()*t.height,3+r()*20,.8)}}
    return t;
  }
- const vec=(a,b)=>a.map((v,i)=>v-b[i]); const dot=(a,b)=>a.reduce((n,v,i)=>n+v*b[i],0);
+ const vec=(a,b)=>a.map((v,i)=>v-b[i]); const cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]]; const dot=(a,b)=>a.reduce((n,v,i)=>n+v*b[i],0);
  const unit=a=>{let l=Math.hypot(...a);return a.map(v=>v/l)};
  function camera(mode){
    const pos=mode==='room'?[0,1.48,3.38]:[0,2.38,3.6], target=mode==='room'?[0,.73,0]:[0,.13,0];
@@ -96,6 +96,8 @@ if(form) {
    const L=l*scale,D=w*scale,T=t*scale;
    const angle=Number(rotation.value)*Math.PI/180, ca=Math.cos(angle),sa=Math.sin(angle);
    const rotate=(p)=>[p[0]*ca+p[2]*sa,p[1],-p[0]*sa+p[2]*ca];
+   const shiftZ=mode==='room'?Math.min(0,.84-(Math.abs(sa)*L/2+Math.abs(ca)*D/2)):0;
+   const place=p=>{const v=rotate(p);v[2]+=shiftZ;return v};
    const cam=camera(mode), project=cam.project, faces=[];
    const top=mode==='room'?.75:Math.max(T/2,.11)+T/2, bottom=top-T;
    const base=rgb(color).map(x=>x*([.98,1.02,1.03,1.05,.94][finish]||1));
@@ -107,32 +109,60 @@ if(form) {
        {n:[0,0,-1],f:'back',v:[[x0,y0,z0],[x1,y0,z0],[x1,y1,z0],[x0,y1,z0]]},
        {n:[1,0,0],f:'right',v:[[x1,y0,z0],[x1,y0,z1],[x1,y1,z1],[x1,y1,z0]]},
        {n:[-1,0,0],f:'left',v:[[x0,y0,z0],[x0,y0,z1],[x0,y1,z1],[x0,y1,z0]]}];
-     for(const face of data){
-       const vertices=face.v.map(rotate),n=rotate(face.n),center=vertices[0].map((_,i)=>vertices.reduce((v,p)=>v+p[i],0)/4);
-       if(dot(n,vec(cam.pos,center))<=0)continue;
-       const points=vertices.map(project);if(points.some(p=>p[2]<=.1))continue;
-       faces.push({vertices,points,material,kind:face.f,normal:n,depth:points.reduce((s,p)=>s+p[2],0)/4});
+     for(const face of data) addFace(face.v,face.n,face.f,material);
+   }
+   function addFace(localVertices,norm,kind,material){
+     const vertices=localVertices.map(place),n=rotate(norm),center=vertices[0].map((_,i)=>vertices.reduce((v,p)=>v+p[i],0)/4);
+     if(dot(n,vec(cam.pos,center))<=0)return;
+     const points=vertices.map(project);if(points.some(p=>p[2]<=.1))return;
+     faces.push({vertices,points,material,kind,normal:n,depth:points.reduce((s,p)=>s+p[2],0)/4});
+   }
+   // Rectangular steel tube along a 3D segment in the upright yz support plane.
+   function metalTube(x,p,q,halfX,halfW){
+     const [y0,z0]=p,[y1,z1]=q,dy=y1-y0,dz=z1-z0,mag=Math.hypot(dy,dz);
+     if(mag<.001)return;
+     const uy=-dz/mag*halfW,uz=dy/mag*halfW;
+     const corners=[
+       [x-halfX,y0+uy,z0+uz],[x+halfX,y0+uy,z0+uz],[x+halfX,y0-uy,z0-uz],[x-halfX,y0-uy,z0-uz],
+       [x-halfX,y1+uy,z1+uz],[x+halfX,y1+uy,z1+uz],[x+halfX,y1-uy,z1-uz],[x-halfX,y1-uy,z1-uz]];
+     const center=[x,(y0+y1)/2,(z0+z1)/2];
+     for(const ids of [[0,1,2,3],[4,7,6,5],[0,4,5,1],[1,5,6,2],[2,6,7,3],[3,7,4,0]]){
+       const v=ids.map(i=>corners[i]),c=v[0].map((_,i)=>v.reduce((sum,p)=>sum+p[i],0)/4);
+       let n=unit(cross(vec(v[1],v[0]),vec(v[2],v[0])));
+       if(dot(n,vec(c,center))<0)n=n.map(v=>-v);
+       addFace(v,n,'side','metal');
      }
    }
+   function hourglassSupport(x,z,bottom,tube){
+     const mid=bottom*.52,dy=Math.min(bottom*.20,.133),dz=Math.min(z*.49,.14), topY=bottom-.026, baseY=tube;
+     const halfX=Math.min(.034,tube*.9),halfW=tube*.60;
+     const upper=[mid+dy,0],right=[mid,dz],lower=[mid-dy,0],left=[mid,-dz];
+     const m=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
+     // Two inverted triangles with a deliberately open diamond at the crossing.
+     for(const [a,b] of [[upper,right],[right,lower],[lower,left],[left,upper]])metalTube(x,a,b,halfX,halfW);
+     for(const [a,b] of [[[topY,-z],m(upper,left)],[[topY,z],m(upper,right)],[[baseY,-z],m(lower,left)],[[baseY,z],m(lower,right)]])metalTube(x,a,b,halfX,halfW);
+     box(x-halfX*1.35,bottom-.025,-z-halfW,x+halfX*1.35,bottom,z+halfW,'metal');
+     box(x-halfX,0,-z-halfW,x+halfX,2*tube,z+halfW,'metal');
+   }
    function shadow(){
-     const p=project(rotate([0,.005,0])),xl=project(rotate([L*.55,0,0])),zl=project(rotate([0,0,D*.55]));
+     const p=project(place([0,.005,0])),xl=project(place([L*.55,0,0])),zl=project(place([0,0,D*.55]));
      const dx=Math.hypot(xl[0]-p[0],xl[1]-p[1]),dy=Math.abs(zl[1]-p[1]);
      ctx.save();ctx.translate(p[0]+5,p[1]+8);ctx.scale(Math.max(dx,20),Math.max(dy*1.7,13));
      const g=ctx.createRadialGradient(0,0,.05,0,0,1.2);g.addColorStop(0,'rgba(39,29,18,.28)');g.addColorStop(.56,'rgba(39,29,18,.17)');g.addColorStop(1,'rgba(39,29,18,0)');ctx.fillStyle=g;ctx.fillRect(-1.3,-1.3,2.6,2.6);ctx.restore();
    }
    shadow();
    if(mode==='room'){
-     const x=Math.max(.07,L/2-Math.min(L*.15,.22)), z=Math.max(.045,D/2-Math.min(D*.13,.13)), leg=Math.min(.048,L*.08,D*.12);
-     for(const a of [-1,1])for(const b of [-1,1]){
-       const p=project(rotate([a*x,.002,b*z]));
-       const edge=project(rotate([a*x+leg,0,b*z]));
-       const radius=Math.max(9,Math.hypot(edge[0]-p[0],edge[1]-p[1])*1.9);
-       ctx.save();ctx.translate(p[0]+radius*.42,p[1]+2);ctx.scale(1.7,.58);
-       const g=ctx.createRadialGradient(0,0,0,0,0,radius);g.addColorStop(0,'rgba(39,29,18,.27)');g.addColorStop(1,'rgba(39,29,18,0)');ctx.fillStyle=g;ctx.fillRect(-radius,-radius,2*radius,2*radius);ctx.restore();
-       box(a*x-leg,0,b*z-leg,a*x+leg,bottom,b*z+leg,'metal');
+     const x=Math.max(.07,L/2-Math.min(L*.15,.22)), z=Math.max(.10,D/2-Math.min(D*.09,.075)), tube=Math.min(.033,L*.06,D*.09);
+     for(const a of [-1,1]) {
+       for(const b of [-1,1]){
+         const p=project(place([a*x,.002,b*z]));
+         const edge=project(place([a*x+tube,0,b*z]));
+         const radius=Math.max(9,Math.hypot(edge[0]-p[0],edge[1]-p[1])*2.2);
+         ctx.save();ctx.translate(p[0]+radius*.42,p[1]+2);ctx.scale(1.7,.58);
+         const g=ctx.createRadialGradient(0,0,0,0,0,radius);g.addColorStop(0,'rgba(39,29,18,.27)');g.addColorStop(1,'rgba(39,29,18,0)');ctx.fillStyle=g;ctx.fillRect(-radius,-radius,2*radius,2*radius);ctx.restore();
+       }
+       hourglassSupport(a*x,z,bottom,tube);
      }
-     // Two discreet frame rails with proportional placement; the tabletop price does not include them.
-     for(const a of [-1,1])box(a*x-leg,Math.max(.02,bottom-.055),-z-leg,a*x+leg,bottom,z+leg,'metal');
    }
    box(-L/2,bottom,-D/2,L/2,top,D/2,'wood');
    faces.sort((a,b)=>b.depth-a.depth);
@@ -162,22 +192,26 @@ if(form) {
    }
    if(mode==='plate'){
      const offset=Math.min(.23,Math.max(.08,D*.17)), y=bottom-.06;
-     const pp=p=>project(rotate(p));
+     const pp=p=>project(place(p));
      dimLine(ctx,pp([-L/2,y,D/2+offset]),pp([L/2,y,D/2+offset]),num(length)+' cm');
      dimLine(ctx,pp([L/2+offset,y,-D/2]),pp([L/2+offset,y,D/2]),num(width)+' cm');
    }
  }
  function updateReference(option,finish){
-   const name=option.textContent.trim(),color=option.dataset.color,photo=option.dataset.photo||'',caption=option.dataset.caption;
+   const name=option.textContent.trim(),color=option.dataset.color;
    qs('scene-title').textContent=name;qs('wood-name').textContent=name;qs('current-color').style.background=color;qs('wood-mini').style.background=color;
    qs('reference-photo').style.setProperty('--reference-color',color);
-   const key=name+'|'+finish;if(key!==lastTextureKey){texture=makeTexture(name,color,finish);lastTextureKey=key;if(swctx){swctx.clearRect(0,0,320,180);swctx.drawImage(texture,0,0,320,180)}}
-   if(photo!==lastPhoto){const img=qs('wood-photo'),mini=qs('mini-photo');img.hidden=!photo;mini.hidden=!photo;swatch.hidden=!!photo;
-     if(photo){img.src=photo;img.alt=caption;mini.src=photo;qs('wood-photo-badge').textContent='RÉALISATION DE L’ATELIER';}
-     else{img.removeAttribute('src');mini.removeAttribute('src');qs('wood-photo-badge').textContent='TEINTE INDICATIVE';}
-     lastPhoto=photo;
+   const key=name+'|'+finish;
+   if(key!==lastTextureKey){
+     texture=makeTexture(name,color,finish);lastTextureKey=key;
+     if(swctx){swctx.clearRect(0,0,768,384);swctx.drawImage(texture,0,0,768,384)}
+     if(minictx){minictx.clearRect(0,0,144,96);minictx.drawImage(texture,0,0,144,96)}
    }
-   qs('wood-caption').textContent=photo?caption+'. Une réalisation Organic Woodcraft.':'Aperçu de teinte simulé ; aucune photographie représentative de cette essence n’est encore présentée ici.';
+   const actual=realGrainIds[name]!==undefined&&atlas.complete&&atlas.naturalWidth===1920;
+   qs('wood-photo-badge').textContent=actual?'VEINAGE DE L’ATELIER':'TEINTE INDICATIVE';
+   qs('wood-caption').textContent=actual?'Veinage extrait du bois d’une création Organic Woodcraft, sans accessoires.':'Échantillon de teinte simulé, en attendant un veinage photographié de cette essence.';
+   swatch.setAttribute('aria-label','Échantillon '+(actual?'de bois travaillé à l’atelier':'indicatif')+' : '+name);
+   mini.setAttribute('aria-label','Aperçu de la teinte : '+name);
    document.querySelectorAll('.wood-chip').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.wood===name)));
  }
  function scheduleRender(){if(renderFrame)cancelAnimationFrame(renderFrame);renderFrame=requestAnimationFrame(()=>{renderFrame=0;render(latest);})}
@@ -198,7 +232,7 @@ if(form) {
    const mode=requestedMode==='room'&&fits?'room':'plate';
    qs('scene-dims').textContent=(mode==='plate'?'Plateau · ':'')+num(length)+' × '+num(width)+' cm · '+num(thickness)+' mm';
    room.dataset.mode=mode;roomBtn.classList.toggle('active',mode==='room');roomBtn.setAttribute('aria-pressed',String(mode==='room'));plateBtn.classList.toggle('active',mode==='plate');plateBtn.setAttribute('aria-pressed',String(mode==='plate'));
-   qs('scene-note').textContent=mode==='room'?'Piètement et décor illustratifs, non compris dans l’estimation du plateau. Les cotes réelles sont affichées ; le rendu du veinage est indicatif.':!fits&&requestedMode==='room'?'Ces dimensions sortent du gabarit de la table d’ambiance : vue du plateau seul, agrandie ou réduite pour rester lisible.':'Vue technique du plateau seul, à l’échelle adaptée à l’écran. Veinage et couleur indicatifs.';
+   qs('scene-note').textContent=mode==='room'?'Piètement sablier à losange et décor illustratifs, non compris dans l’estimation du plateau. Les cotes réelles sont affichées ; le rendu du veinage est indicatif.':!fits&&requestedMode==='room'?'Ces dimensions sortent du gabarit de la table d’ambiance : vue du plateau seul, agrandie ou réduite pour rester lisible.':'Vue technique du plateau seul, à l’échelle adaptée à l’écran. Veinage et couleur indicatifs.';
    canvas.setAttribute('aria-label','Aperçu 3D '+name+', '+num(length)+' par '+num(width)+' centimètres, épaisseur '+num(thickness)+' millimètres, '+labels[finish]+'.');
    latest={name,length,width,thickness,color,finish,price,area,volume,mode,treatment,varnish};scheduleRender();
  }
@@ -207,7 +241,7 @@ if(form) {
  form.addEventListener('change',refresh);
  document.querySelectorAll('.wood-chip').forEach(button=>button.addEventListener('click',()=>{ess.value=button.dataset.wood;refresh()}));
  roomBtn.addEventListener('click',()=>{requestedMode='room';refresh()});plateBtn.addEventListener('click',()=>{requestedMode='plate';refresh()});
- rotation.addEventListener('input',scheduleRender);qs('reset-view').addEventListener('click',()=>{rotation.value=-12;requestedMode='room';refresh()});
+ rotation.addEventListener('input',scheduleRender);qs('reset-view').addEventListener('click',()=>{rotation.value=90;requestedMode='room';refresh()});
  form.addEventListener('submit',event=>{
    event.preventDefault();if(!form.reportValidity()||!latest)return;
    const s=latest,params=new URLSearchParams({configuration:'plateau',essence:s.name,longueur:String(s.length),largeur:String(s.width),epaisseur:String(s.thickness),finition:labels[s.finish],traitement:s.finish===4?'Vernis inclus (traitement supplémentaire sur devis)':s.treatment?'Traitement complémentaire souhaité':'Sans traitement complémentaire',estimation:s.price,visualisation:s.mode==='room'?'Table en situation (piètement à définir)':'Plateau seul'});
@@ -215,4 +249,5 @@ if(form) {
  });
  refresh();
 }
+
 

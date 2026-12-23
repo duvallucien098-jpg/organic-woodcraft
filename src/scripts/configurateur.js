@@ -123,7 +123,14 @@ if(form) {
    shadow();
    if(mode==='room'){
      const x=Math.max(.07,L/2-Math.min(L*.15,.22)), z=Math.max(.045,D/2-Math.min(D*.13,.13)), leg=Math.min(.048,L*.08,D*.12);
-     for(const a of [-1,1])for(const b of [-1,1])box(a*x-leg,0,b*z-leg,a*x+leg,bottom,b*z+leg,'metal');
+     for(const a of [-1,1])for(const b of [-1,1]){
+       const p=project(rotate([a*x,.002,b*z]));
+       const edge=project(rotate([a*x+leg,0,b*z]));
+       const radius=Math.max(9,Math.hypot(edge[0]-p[0],edge[1]-p[1])*1.9);
+       ctx.save();ctx.translate(p[0]+radius*.42,p[1]+2);ctx.scale(1.7,.58);
+       const g=ctx.createRadialGradient(0,0,0,0,0,radius);g.addColorStop(0,'rgba(39,29,18,.27)');g.addColorStop(1,'rgba(39,29,18,0)');ctx.fillStyle=g;ctx.fillRect(-radius,-radius,2*radius,2*radius);ctx.restore();
+       box(a*x-leg,0,b*z-leg,a*x+leg,bottom,b*z+leg,'metal');
+     }
      // Two discreet frame rails with proportional placement; the tabletop price does not include them.
      for(const a of [-1,1])box(a*x-leg,Math.max(.02,bottom-.055),-z-leg,a*x+leg,bottom,z+leg,'metal');
    }
@@ -185,7 +192,7 @@ if(form) {
    if(!valid){qs('estimation').textContent='Saisissez des cotes valides';qs('scene-cost').textContent='—';qs('surface').textContent='—';qs('volume').textContent='—';qs('estimate-extra').textContent='Renseignez la longueur, la largeur et l’épaisseur.';return;}
    const {area,volume,varnish,treatment,amounts}=estimatePlateau({name,rates:JSON.parse(option.dataset.rates),length,width,thickness,finish,treated:tr.checked});
    const price=money(amounts[0])===money(amounts[1])?money(amounts[0]):money(amounts[0])+' à '+money(amounts[1]);
-   qs('estimation').textContent=price;qs('scene-cost').textContent=price;qs('surface').textContent=num(area)+' m²';qs('volume').textContent=num(volume)+' m³';
+   qs('estimation').textContent=price;qs('scene-cost').textContent='Plateau · '+price;qs('surface').textContent=num(area)+' m²';qs('volume').textContent=num(volume)+' m³';
    qs('estimate-extra').textContent=finish===4?'Vernis inclus : '+money(varnish)+' (50 €/m²).':treatment?'Traitement inclus : '+money(treatment)+' (50 €/m²).':'Sans traitement complémentaire.';
    const fits=length>=60&&length<=310&&width>=35&&width<=150&&thickness<=150;
    const mode=requestedMode==='room'&&fits?'room':'plate';

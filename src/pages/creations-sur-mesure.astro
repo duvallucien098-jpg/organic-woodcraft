@@ -1,0 +1,56 @@
+---
+import '../styles/global.css';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import woods from '../data/woods-pricing.json';
+import {creations,finishes} from '../scripts/prix-creation.js';
+---
+<BaseLayout title="Petites créations sur mesure — Organic Woodcraft" description="Personnalisez votre planche à découper, plateau de service ou plateau de lit en bois massif et estimez son prix.">
+  <section class="ow-small">
+    <header class="intro">
+      <p class="eyebrow">ORGANIC WOODCRAFT · CRÉATIONS & SUR-MESURE</p>
+      <h1>Une création <em>à vos mesures.</em></h1>
+      <p>Choisissez votre modèle, votre essence et vos dimensions. Chaque pièce est fabriquée à la demande dans mon atelier.</p>
+    </header>
+    <div class="grid">
+      <div class="visual">
+        <div class="visual-card">
+          <div class="card-title"><span>INSPIRATION DE L’ATELIER</span><strong id="creation-title">Planche à découper</strong></div>
+          <img id="creation-photo" src={creations.decoupe.photo} alt="Exemple de réalisation de l’atelier" width="640" height="420" />
+          <p class="small">Photo d’une réalisation existante. Le veinage et la forme de votre pièce seront uniques.</p>
+        </div>
+        <div class="visual-card schematic">
+          <div class="card-title"><span>VOTRE PROJET · COTES</span><strong id="creation-species">Chêne de pays</strong></div>
+          <canvas id="creation-drawing" width="700" height="440" aria-label="Schéma coté de la création"></canvas>
+          <div class="legend"><canvas id="creation-grain" width="160" height="80" aria-label="Échantillon du veinage"></canvas><span id="grain-note">Échantillon de bois indicatif</span></div>
+          <p class="small">Schéma indicatif ; accessoires et formes particulières sont à confirmer sur devis.</p>
+        </div>
+      </div>
+      <form id="creation-form" class="controls">
+        <fieldset><legend><b>01</b> Votre création</legend><div class="types">{Object.entries(creations).map(([id,t])=><label class="type"><input type="radio" name="kind" value={id} checked={id==='decoupe'}/><span>{t.label}</span></label>)}</div></fieldset>
+        <fieldset><legend><b>02</b> Essence et dimensions</legend>
+          <label for="creation-wood">Essence de bois</label>
+          <select id="creation-wood">{woods.map(w=><option value={w.name} selected={w.name==='Chêne de pays'}>{w.name}</option>)}</select>
+          <div class="sizes"><label>Longueur (cm)<input id="creation-length" type="number" inputmode="decimal" min="10" max="120" step="0.5" value="35" required /></label><label>Largeur (cm)<input id="creation-width" type="number" inputmode="decimal" min="8" max="60" step="0.5" value="25" required /></label><label>Épaisseur (mm)<input id="creation-thick" type="number" inputmode="decimal" min="10" max="80" step="1" value="20" required /></label></div>
+        </fieldset>
+        <fieldset><legend><b>03</b> Finition et accessoires</legend>
+          <label for="creation-finish">Finition</label><select id="creation-finish">{finishes.map((f,i)=><option selected={i===1}>{f}</option>)}</select>
+          <label id="accessory-row" class="check" hidden><input type="checkbox" id="creation-accessories" checked /><span id="accessory-label"></span></label>
+          <p id="usage-note" class="small">L’essence et la finition adaptées à l’usage seront confirmées ensemble.</p>
+          <label for="creation-qty">Quantité</label><input id="creation-qty" type="number" min="1" max="20" step="1" value="1" required />
+        </fieldset>
+        <div class="estimate"><span class="eyebrow">ESTIMATION INDICATIVE</span><output id="creation-total" aria-live="polite">—</output>
+          <dl><div><dt>Fabrication sur mesure</dt><dd id="line-base">—</dd></div><div><dt>Finition</dt><dd id="line-finish">—</dd></div><div id="line-accessory-row" hidden><dt id="line-accessory-label">Accessoires</dt><dd id="line-accessory">—</dd></div><div><dt>Prix unitaire</dt><dd id="line-unit">—</dd></div></dl>
+          <p id="creation-error" role="status" hidden></p>
+          <p class="note">Prix à confirmer sur devis, hors livraison. Les formes spécifiques, gravures, rigoles, incrustations et autres options se chiffrent sur demande.</p>
+          <button type="submit" id="creation-quote">Demander un devis pour cette création →</button>
+        </div>
+      </form>
+    </div>
+    <aside class="other"><h2>Une autre idée ?</h2><p>Support de lecture, dessous de plat, bijoux, présentoir, meuble ou pièce originale : chaque création peut être réalisée à la demande selon sa faisabilité.</p><div><a href="/furnitures#demande-de-devis">Décrire un projet personnalisé →</a><a href="/calculateur/">Tables et grands plateaux · configurateur 3D →</a></div></aside>
+    <noscript><p>Activez JavaScript pour calculer votre prix ou <a href="/furnitures#demande-de-devis">demandez un devis</a>.</p></noscript>
+  </section>
+</BaseLayout>
+<script>import '../scripts/configurateur-creations.js';</script>
+<style>
+.ow-small{max-width:1180px;margin:auto;padding:52px 24px;color:#29241d}.intro{max-width:780px;margin-bottom:32px}.eyebrow{font-size:.72rem;letter-spacing:.16em;font-weight:650;color:#86652f}.intro h1{font:400 clamp(2.6rem,6vw,4.7rem)/1.08 Georgia,serif;color:#19392c;margin:12px 0 16px}.intro h1 em{color:#8f6937}.intro>p:last-child{font-size:1.04rem;line-height:1.75;color:#625849}.grid{display:grid;grid-template-columns:1.08fr 1fr;gap:24px;align-items:start}.visual{display:grid;gap:18px}.visual-card,.controls,.other{background:#fffdf7;border:1px solid #d6c6a9;border-radius:16px;overflow:hidden}.card-title{display:grid;gap:5px;padding:17px 19px;color:#19392c}.card-title span{font-size:.65rem;letter-spacing:.12em;font-weight:700;color:#86652f}.card-title strong{font:400 1.65rem Georgia,serif}.visual-card>img{width:100%;height:clamp(210px,28vw,325px);object-fit:cover}.small{font-size:.78rem;color:#6b6255;line-height:1.55}.visual-card>.small{margin:12px 18px 15px}.schematic>canvas{display:block;width:100%;height:auto;background:#f6f1e7}.legend{display:flex;align-items:center;gap:12px;margin:12px 18px;color:#6b6255;font-size:.78rem}.legend canvas{width:70px;height:35px;border-radius:6px;border:1px solid #baa47c}.controls{padding:21px;display:grid;gap:21px}.controls fieldset{min-width:0;border:0;border-bottom:1px solid #e6dece;padding:0 0 17px;margin:0;display:grid;gap:9px}.controls legend{font:400 1.2rem Georgia,serif;color:#19392c;padding-bottom:13px}.controls legend b{font:600 .72rem system-ui;color:#987744;margin-right:8px}.types{display:grid;grid-template-columns:1fr 1fr;gap:8px}.type{display:flex;align-items:center;gap:8px;border:1px solid #d6c6a9;border-radius:9px;padding:11px;font-size:.84rem;cursor:pointer}.type:has(input:checked){background:#e8ede7;border-color:#41614e}.controls label{font-size:.82rem;font-weight:550}.controls input,.controls select{font:inherit;accent-color:#31513d}.controls input[type=number],.controls select{width:100%;min-width:0;background:#f9f6ec;border:1px solid #cbbd9e;padding:10px;border-radius:8px;color:#2d332c;min-height:44px}.sizes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.sizes label{display:grid;gap:5px}.check{padding:11px;border:1px solid #d6c6a9;border-radius:8px;display:flex;gap:9px;align-items:center}.ow-small [hidden]{display:none!important}.estimate{background:#19392c;color:#fff4db;padding:19px;border-radius:12px}.estimate .eyebrow{color:#e2c58d}.estimate output{display:block;font:400 2.45rem Georgia,serif;margin:8px 0 14px}.estimate dl{display:grid;gap:7px;font-size:.85rem}.estimate dl div{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid #ffffff20;padding-bottom:6px}.estimate dd{margin:0;text-align:right;font-weight:600}.note{font-size:.76rem;line-height:1.55;margin:13px 0;color:#e3ddcf}.estimate button{background:#d7b674;border:none;border-radius:9px;color:#203a2b;padding:13px;width:100%;font-weight:650;cursor:pointer}.estimate button:disabled{opacity:.5;cursor:not-allowed}.other{margin-top:24px;padding:24px}.other h2{font:400 1.65rem Georgia,serif;color:#19392c}.other p{margin:10px 0;line-height:1.6;color:#625849}.other div{display:flex;flex-wrap:wrap;gap:10px 24px}.other a{color:#785524;text-decoration:underline;text-underline-offset:4px;font-size:.88rem}.ow-small :focus-visible{outline:2px solid #ba8f48;outline-offset:3px}@media(max-width:760px){.ow-small{padding:34px 16px}.grid{grid-template-columns:1fr}.visual{display:contents}.visual>.visual-card:first-child{order:0}.controls{order:1;padding:16px}.schematic{order:2}.visual-card>img{height:240px}}@media(max-width:360px){.sizes{grid-template-columns:1fr 1fr}.types{grid-template-columns:1fr}}
+</style>

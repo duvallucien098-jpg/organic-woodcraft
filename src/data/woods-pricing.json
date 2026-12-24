@@ -1,0 +1,290 @@
+[
+  {
+    "name": "Bouleau",
+    "rates": [
+      [
+        600,
+        675
+      ],
+      [
+        950,
+        1050
+      ],
+      [
+        1900,
+        2800
+      ],
+      [
+        8000,
+        11300
+      ]
+    ],
+    "color": "#e1ab6d",
+    "photo": "/showroom/photo-20261221-9597.webp",
+    "caption": "Plateau de service en bouleau"
+  },
+  {
+    "name": "Cèdre",
+    "rates": [
+      [
+        600,
+        1200
+      ],
+      [
+        950,
+        1900
+      ],
+      [
+        1900,
+        2600
+      ],
+      [
+        8600,
+        13600
+      ]
+    ],
+    "color": "#c28b61",
+    "photo": null,
+    "caption": ""
+  },
+  {
+    "name": "Châtaignier",
+    "rates": [
+      [
+        775,
+        1150
+      ],
+      [
+        1200,
+        1800
+      ],
+      [
+        1900,
+        2300
+      ],
+      [
+        8700,
+        12500
+      ]
+    ],
+    "color": "#c69666",
+    "photo": "/showroom/photo-20261221-9583.webp",
+    "caption": "Plateau de service en châtaignier"
+  },
+  {
+    "name": "Chêne d’Amérique (type à confirmer)",
+    "rates": [
+      [
+        1075,
+        1600
+      ],
+      [
+        1700,
+        2500
+      ],
+      [
+        2500,
+        3600
+      ],
+      [
+        7000,
+        8600
+      ]
+    ],
+    "color": "#bf8b5c",
+    "photo": "/showroom/bois-table-basse-chene-amerique-retouche.webp",
+    "caption": "Table basse en chêne d’Amérique — vernis incolore"
+  },
+  {
+    "name": "Chêne de pays",
+    "rates": [
+      [
+        1150,
+        1900
+      ],
+      [
+        1800,
+        3000
+      ],
+      [
+        2200,
+        3200
+      ],
+      [
+        9700,
+        15600
+      ]
+    ],
+    "color": "#d5b087",
+    "photo": "/showroom/photo-20261221-9602.webp",
+    "caption": "Plateau de service en chêne de pays"
+  },
+  {
+    "name": "Frêne",
+    "rates": [
+      [
+        600,
+        1200
+      ],
+      [
+        950,
+        1900
+      ],
+      [
+        1900,
+        3100
+      ],
+      [
+        8900,
+        14600
+      ]
+    ],
+    "color": "#d4b68a",
+    "photo": null,
+    "caption": ""
+  },
+  {
+    "name": "Hêtre",
+    "rates": [
+      [
+        600,
+        800
+      ],
+      [
+        950,
+        1250
+      ],
+      [
+        1900,
+        2200
+      ],
+      [
+        8000,
+        11900
+      ]
+    ],
+    "color": "#d0b394",
+    "photo": "/showroom/photo-20261221-9588.webp",
+    "caption": "Planche à découper XXL en hêtre"
+  },
+  {
+    "name": "If",
+    "rates": [
+      [
+        1075,
+        2925
+      ],
+      [
+        1700,
+        4600
+      ],
+      [
+        2800,
+        5200
+      ],
+      [
+        12100,
+        23600
+      ]
+    ],
+    "color": "#bd8051",
+    "photo": null,
+    "caption": ""
+  },
+  {
+    "name": "Merisier",
+    "rates": [
+      [
+        600,
+        1475
+      ],
+      [
+        950,
+        2300
+      ],
+      [
+        1900,
+        3100
+      ],
+      [
+        9800,
+        16100
+      ]
+    ],
+    "color": "#aa662c",
+    "photo": "/showroom/planche-merisier-huilee.webp",
+    "caption": "Planche à découper en merisier — huile de pépins de raisin"
+  },
+  {
+    "name": "Noyer",
+    "rates": [
+      [
+        1150,
+        3050
+      ],
+      [
+        1800,
+        4800
+      ],
+      [
+        2700,
+        4800
+      ],
+      [
+        12600,
+        22600
+      ]
+    ],
+    "color": "#78503a",
+    "photo": null,
+    "caption": ""
+  },
+  {
+    "name": "Peuplier",
+    "rates": [
+      [
+        600,
+        600
+      ],
+      [
+        950,
+        950
+      ],
+      [
+        1900,
+        1900
+      ],
+      [
+        7000,
+        9500
+      ]
+    ],
+    "color": "#d1cac2",
+    "photo": "/showroom/plateau-lit-peuplier-3-quarts.webp",
+    "caption": "Plateau de lit en peuplier"
+  },
+  {
+    "name": "Douglas",
+    "rates": [
+      [
+        600,
+        675
+      ],
+      [
+        950,
+        1050
+      ],
+      [
+        1900,
+        1900
+      ],
+      [
+        7100,
+        10000
+      ]
+    ],
+    "color": "#a18d6d",
+    "photo": "/showroom/bois-2f0487fca099.webp",
+    "caption": "Planches de douglas brutes"
+  }
+]

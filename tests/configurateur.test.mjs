@@ -2,8 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import {estimatePlateau} from '../src/scripts/prix-plateau.js';
-const source=readFileSync(new URL('../src/pages/calculateur.astro',import.meta.url),'utf8');
-const woods=JSON.parse(source.match(/const woods = (\[[\s\S]*?\]);\nconst initial/)[1]);
+const woods=JSON.parse(readFileSync(new URL('../src/data/woods-pricing.json',import.meta.url),'utf8'));
 const close=(a,b)=>assert.ok(Math.abs(a-b)<1e-8, a+' != '+b);
 test('twelve woods × five preparation stages × eight sets of dimensions × two treatment settings',()=>{
  const sizes=[[180,90,40],[200,50,27],[400,20,20],[500,20,20],[200,60,40],[60,35,25],[45,30,20],[310,150,60]];
